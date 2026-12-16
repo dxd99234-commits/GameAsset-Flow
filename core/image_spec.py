@@ -61,7 +61,7 @@ def previews(image: Image.Image) -> IconSet:
 
 def normalize_image(
     image: Image.Image, target_size: int = 512, subject_ratio: float = 0.78,
-    alpha_threshold: int = ALPHA_THRESHOLD,
+    alpha_threshold: int = ALPHA_THRESHOLD, *, smooth_upscale: bool = False,
 ) -> IconSet:
     """Fit the longest side of the visible bounding box without stretching."""
     check_parameters(target_size, alpha_threshold)
@@ -81,7 +81,10 @@ def normalize_image(
     width, height = (max(1, round(n * scale)) for n in crop.size)
     # Pillow resizes RGBA in premultiplied space. Applying alpha again when
     # pasting would darken translucent edges and lose fine detail.
-    crop = crop.resize((width, height), Image.Resampling.LANCZOS)
+    # Large automatic upscales can stretch the faint Lanczos echo beyond
+    # the two-pixel speck tolerance. Keep the original node default intact.
+    kernel = Image.Resampling.BICUBIC if smooth_upscale and scale > 1 else Image.Resampling.LANCZOS
+    crop = crop.resize((width, height), kernel)
     canvas = Image.new("RGBA", (target_size, target_size))
     canvas.paste(crop, ((target_size - width) // 2, (target_size - height) // 2))
     return previews(canvas)

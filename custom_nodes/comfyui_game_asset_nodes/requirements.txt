@@ -1,0 +1,4 @@
+filelock>=3.16,<5
+scipy>=1.13,<2
+Pillow>=10.4,<14
+numpy>=1.26,<3

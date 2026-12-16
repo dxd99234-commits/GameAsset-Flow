@@ -119,6 +119,8 @@ class GameAssetManifestExporter(io.ComfyNode):
                 io.String.Input("final_prompt", default="", multiline=True, optional=True),
                 io.String.Input("provenance_json", default="{}", multiline=True, optional=True),
                 io.String.Input("plan_signature", default="", optional=True),
+                io.Combo.Input("tier", options=["R", "SR", "SSR", "group"], optional=True),
+                io.String.Input("location_group", default="", optional=True),
             ],
             outputs=[io.String.Output("selected_file"), io.String.Output("item_json")],
         )
@@ -130,12 +132,14 @@ class GameAssetManifestExporter(io.ComfyNode):
 
     @classmethod
     def execute(cls, checked, run_id, asset_id, name, asset_type, rarity, style_profile,
-                final_prompt="", provenance_json="{}", plan_signature=""):
+                final_prompt="", provenance_json="{}", plan_signature="", tier="R", location_group=""):
         item = manifest_store.export_asset(
             Path(folder_paths.get_output_directory()) / CATEGORY, checked,
             run_id=run_id, asset_id=asset_id, name=name, asset_type=asset_type, rarity=rarity,
             style_profile=style_profile, final_prompt=final_prompt,
             provenance=json.loads(provenance_json), plan_signature=plan_signature or None,
+            tier=tier if asset_type == "character" else None,
+            location_group=location_group if asset_type == "scene" else None,
         )
         return io.NodeOutput(item["selected_file"], json.dumps(item, ensure_ascii=False),
                              ui={"asset": [item["selected_file"]], "status": [item["status"]]})

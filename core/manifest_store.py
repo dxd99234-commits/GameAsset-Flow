@@ -15,6 +15,8 @@ from PIL import Image, PngImagePlugin
 from .image_spec import previews
 from .quality_gate import CheckedAsset
 from .style_guard import ASSET_TYPES, DEFAULT_PROFILE
+from .tiering import STEPS
+from .vlm_qc import limit_attempts, passes
 
 RARITIES = ("common", "uncommon", "rare", "epic")
 SCHEMA_VERSION = "1.0"
@@ -89,8 +91,8 @@ def _read_run(path: Path, run_id: str, style_profile: str) -> dict:
     return data
 
 
-def _paths(asset_id: str, asset_type: str, rarity: str, version: int) -> tuple[str, str, str]:
-    folder = f"{asset_type}s/{rarity}"
+def _paths(asset_id: str, asset_type: str, group: str, version: int) -> tuple[str, str, str]:
+    folder = f"{asset_type}s/{group}"
     stem = f"{asset_id}_v{version:02d}"
     # Keep the v01 thumbnail convention. Later versions live in separate folders.
     prefix = "" if version == 1 else f"v{version:02d}/"
@@ -121,12 +123,33 @@ def export_asset(
     output_root: Path, checked: CheckedAsset, *, run_id: str, asset_id: str, name: str,
     asset_type: str = "prop", rarity: str = "common", style_profile: str = DEFAULT_PROFILE,
     provenance: dict | None = None, final_prompt: str = "", plan_signature: str | None = None,
+    tier: str | None = None, location_group: str | None = None, attempts: int = 1,
+    vlm_qc: dict | None = None, threshold: float = 85,
 ) -> dict:
     """Upsert one item. A retry of the same result reuses its files and entry."""
     _token(asset_id)
     folder = _inside(output_root, _token(run_id))
-    if asset_type not in ASSET_TYPES or rarity not in RARITIES or not name.strip():
-        raise ValueError("invalid asset type, rarity or name")
+    limit_attempts(attempts)
+    group = rarity
+    if asset_type == "character":
+        group = tier or rarity
+        if group not in STEPS:
+            raise ValueError("invalid character tier")
+        rarity = group
+    elif asset_type == "scene":
+        group = _token(location_group or "")
+    elif asset_type not in ASSET_TYPES or rarity not in RARITIES:
+        raise ValueError("invalid asset type or rarity")
+    if not name.strip():
+        raise ValueError("missing name")
+    if vlm_qc is None or vlm_qc.get("enabled") is False:
+        review = {"enabled": False, "passed": None, "score": None, "dimensions": {},
+                  "hard_failures": [], "issues": []}
+        visual_ok = True
+    else:
+        review = {**vlm_qc, "enabled": True}
+        visual_ok = passes(review, threshold)
+    completed = checked.report["passed"] is True and visual_ok
     if not re.fullmatch(r"[\w.-]+@[\w.-]+", style_profile):
         raise ValueError("invalid style reference")
     source = _source(provenance, final_prompt)
@@ -136,6 +159,8 @@ def export_asset(
     # A caller with a full execution plan can provide its own signature.
     if plan_signature is None:
         inputs = {**meta, "name": name, "rarity": rarity, "provenance": dict(source, duration_sec=None)}
+        if asset_type == "scene":
+            inputs["location_group"] = group
         plan_signature = hashlib.sha256(_json(inputs).encode()).hexdigest()[:16]
     if not re.fullmatch(r"(?:[a-f0-9]{8}|[a-f0-9]{16})", plan_signature):
         raise ValueError("invalid plan signature")
@@ -158,11 +183,12 @@ def export_asset(
                 raise ValueError("invalid previous selected_file")
             version = int(match[1])
             prior = _inside(folder, old["selected_file"])
-            if (prior.exists() and prior.read_bytes() != files[0]) or (
+            moved = old["selected_file"] != _paths(asset_id, asset_type, group, version)[0]
+            if moved or (prior.exists() and prior.read_bytes() != files[0]) or (
                 old["asset_type"], old["rarity"]
             ) != (asset_type, rarity):
                 version += 1
-        names = _paths(asset_id, asset_type, rarity, version)
+        names = _paths(asset_id, asset_type, group, version)
         for relative, blob in zip(names, files, strict=True):
             path = _inside(folder, relative)
             if not path.exists() or path.read_bytes() != blob:
@@ -171,11 +197,10 @@ def export_asset(
         item = {
             "asset_id": asset_id, "asset_type": asset_type, "name": name, "rarity": rarity,
             "plan_signature": plan_signature,
-            "status": "completed" if checked.report["passed"] is True else "needs_review",
-            "attempts": 1, "selected_file": names[0], "thumbnail_file": names[1],
+            "status": "completed" if completed else "needs_review",
+            "attempts": attempts, "selected_file": names[0], "thumbnail_file": names[1],
             "rule_gate": checked.report,
-            "vlm_qc": {"enabled": False, "passed": None, "score": None, "dimensions": {},
-                       "hard_failures": [], "issues": []},
+            "vlm_qc": review,
             "provenance": source,
         }
         if old != item:

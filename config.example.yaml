@@ -8,10 +8,10 @@ comfyui:
     loras: []
     background_removal: null
 
-# 需要实测看图和结构化输出后才能启用，不能直接复用上面的编码器名称。
+# --qc local_vlm 使用本地 TextGenerateV2。model 留空时沿用上方已验证的 Qwen3-VL 编码器。
+# 可选的外部视觉接口仅在 --qc compatible 下读取环境变量，不在本文件保存密钥。
 vlm:
   enabled: false
-  endpoint: null
   model: null
   threshold: 85
   max_attempts: 5  # 含首次

@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-from .image_spec import ALPHA_THRESHOLD, check_parameters
+from .image_spec import ALPHA_THRESHOLD, check_parameters, normalize_image
 
 NEIGHBORS = np.ones((3, 3), dtype=bool)
 
@@ -93,3 +93,21 @@ def check_image(
         "border_clipped": clipped,
         "issues": issues,
     }
+
+
+def check_candidate(image: Image.Image, asset_type: str, target_size: int, stage: str) -> CheckedAsset:
+    if asset_type != "prop":
+        report = check_image(image, target_size)
+        # Full frames have no icon alpha or trim contract.
+        report["issues"] = [e for e in report["issues"] if e in ("resolution_mismatch", "empty_alpha")]
+        report["passed"] = not report["issues"]
+        report.update(border_clipped=False, edge_halo_ratio=0.0)
+    else:
+        if stage == "final" and image.mode == "RGBA" and image.getextrema()[3][0] < 255:
+            if image.getextrema()[3][1] >= 8:
+                image = normalize_image(image, target_size, smooth_upscale=True).image
+        report = check_image(image, target_size)
+    if stage == "generate":
+        report["issues"].append("generation_only")
+        report["passed"] = False
+    return CheckedAsset(image, report)

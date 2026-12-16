@@ -2,11 +2,11 @@
 
 **雾钟群岛 · 欧美手绘奇幻风**
 
-面向游戏道具、角色与场景的本地美术资产管线。Phase 1 已实现四个纯 CPU 核心模块与四个 ComfyUI V3 节点。计划范围为 Phase 0～3，每阶段经确认后再开始下一阶段。
+面向游戏道具、角色与场景的本地美术资产管线。现已完成 Phase 2，支持批量生成、断点补缺和本地视觉评分。计划范围为 Phase 0～3，每阶段经确认后再开始下一阶段。
 
 **The Mistbell Isles · Hand-painted Western fantasy**
 
-A local game art pipeline for props, characters and locations. Phase 1 covers prompt filtering, RGBA icons, deterministic quality checks and manifest export. No generation or training is required for validation.
+A local game art pipeline for props, characters and locations. Phase 2 adds headless generation, resumable batch plans and local image review. Offline tests use synthetic inputs.
 
 ## 本地验证 / Local checks
 
@@ -19,9 +19,33 @@ uv sync --locked --group dev
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-如需本机配置，复制 `config.example.yaml` 到 `config.yaml`，保留自己已有的配置。模型名称相对于 ComfyUI 对应的模型子目录。视觉质检默认关闭，启用前需验证图像输入和结构化评分输出。
+如需本机配置，复制 `config.example.yaml` 到 `config.yaml`，保留自己已有的配置。模型名称相对于 ComfyUI 对应的模型子目录。视觉质检默认关闭。使用 `--qc local_vlm` 启用经本机测试的 Qwen3-VL 与 TextGenerateV2 组合。
 
-Copy `config.example.yaml` to `config.yaml` for local settings. Keep weights and secrets outside Git. The VLM is disabled until an image-to-score check succeeds.
+Copy `config.example.yaml` to `config.yaml` for local settings. Keep weights and secrets outside Git. Use `--qc local_vlm` to enable the local image reviewer.
+
+## Phase 2 · 批量执行 / Batch commands
+
+[查看 Phase 2 验收记录](docs/VALIDATION_PHASE_2.md) · [最小 API 工作流](workflows/01_prop_icon_batch_api.json)
+
+先在本机启动 ComfyUI，核对 `config.yaml` 里的回环地址和模型名。下列示例只生成和评分，输出位于 `outputs/demo6/`。首次运行也可以先用 `validate` 和 `scan` 离线核对。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$batch = @('--csv','examples/props.csv','--run-id','demo6','--limit','6','--stage','generate','--size','1024','--qc','local_vlm')
+& $python -m orchestrator validate --workflow workflows/01_prop_icon_batch_api.json
+& $python -m orchestrator scan @batch
+& $python -m orchestrator run @batch --verbose
+& $python -m orchestrator report --manifest outputs/demo6/manifest.json --out outputs/demo6/report.md
+```
+
+按 Ctrl+C 后，保持参数和批次 ID 不变，重新执行 `scan` 与 `run` 即可补缺。批次目录中保留清单、图片、缩略图和原图哈希。更换资产表类型或风格版本时请使用新的批次 ID。
+
+- `--stage generate` 每项生成一次，校验原图断点。仅有 RGB 图时成品状态保持 `needs_review`。本阶段的 Krea 2 Turbo 模板没有抠图节点。
+- `--stage final` 为默认模式。使用能输出 RGBA 的道具工作流，像素和视觉检查共同决定状态。每步最多 5 次，达到上限后保留最高分供复核。角色和场景的档位、计划与归档已可用，专属出图工作流尚待下一阶段。
+- 模板按完整输入值绑定 `{{prompt}}`、`{{seed}}`、`{{width}}`、`{{height}}`、`{{diffusion_model}}`、`{{text_encoder}}`、`{{vae}}`、`{{reference}}`。参考图用 `--reference` 指定。LoRA 按配置顺序插入单个 UNETLoader 的模型链。
+- 只有显式选择 `--backend cloud_api` 或 `--qc compatible` 才会使用对照接口。分别通过 `GAMEASSET_CLOUD_` 或 `GAMEASSET_VISION_` 前缀加上 `BASE_URL`、`MODEL`、`API_KEY` 配置进程环境。地址包含版本前缀，远程服务必须使用 HTTPS。外部生成会发送提示词，外部质检还会发送图片。请勿把密钥写入仓库。
+
+For a local batch, run the commands above against a loopback ComfyUI server. Resume with identical arguments. A generation checkpoint preserves RGB output without certifying a finished transparent icon. External comparison backends are opt-in.
 
 ## 示例表 / Example sheets
 
@@ -58,6 +82,6 @@ Run this from the project root with the host interpreter. The test uses a synthe
 
 - `core/` 保持纯 Python，可独立做 CPU 测试。Keep the core independent of ComfyUI and GPU libraries.
 - `custom_nodes/` 只做节点注册与输入输出转换。The V3 adapter only handles registration and transport.
-- `orchestrator/`、`workflows/`、`training/`、`engine_bridges/` 目前仅预留目录。These directories are placeholders.
+- `orchestrator/` 负责读取和执行计划，`workflows/` 存放 API 模板。训练和引擎桥接仍为预留目录。Training and engine integration are out of scope.
 
 [Phase 0 验收记录 / Validation report](docs/VALIDATION_PHASE_0.md)
