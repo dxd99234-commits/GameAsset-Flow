@@ -27,12 +27,15 @@ FIELDS = {
     "UNETLoader": "unet_name weight_dtype", "CLIPLoader": "clip_name type",
     "VAELoader": "vae_name", "CLIPTextEncode": "clip text", "ConditioningZeroOut": "conditioning",
     "EmptyLatentImage": "width height batch_size", "VAEDecode": "samples vae",
-    "JoinImageWithAlpha": "image alpha",
+    "JoinImageWithAlpha": "image alpha", "InvertMask": "mask",
+    "LoadBackgroundRemovalModel": "bg_removal_name",
+    "RemoveBackground": "bg_removal_model image", "VAEEncode": "pixels vae",
+    "ReferenceLatent": "conditioning latent",
     "LoadImage": "image", "SaveImage": "images filename_prefix", "PreviewImage": "images",
     "LoraLoaderModelOnly": "model lora_name strength_model", "PreviewAny": "source",
     "TextGenerateV2": "clip prompt max_length sampling_mode",
 }
-SLOTS = {"prompt", "seed", "width", "height", "diffusion_model", "text_encoder", "vae", "reference"}
+SLOTS = {"prompt", "seed", "width", "height", "diffusion_model", "text_encoder", "vae", "reference", "background_removal"}
 
 
 def validate_workflow(graph: dict, *, bound=False) -> None:
@@ -48,7 +51,8 @@ def validate_workflow(graph: dict, *, bound=False) -> None:
         parents[key] = []
         for field, value in inputs.items():
             if field in ("latent_image", "model", "samples", "images", "clip", "vae",
-                         "positive", "negative", "conditioning") and not isinstance(value, list):
+                         "positive", "negative", "conditioning", "pixels", "latent",
+                         "bg_removal_model", "mask", "alpha") and not isinstance(value, list):
                 raise ValueError(f"missing link at {key}.{field}")
             if isinstance(value, list):
                 if value[0] not in graph:

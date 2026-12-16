@@ -95,13 +95,24 @@ def check_image(
     }
 
 
-def check_candidate(image: Image.Image, asset_type: str, target_size: int, stage: str) -> CheckedAsset:
+def check_candidate(image: Image.Image, asset_type: str, target_size: int | tuple[int, int],
+                    stage: str) -> CheckedAsset:
     if asset_type != "prop":
-        report = check_image(image, target_size)
-        # Full frames have no icon alpha or trim contract.
-        report["issues"] = [e for e in report["issues"] if e in ("resolution_mismatch", "empty_alpha")]
-        report["passed"] = not report["issues"]
-        report.update(border_clipped=False, edge_halo_ratio=0.0)
+        # Full frames have no icon alpha, square crop or edge-clearance requirement.
+        expected = (target_size, target_size) if isinstance(target_size, int) else target_size
+        coverage = 1.0
+        if "A" in image.getbands():
+            coverage = float((np.asarray(image.getchannel("A")) >= ALPHA_THRESHOLD).mean())
+        issues = []
+        if image.size != expected:
+            issues.append("resolution_mismatch")
+        if not coverage:
+            issues.append("empty_alpha")
+        report = {
+            "width": image.width, "height": image.height, "passed": not issues,
+            "alpha_coverage": round(coverage, 6), "border_clipped": False,
+            "edge_halo_ratio": 0.0, "issues": issues,
+        }
     else:
         if stage == "final" and image.mode == "RGBA" and image.getextrema()[3][0] < 255:
             if image.getextrema()[3][1] >= 8:

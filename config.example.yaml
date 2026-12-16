@@ -6,7 +6,9 @@ comfyui:
     text_encoder: "qwen3vl_4b_fp8_scaled.safetensors"
     vae: "qwen_image_vae.safetensors"
     loras: []
-    background_removal: null
+    background_removal: "BiRefNet-general.safetensors"
+    # asset_id → [{name: ..., weight: ...}]，同名覆盖，空列表清空
+    asset_loras: {}
 
 # --qc local_vlm 使用本地 TextGenerateV2。model 留空时沿用上方已验证的 Qwen3-VL 编码器。
 # 可选的外部视觉接口仅在 --qc compatible 下读取环境变量，不在本文件保存密钥。
@@ -18,3 +20,30 @@ vlm:
 
 style_profile: "fantasy_handpainted@v1"
 output_dir: "outputs"
+
+
+# 可选的逐资产美术指导，随最终提示词写入计划指纹。
+art_notes:
+  PROP_BELL_001: "Rough matte earthenware clay bell with a chipped rim revealing chalk white ceramic inside. Faded blue cord knotted around its crown, earthy terracotta body"
+  PROP_FLASK_001: "Flattened round emerald glass flask with a cork stopper. A pinch of glowing golden sand has settled at its bottom"
+  PROP_COMPASS_001: "Round pearwood compass with scallop graduations and one slender blue copper needle pointing to a crescent notch"
+  PROP_LANTERN_001: "Pear-shaped shade of pale golden reeds around an orange flame, one small off-centre handle on top"
+  PROP_KEY_001: "Old bronze key with a circular bow wrapped in coarse hemp. Three square teeth of increasing length"
+  PROP_BROOCH_001: "Painted enamel pin, two curved white porcelain sails form a diamond around a deep indigo centre with a tiny gold glint. Graphic shapes, stylized painted facets"
+  PROP_FLASK_002: "Hexagonal glass flask containing a single curling ocean wave. A fine silver chain links the stopper to its shoulder"
+  PROP_LANTERN_002: "Two concentric brass star hoops encircle a teal light core, with a coral tassel attached to the base"
+  PROP_KEY_002: "An ivory spiral seashell curls around the copper shaft, ending in two small wave-shaped teeth"
+  PROP_BELL_002: "Dark blue glazed bell, gold tidal line pattern, pearl white clapper, three small raised droplets along the rim"
+  CHAR_MIRA_001: "Mira, adult female lighthouse keeper. Short curly auburn hair, pale notch in left eyebrow, indigo shawl fastened at the chest with a twin white sail brooch"
+  CHAR_MIRA_001__outfit: "Change Mira's daily clothes into her full moon ceremonial robe with elaborate moon embroidery"
+  CHAR_MIRA_001__contact_sheet: "Show Mira in her navy tunic, waist belt and leather boots"
+  SCENE_QUAY_001: "High angle morning view of a misty harbour. A central wooden pier leads north to a stone bell tower. Red-roofed gatehouse on the LEFT. Exactly two white sailboats moored on the RIGHT"
+  SCENE_QUAY_002: "Eye level ON the wooden jetty facing north toward the distant stone tower. The red-roofed gatehouse fills the left foreground and two white sails on the right frame the view"
+  SCENE_QUAY_003: "Now stand at the tower with the tower BEHIND the camera. Look south along the pier at rising stone steps on shore. Two white sailboats LEFT, red roof gatehouse RIGHT. The tower is out of frame"
+  SCENE_QUAY_004: "A high angle looking down a wooden pier towards a stone clock tower in the exact centre. Red-tiled roof gatehouse on the left and exactly two triangular white sails on the right. Relight the harbour from the same elevated camera, with a midnight blue sky, silvery water and warm window lights"
+
+# 仅角色替换画风导语，避免把“剪影清晰”画成黑色剪影。题材和描述仍经过原有护栏。
+style_overrides:
+  character:
+    style_prompt: "Finished hand-painted Western fantasy RPG character illustration, expressive warm face with detailed eyes and lips, rich gouache paint, brass details in cool indigo shadows"
+    composition: "Fully coloured character painting with clearly drawn facial features, natural skin in soft even light"

@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from .manifest_store import _inside, _read_run, _token
+from .vlm_qc import MAX_ATTEMPTS
 
 
 def _png_matches(file: Path, item: dict, size=None) -> bool:
@@ -62,3 +63,46 @@ def scan(output_root: Path, run_id: str, style_profile: str, plans: dict[str, st
         asset_id: reason for asset_id, signature in plans.items()
         if (reason := _reason(folder, by_id.get(_token(asset_id)), signature, stage))
     }
+
+
+def _selected_reference(folder: Path, key: str, item: dict) -> dict:
+    """A passing attempt ends the loop. On exhaustion the winner may be earlier."""
+    signature = _token(item["plan_signature"])
+    last = item["attempts"]
+    if type(last) is not int or not 1 <= last <= MAX_ATTEMPTS:
+        raise ValueError("invalid attempt count")
+    completed = item["status"] == "completed"
+    rounds = (last,) if completed else range(last, 0, -1)
+    for number in rounds:
+        proof = _inside(folder, f"attempts/{_token(key)}/{signature}/{number:02d}.json")
+        try:
+            data = json.loads(proof.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        if (isinstance(data, dict) and data.get("asset_id") == key
+                and data.get("plan_signature") == signature and data.get("attempt") == number
+                and data.get("passed") is completed and data.get("provenance") == item["provenance"]
+                and data.get("rule_gate") == item["rule_gate"]
+                and data.get("vlm_qc") == (item["vlm_qc"] if item["vlm_qc"]["enabled"] else None)):
+            return data
+    raise ValueError("no evidence for the selected attempt")
+
+
+def check_references(folder: Path, items: dict, dependencies: dict[str, str], gaps: dict) -> None:
+    """Invalidate descendants when the approved source or its actual bytes change."""
+    hashes = {}
+    for key, parent in dependencies.items():
+        if key not in items or gaps.get(key) == "plan_changed":
+            continue
+        if parent in gaps or parent not in items:
+            gaps[key] = "reference_unavailable"
+            continue
+        try:
+            if parent not in hashes:
+                hashes[parent] = file_digest(_inside(folder, items[parent]["selected_file"]))
+            data = _selected_reference(folder, key, items[key])
+            if data["reference_id"] == parent and data["reference_sha256"] == hashes[parent]:
+                continue
+        except (OSError, KeyError, ValueError, TypeError):
+            pass
+        gaps[key] = "reference_changed"

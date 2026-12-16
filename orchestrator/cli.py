@@ -40,8 +40,13 @@ def parser():
         cmd.add_argument("--backend", choices=["comfyui_local", "cloud_api"], default="comfyui_local")
         cmd.add_argument("--qc", choices=["off", "local_vlm", "compatible"])
         cmd.add_argument("--limit", type=int)
+        cmd.add_argument("--location-group")
+        cmd.add_argument("--ref-workflow", type=Path)
+        cmd.add_argument("--keep-attempts", action="store_true")
         cmd.add_argument("--reference", type=Path)
-        cmd.add_argument("--size", type=int, default=768)
+        cmd.add_argument("--size", type=int, help="Square generation dimensions")
+        cmd.add_argument("--width", type=int)
+        cmd.add_argument("--height", type=int)
         cmd.add_argument("--seed", type=int, default=42)
         cmd.add_argument("--verbose", action="store_true")
     return root
@@ -91,12 +96,14 @@ async def dispatch(args):
     encoder = vlm.get("model") or host["models"].get("text_encoder", "")
     opts = Options(
         stage=args.stage, backend=args.backend, qc=mode, seed=args.seed, size=args.size,
+        width=args.width, height=args.height,
         threshold=vlm["threshold"], max_attempts=vlm["max_attempts"],
         image_model=os.environ.get("GAMEASSET_CLOUD_MODEL", "") if cloud else "",
         vision_model=(os.environ.get("GAMEASSET_VISION_MODEL", "") if mode == "compatible"
                       else encoder if mode == "local_vlm" else ""),
     )
-    plan = make_plan(args.csv, args.workflow, config, opts, args.limit, args.reference)
+    plan = make_plan(args.csv, args.workflow, config, opts, args.limit, args.reference,
+                     ref_workflow=args.ref_workflow, location_group=args.location_group)
     if args.cmd == "scan":
         gaps = plan.gaps(root, args.run_id)
         print(json.dumps({"stage": opts.stage, "planned": len(plan.jobs), "pending": gaps},
@@ -116,7 +123,8 @@ async def dispatch(args):
         backend = CloudBackend() if cloud else local
         scorer = (CloudBackend(vision=True) if mode == "compatible"
                   else local if mode == "local_vlm" else None)
-        await run(plan, root, args.run_id, backend, scorer, log=lambda line: print(line, flush=True))
+        await run(plan, root, args.run_id, backend, scorer, log=lambda line: print(line, flush=True),
+                  keep_attempts=args.keep_attempts)
 
 
 def main(argv=None):

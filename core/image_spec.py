@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 TARGET_SIZES = (256, 512, 1024)
 ALPHA_THRESHOLD = 8
@@ -54,6 +54,9 @@ class IconSet:
 
 def previews(image: Image.Image) -> IconSet:
     def resize(size):
+        if image.width != image.height:
+            return ImageOps.pad(image.convert("RGBA"), (size, size), Image.Resampling.LANCZOS,
+                                color=(0, 0, 0, 0))
         return image.resize((size, size), Image.Resampling.LANCZOS)
 
     return IconSet(image, resize(64), resize(128))

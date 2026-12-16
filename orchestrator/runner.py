@@ -4,7 +4,7 @@ import csv
 import hashlib
 import json
 import time
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from PIL import Image
@@ -17,6 +17,7 @@ from core.tiering import character_plan
 
 from .backends.base import Request
 from .workflow import accepts_reference, validate_workflow
+from .layout import DIRECTIONS, dimensions, lora_stack
 
 
 @dataclass(frozen=True)
@@ -25,7 +26,9 @@ class Options:
     backend: str = "comfyui_local"
     qc: str = "off"
     seed: int = 42
-    size: int = 768
+    size: int | None = None
+    width: int | None = None
+    height: int | None = None
     threshold: int = 85
     max_attempts: int = 5
     image_model: str = ""
@@ -33,7 +36,10 @@ class Options:
 
     def __post_init__(self):
         vlm_qc.limit_attempts(self.max_attempts)
-        if not 0 <= self.threshold <= 100 or not 0 < self.size <= 8192 or self.size % 8:
+        if (self.width is None) != (self.height is None) or (self.size is not None and self.width is not None):
+            raise ValueError("choose --size or provide both --width and --height")
+        dims = (n for n in (self.size, self.width, self.height) if n is not None)
+        if not 0 <= self.threshold <= 100 or any(type(n) is not int or not 0 < n <= 8192 or n % 8 for n in dims):
             raise ValueError("invalid threshold or generation size")
         if self.stage not in ("generate", "final") or self.qc not in ("off", "local_vlm", "compatible"):
             raise ValueError("unknown stage or review mode")
@@ -44,7 +50,10 @@ class Job:
     asset_id: str
     name: str
     asset_type: str
-    target_size: int
+    target_size: int | tuple[int, int]
+    width: int
+    height: int
+    loras: list
     prompt: str
     signature: str
     group: str
@@ -61,11 +70,21 @@ class Plan:
     options: Options
     workflow_name: str
     reference: bytes | None = None
+    ref_graph: dict | None = None
+    ref_workflow_name: str = ""
 
     def gaps(self, root, run_id):
-        return gap_scanner.scan(root, run_id, self.style, {
+        gaps = gap_scanner.scan(root, run_id, self.style, {
             job.asset_id: job.signature for job in self.jobs
         }, self.options.stage)
+        if self.ref_graph is not None:
+            folder = root / run_id
+            manifest = manifest_store._read_run(
+                manifest_store._inside(folder, "manifest.json"), run_id, self.style)
+            items = {i["asset_id"]: i for i in manifest["items"]}
+            dependencies = {j.asset_id: j.reference_id for j in self.jobs if j.reference_id}
+            gap_scanner.check_references(folder, items, dependencies, gaps)
+        return gaps
 
 
 HEADERS = {
@@ -92,13 +111,45 @@ def _rows(path):
     return kind, rows
 
 
+def _art_notes(config, asset_id, key):
+    notes = config.get("art_notes", {})
+    if not isinstance(notes, dict):
+        raise ValueError("art_notes must map asset or step IDs to strings")
+    parts = []
+    for identifier in dict.fromkeys((asset_id, key)):
+        value = notes.get(identifier, "")
+        if not isinstance(value, str):
+            raise ValueError(f"invalid art note for {identifier}")
+        if value.strip():
+            parts.append(value.strip())
+    return ". ".join(parts)
+
+
 def make_plan(csv_path: Path, workflow: Path, config: dict, opts: Options,
-              limit: int | None = None, reference: Path | None = None) -> Plan:
+              limit: int | None = None, reference: Path | None = None, *,
+              ref_workflow: Path | None = None, location_group: str | None = None) -> Plan:
     graph = json.loads(workflow.read_text(encoding="utf-8"))
     validate_workflow(graph)
     kind, rows = _rows(csv_path)
+    if location_group:
+        rows = [r for r in rows if r.get("location_group") == location_group]
+        if not rows:
+            raise ValueError("unknown location_group")
+    ref_graph = None
+    if ref_workflow is not None:
+        ref_graph = json.loads(ref_workflow.read_text(encoding="utf-8"))
+        validate_workflow(ref_graph)
+        if not accepts_reference(ref_graph):
+            raise ValueError("reference workflow must bind {{reference}}")
+        if accepts_reference(graph) and reference is None:
+            raise ValueError("the first workflow needs an external reference or a reference-free template")
+        if opts.stage != "final":
+            raise ValueError("--ref-workflow requires approved upstream results, use --stage final")
     config_models = dict(config["comfyui"]["models"])
     loras = config_models.pop("loras", [])
+    overrides = config_models.pop("asset_loras", {})
+    if not isinstance(overrides, dict):
+        raise ValueError("asset_loras must map asset IDs to LoRA lists")
     style = config["style_profile"]
     profile = style_guard.load_profiles()[style]
     content = reference.read_bytes() if reference else None
@@ -113,8 +164,9 @@ def make_plan(csv_path: Path, workflow: Path, config: dict, opts: Options,
             raise ValueError("use one configured style per run")
         if not row["name"].strip() or not row["description"].strip():
             raise ValueError("asset name and description required")
-        size = int(row.get("target_size", 512))
-        if size not in TARGET_SIZES:
+        size = int(row["target_size"]) if kind == "prop" else None
+        stack = lora_stack(loras, overrides, row["asset_id"])
+        if kind == "prop" and size not in TARGET_SIZES:
             raise ValueError("invalid target_size")
         group, steps = row.get("rarity", ""), [""]
         if kind == "character":
@@ -133,28 +185,48 @@ def make_plan(csv_path: Path, workflow: Path, config: dict, opts: Options,
         for step in steps:
             key = manifest_store._token(row["asset_id"] + ("__" + step if step else ""))
             ref_id = row.get("layout_ref_id", first)
+            active_graph = ref_graph if ref_id and ref_graph is not None else graph
+            width, height = dimensions(kind, step, opts)
+            note = _art_notes(config, row["asset_id"], key)
             detail = row["description"]
-            if step:
-                detail += ". " + step.replace("_", " ")
-                if step == "outfit":
-                    detail += " " + row["outfit_variants"]
+            if note:
+                detail = note + ". " + detail
+            if kind == "prop" and any(n["class_type"] == "RemoveBackground" for n in active_graph.values()):
+                detail += (". Paint the specified material accurately. Bold hand-painted 2D inventory icon, "
+                           "broad opaque brush marks and a clean silhouette against a solid neutral field, "
+                           "no ground shadow, no floating debris.")
+            if kind != "prop":
+                view = step or row["view_type"]
+                detail = DIRECTIONS[view] + " " + detail
+                if kind == "character":
+                    detail += ". Illustrated 2D character concept art on a plain warm ivory ground."
+                    if step == "outfit":
+                        detail += " " + row["outfit_variants"]
             prompt, _ = style_guard.build_prompt(
                 detail, style_profile=style, asset_type=kind, category=row.get("category", ""),
                 rarity=row.get("rarity", "common"),
+                style_override=config.get("style_overrides", {}).get(kind),
             )
-            refs = [hashlib.sha256(content).hexdigest()] if content else []
+            use_external = content and (not ref_id or ref_graph is None)
+            refs = [hashlib.sha256(content).hexdigest()] if use_external else []
             if ref_id:
                 refs.append(ids[ref_id].signature)
+            settings = asdict(opts)
+            settings.pop("width")
+            settings.pop("height")
+            settings["size"] = width if width == height else [width, height]
             signature = plan_signature(
-                asset={**row, "step": step, "final_prompt": prompt}, style=profile, workflow=graph,
-                models=config_models, loras=loras, references=refs,
-                settings={**asdict(opts), "review_prompt": vlm_qc.PROMPT_VERSION},
+                asset={**row, "step": step, "final_prompt": prompt}, style=profile, workflow=active_graph,
+                models=config_models, loras=stack, references=refs,
+                settings={**settings, "review_prompt": vlm_qc.prompt_version(kind)},
             )
-            job = Job(key, row["name"], kind, size, prompt, signature, group, ref_id)
+            job = Job(key, row["name"], kind, size or (width, height), width, height, stack,
+                      prompt, signature, group, ref_id)
             jobs.append(job)
             ids[key] = job
             first = first or key
-    return Plan(jobs, style, graph, config_models, loras, opts, workflow.name, content)
+    return Plan(jobs, style, graph, config_models, loras, opts, workflow.name, content,
+                ref_graph, ref_workflow.name if ref_workflow else "")
 
 
 def _restore(folder, item, signature, threshold):
@@ -169,9 +241,10 @@ def _restore(folder, item, signature, threshold):
             CheckedAsset(image, item["rule_gate"]), review, item["provenance"])
 
 
-async def run(plan: Plan, root: Path, run_id: str, backend, reviewer=None, log=print):
+async def run(plan: Plan, root: Path, run_id: str, backend, reviewer=None, log=print, *,
+              keep_attempts: bool = False):
     opts = plan.options
-    uses_seed = any("{{seed}}" in n["inputs"].values() for n in plan.graph.values())
+    expected = {job.asset_id: job.signature for job in plan.jobs}
     if (reviewer is None) != (opts.qc == "off"):
         raise ValueError("reviewer must match the selected QC mode")
     gaps = plan.gaps(root, run_id)
@@ -183,16 +256,24 @@ async def run(plan: Plan, root: Path, run_id: str, backend, reviewer=None, log=p
         if key not in gaps:
             log(f"SKIP {key}")
             continue
-        reference = plan.reference
-        if reference is None and accepts_reference(plan.graph):
+        derived = bool(job.reference_id and plan.ref_graph is not None)
+        graph = plan.ref_graph if derived else plan.graph
+        workflow_name = plan.ref_workflow_name if derived else plan.workflow_name
+        uses_seed = any("{{seed}}" in n["inputs"].values() for n in graph.values())
+        reference = None if derived else plan.reference
+        if reference is None and accepts_reference(graph):
             if not job.reference_id or job.reference_id not in entries:
                 raise ValueError("this graph requires an input reference")
             ref = entries[job.reference_id]
-            if ref["status"] != "completed":
+            invalid = gap_scanner._reason(folder, ref, expected[job.reference_id], "final")
+            if (invalid or not ref["rule_gate"]["passed"]
+                    or (reviewer is not None and not vlm_qc.passes(ref["vlm_qc"], opts.threshold))):
                 log(f"BLOCKED {key} waiting for {job.reference_id}")
                 continue
             reference = manifest_store._inside(folder, ref["selected_file"]).read_bytes()
-        best = _restore(folder, entries.get(key), job.signature, opts.threshold)
+        best = None
+        if gaps[key] not in ("reference_changed", "reference_unavailable"):
+            best = _restore(folder, entries.get(key), job.signature, opts.threshold)
         used = entries[key]["attempts"] if best else 0
         budget = 1 if opts.stage == "generate" else opts.max_attempts
         if used >= budget:
@@ -202,26 +283,32 @@ async def run(plan: Plan, root: Path, run_id: str, backend, reviewer=None, log=p
             used, best = 0, None
         for attempt in range(used + 1, budget + 1):
             seed = (opts.seed + int(digest(key)[:8], 16) + attempt - 1) % (2**53)
-            size = job.target_size if job.asset_type != "prop" else opts.size
-            request = Request(plan.graph, job.prompt, seed, size, size, plan.models, plan.loras, reference)
+            request = Request(graph, job.prompt, seed, job.width, job.height, plan.models, job.loras, reference)
             log(f"START {key} attempt={attempt}")
             started = time.monotonic()
             checked = check_candidate(await backend.generate(request), job.asset_type, job.target_size, opts.stage)
             review = None
             if reviewer is not None:
-                text = await reviewer.score(checked.image, vlm_qc.review_prompt(job.name + ". " + job.prompt))
+                brief = vlm_qc.review_prompt(job.name + ". " + job.prompt, job.asset_type)
+                text = await reviewer.score(checked.image, brief)
                 review = vlm_qc.parse_review(text)
             source = {
-                "backend": opts.backend, "workflow": plan.workflow_name,
+                "backend": opts.backend, "workflow": workflow_name,
                 "base_model": opts.image_model or (
                     plan.models.get("diffusion_model", "")
-                    if any(n["class_type"] == "UNETLoader" for n in plan.graph.values()) else ""
+                    if any(n["class_type"] == "UNETLoader" for n in graph.values()) else ""
                 ),
-                "loras": plan.loras,
+                "loras": job.loras,
                 "seed": seed if uses_seed and opts.backend == "comfyui_local" else None,
                 "final_prompt": job.prompt, "duration_sec": round(time.monotonic() - started, 3),
             }
             rank = vlm_qc.preference(checked.report, review, opts.threshold)
+            if keep_attempts or derived:
+                manifest_store.record_attempt(
+                    folder, key, job.signature, attempt, checked, review, source, rank[0],
+                    job.reference_id if reference else "",
+                    hashlib.sha256(reference).hexdigest() if reference else None, keep_image=keep_attempts,
+                )
             if best is None or rank > best[0]:
                 best = rank, checked, review, source
             _, selected, selected_review, selected_source = best

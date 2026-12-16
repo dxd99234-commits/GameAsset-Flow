@@ -91,10 +91,51 @@
     "class_type": "SaveImage",
     "inputs": {
       "images": [
+        "23",
+        0
+      ],
+      "filename_prefix": "GameAsset/prop_rgba"
+    }
+  },
+  "20": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "inputs": {
+      "bg_removal_name": "{{background_removal}}"
+    }
+  },
+  "21": {
+    "class_type": "RemoveBackground",
+    "inputs": {
+      "bg_removal_model": [
+        "20",
+        0
+      ],
+      "image": [
+        "8",
+        0
+      ]
+    }
+  },
+  "22": {
+    "class_type": "InvertMask",
+    "inputs": {
+      "mask": [
+        "21",
+        0
+      ]
+    }
+  },
+  "23": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
         "8",
         0
       ],
-      "filename_prefix": "GameAsset/prop"
+      "alpha": [
+        "22",
+        0
+      ]
     }
   }
 }

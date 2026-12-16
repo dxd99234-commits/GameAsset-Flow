@@ -79,6 +79,7 @@ def build_prompt(
     category: str = "",
     rarity: str = "common",
     profiles_dir: Path = PROFILE_DIR,
+    style_override: dict | None = None,
 ) -> tuple[str, list[str]]:
     profile = load_profiles(profiles_dir).get(style_profile)
     if profile is None:
@@ -94,10 +95,14 @@ def build_prompt(
     details, warnings = _clean_details(
         description, profile.get("conflict_terms", {}), category if is_prop else None
     )
+    override = {} if style_override is None else style_override
+    if (not isinstance(override, dict) or set(override) - {"style_prompt", "composition"}
+            or any(not isinstance(v, str) or not v.strip() for v in override.values())):
+        raise ValueError("invalid style override")
     parts = [
         profile["categories"][category] if is_prop else "",
-        profile["style_prompt"],
-        profile["composition"][asset_type],
+        override.get("style_prompt", profile["style_prompt"]),
+        override.get("composition", profile["composition"][asset_type]),
         details,
         profile["rarity"][rarity] if is_prop else "",
     ]

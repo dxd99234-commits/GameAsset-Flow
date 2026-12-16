@@ -209,3 +209,19 @@ def export_asset(
             text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
             _atomic_write(manifest, text.encode("utf-8"))
         return item
+
+
+def record_attempt(folder: Path, asset_id: str, signature: str, attempt: int,
+                   checked: CheckedAsset, review: dict | None, source: dict, passed: bool,
+                   reference_id: str, reference_sha256: str | None, *, keep_image=True) -> None:
+    """Keep the actual candidate and its own decision, independent of best-of selection."""
+    prefix = f"attempts/{_token(asset_id)}/{_token(signature)}/{attempt:02d}"
+    metadata = {"asset_id": asset_id, "plan_signature": signature, "provenance": source}
+    evidence = {
+        **metadata, "attempt": attempt, "passed": passed, "rule_gate": checked.report,
+        "vlm_qc": review, "reference_id": reference_id, "reference_sha256": reference_sha256,
+    }
+    if keep_image:
+        _atomic_write(_inside(folder, prefix + ".png"), _png(checked.image, metadata))
+    _atomic_write(_inside(folder, prefix + ".json"),
+                  (json.dumps(evidence, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode())
