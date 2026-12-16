@@ -28,7 +28,7 @@
     "common": "Plain construction, worn edges and two quiet local colors.",
     "uncommon": "One crafted accent, a contrasting trim and a distinct material change.",
     "rare": "Refined inlay, one saturated focal color and a controlled glint.",
-    "epic": "A sculpted silhouette, luminous insets and a few floating accents close to the object."
+    "epic": "A sculpted silhouette, luminous insets and faint glints painted directly along attached ornaments."
   },
   "negative_prompt": "photorealism, glossy 3D render, typography, watermark, UI border, cropped silhouette",
   "conflict_terms": {
@@ -42,7 +42,14 @@
       "照片写实",
       "3D 渲染",
       "水印",
-      "文字边框"
+      "文字边框",
+      "写实",
+      "3D渲染",
+      "3D rendering",
+      "photo realistic",
+      "text overlay",
+      "文字",
+      "边框"
     ],
     "prop_only": [
       "holding hand",
@@ -50,18 +57,26 @@
       "character portrait",
       "手持",
       "人手",
-      "人物肖像"
+      "人物肖像",
+      "human hands",
+      "holding hands",
+      "人物手部",
+      "手部",
+      "手指"
     ],
     "category_aliases": {
       "bell": [
         "bell",
         "陶铃",
-        "潮钟"
+        "潮钟",
+        "退潮铃",
+        "铃铛"
       ],
       "flask": [
         "flask",
         "萤瓶",
-        "封浪瓶"
+        "封浪瓶",
+        "药瓶"
       ],
       "compass": [
         "compass",
@@ -70,7 +85,9 @@
       "lantern": [
         "lantern",
         "芦芯灯",
-        "星灯"
+        "星灯",
+        "提灯",
+        "灯笼"
       ],
       "key": [
         "key",

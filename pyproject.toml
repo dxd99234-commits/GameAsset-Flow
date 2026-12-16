@@ -4,10 +4,16 @@ version = "0.1.0"
 description = "Local-first game art pipeline for props, characters and scenes"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "filelock>=3.16,<5",
+    "numpy>=1.26,<3",
+    "Pillow>=10.4,<14",
+    "scipy>=1.13,<2",
+]
 
 [dependency-groups]
 dev = [
+    "coverage>=7.6,<8",
     "pytest>=8.3,<10",
     "PyYAML>=6.0.2,<7",
 ]
@@ -16,5 +22,6 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-ra --strict-config --strict-markers"

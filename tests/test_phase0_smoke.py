@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-STYLE = ROOT / "custom_nodes/comfyui_game_asset_nodes/style_profiles/style_profile.json"
+STYLE = ROOT / "custom_nodes/comfyui_game_asset_nodes/style_profiles/fantasy_handpainted.json"
 
 
 def _sheet(name, header, optional=()):
