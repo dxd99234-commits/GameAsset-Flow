@@ -1,0 +1,6 @@
+asset_id,name,tier,group_flag,max_spec_override,description,outfit_variants,style_profile
+CHAR_MIRA_001,守钟人弥菈,SSR,false,,成年女性，赤褐短卷发，左眉有一道浅色断痕，靛蓝披肩中央别着双帆胸针,日常巡钟服|满月祭礼袍,fantasy_handpainted@v1
+CHAR_ORIN_001,引航员欧林,SR,false,,成年男性，银灰发辫垂至右肩，短斗篷左侧系着拾潮罗盘,晴日短斗篷|风雨油布衣,fantasy_handpainted@v1
+CHAR_LIN_001,灯匠琳妲,SR,false,R,中年女性，绛红头巾扎在脑后，棕皮围裙的前袋露出两截削好的芦芯,工坊围裙,fantasy_handpainted@v1
+CHAR_BERO_001,渡工贝洛,R,false,,壮年男性，眉毛浓密，灰绿背心外斜挎一圈粗麻缆绳，右耳戴单枚铜环,码头短衫,fantasy_handpainted@v1
+CHAR_PORTERS_001,雾港搬运队,R,true,,三名成年搬运工高矮错落，统一披着赭黄肩巾，分别背着藤筐、卷帆和空木箱,港务工装,fantasy_handpainted@v1

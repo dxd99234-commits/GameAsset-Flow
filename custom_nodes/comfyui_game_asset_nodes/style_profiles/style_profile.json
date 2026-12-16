@@ -1,0 +1,86 @@
+{
+  "id": "fantasy_handpainted",
+  "version": "v1",
+  "name": "欧美手绘奇幻风",
+  "setting": "雾钟群岛",
+  "style_prompt": "Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents.",
+  "palette": [
+    "#18324B",
+    "#397E81",
+    "#F3DCA3",
+    "#C77A3B",
+    "#A74335"
+  ],
+  "composition": {
+    "prop": "One isolated item centered on a plain matte background, three-quarter view, fully visible with ample negative space. Keep a readable contour at icon size.",
+    "character": "Readable costume layers, consistent facial landmarks and accessories, neutral light, a clear silhouette for each figure.",
+    "scene": "Preserve the positions of landmarks. Use a clear foreground, middle distance and skyline, with lighting appropriate to the requested time of day."
+  },
+  "categories": {
+    "bell": "A bell with a distinct crown, flared lip and visible clapper",
+    "flask": "A sealed flask with a readable neck and glass body",
+    "compass": "A circular compass with a raised rim and a single needle",
+    "lantern": "A portable lantern with a large handle and a luminous core",
+    "key": "A single key with a shaped bow, long shaft and distinct teeth",
+    "brooch": "A wearable brooch arranged around one central motif"
+  },
+  "rarity": {
+    "common": "Plain construction, worn edges and two quiet local colors.",
+    "uncommon": "One crafted accent, a contrasting trim and a distinct material change.",
+    "rare": "Refined inlay, one saturated focal color and a controlled glint.",
+    "epic": "A sculpted silhouette, luminous insets and a few floating accents close to the object."
+  },
+  "negative_prompt": "photorealism, glossy 3D render, typography, watermark, UI border, cropped silhouette",
+  "conflict_terms": {
+    "global": [
+      "photorealism",
+      "photorealistic",
+      "3D render",
+      "watermark",
+      "typography",
+      "UI border",
+      "照片写实",
+      "3D 渲染",
+      "水印",
+      "文字边框"
+    ],
+    "prop_only": [
+      "holding hand",
+      "human hand",
+      "character portrait",
+      "手持",
+      "人手",
+      "人物肖像"
+    ],
+    "category_aliases": {
+      "bell": [
+        "bell",
+        "陶铃",
+        "潮钟"
+      ],
+      "flask": [
+        "flask",
+        "萤瓶",
+        "封浪瓶"
+      ],
+      "compass": [
+        "compass",
+        "罗盘"
+      ],
+      "lantern": [
+        "lantern",
+        "芦芯灯",
+        "星灯"
+      ],
+      "key": [
+        "key",
+        "钥匙",
+        "螺钥"
+      ],
+      "brooch": [
+        "brooch",
+        "胸针"
+      ]
+    }
+  }
+}

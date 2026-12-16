@@ -1,0 +1,20 @@
+[project]
+name = "gameasset-flow"
+version = "0.1.0"
+description = "Local-first game art pipeline for props, characters and scenes"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "PyYAML>=6.0.2,<7",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-config --strict-markers"

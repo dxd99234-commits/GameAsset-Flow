@@ -1,0 +1,9 @@
+asset_id,location_group,name,view_type,description,layout_ref_id
+SCENE_QUAY_001,FOG_QUAY,雾港码头全景,establishing,清晨从南侧高处俯看，西侧是红顶闸亭，东侧停着两艘白帆船，木栈桥向北通往石钟塔,
+SCENE_QUAY_002,FOG_QUAY,沿栈桥望塔,shot,从栈桥南端向北平视，左边闸亭压低檐角，右边两面白帆掠过前景，远处是石钟塔,SCENE_QUAY_001
+SCENE_QUAY_003,FOG_QUAY,从钟塔回望,reverse_shot,从石钟塔下向南看回栈桥，两艘帆船落在左边，闸亭在右，尽头是上坡石阶,SCENE_QUAY_001
+SCENE_QUAY_004,FOG_QUAY,夜潮入港,night_variant,沿用南侧俯视机位和建筑位置，西侧闸亭亮起金灯，月光沿栈桥映在东侧水面上,SCENE_QUAY_001
+SCENE_KILN_001,REED_KILN,芦灯工坊全景,establishing,午后从西门向东看，北墙砌着圆窑，南窗下摆着晾灯架，正中的长桌通向东侧拱门,
+SCENE_KILN_002,REED_KILN,长桌前看窑火,shot,站在长桌西端朝东平视，画面左侧是窑口，右侧吊着芦灯，拱门在桌子尽头,SCENE_KILN_001
+SCENE_KILN_003,REED_KILN,拱门回看西门,reverse_shot,从东侧拱门向西回望，晾灯架移到画面左侧，圆窑在右，木桌指向敞开的西门,SCENE_KILN_001
+SCENE_KILN_004,REED_KILN,工坊守夜,night_variant,保持西门向东的全景构图，北墙窑火照亮桌面，南窗透入蓝色月光，芦灯只亮一盏,SCENE_KILN_001

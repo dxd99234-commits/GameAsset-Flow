@@ -1,0 +1,20 @@
+# 本地配置另存为 config.yaml。模型名相对各自的 ComfyUI 模型子目录。
+comfyui:
+  base_url: "http://127.0.0.1:8188"
+  models:
+    diffusion_model: "krea2_turbo_fp8_scaled.safetensors"
+    text_encoder: "qwen3vl_4b_fp8_scaled.safetensors"
+    vae: "qwen_image_vae.safetensors"
+    loras: []
+    background_removal: null
+
+# 需要实测看图和结构化输出后才能启用，不能直接复用上面的编码器名称。
+vlm:
+  enabled: false
+  endpoint: null
+  model: null
+  threshold: 85
+  max_attempts: 5  # 含首次
+
+style_profile: "fantasy_handpainted@v1"
+output_dir: "outputs"

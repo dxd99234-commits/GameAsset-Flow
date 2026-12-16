@@ -1,0 +1,11 @@
+asset_id,name,category,rarity,description,target_size,style_profile
+PROP_BELL_001,退潮铃,bell,common,粗陶小铃系一圈褪色蓝绳，铃口缺了一角，内侧露出白色陶胎,256,fantasy_handpainted@v1
+PROP_FLASK_001,海萤瓶,flask,common,扁圆绿玻璃瓶塞着软木，瓶底留有一小撮金色萤砂,256,fantasy_handpainted@v1
+PROP_COMPASS_001,拾潮罗盘,compass,uncommon,梨木罗盘嵌着扇贝刻度，细长的蓝铜指针朝向唯一的月牙凹槽,512,fantasy_handpainted@v1
+PROP_LANTERN_001,芦芯灯,lantern,uncommon,浅金芦秆围出梨形灯罩，顶端提环偏向一侧，橙光从缝隙透出,512,fantasy_handpainted@v1
+PROP_KEY_001,闸亭钥匙,key,common,旧铜钥匙的圆柄绕着麻线，三枚方齿从短到长排列,256,fantasy_handpainted@v1
+PROP_BROOCH_001,双帆胸针,brooch,rare,两片弧形白瓷帆围成菱形，中央的靛蓝釉面映出一粒金色高光,512,fantasy_handpainted@v1
+PROP_FLASK_002,封浪瓶,flask,rare,六棱玻璃瓶里封着一道翻卷的浪，银色细链将瓶塞与瓶肩扣在一起,512,fantasy_handpainted@v1
+PROP_LANTERN_002,寻港星灯,lantern,epic,两圈悬浮的黄铜星环环绕青绿色灯芯，底座拖着一枚珊瑚红流苏,1024,fantasy_handpainted@v1
+PROP_KEY_002,雾门螺钥,key,uncommon,乳白螺壳沿着铜柄盘旋，末端两枚弧形钥齿像一对卷起的浪尖,512,fantasy_handpainted@v1
+PROP_BELL_002,满月潮钟,bell,epic,深蓝釉钟身覆着金色潮线，月白钟舌悬在开口下方，钟沿升起三颗水珠,1024,fantasy_handpainted@v1
