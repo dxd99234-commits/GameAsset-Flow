@@ -1,0 +1,83 @@
+{
+  "id": "8c5d9a21-6e3f-4b1a-9f88-202612230001",
+  "revision": 0,
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameAssetPropStudio",
+      "pos": [80, 60],
+      "size": [1240, 760],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "label": "成品套图",
+          "links": []
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "label": "成品目录",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "label": "质检报告",
+          "links": []
+        }
+      ],
+      "title": "道具批量工坊 Pro",
+      "properties": {
+        "Node name for S&R": "GameAssetPropStudio"
+      },
+      "widgets_values": [
+        "examples/medieval_knight_props.csv",
+        "",
+        "",
+        "weapon",
+        "",
+        "rare",
+        "512",
+        "generic_universal@v1",
+        true,
+        "none",
+        0.9,
+        "",
+        "none",
+        0.6,
+        "",
+        "",
+        "",
+        "prop_studio_demo",
+        1,
+        6,
+        42,
+        true,
+        true,
+        true,
+        85,
+        2
+      ],
+      "color": "#111827",
+      "bgcolor": "#080b11"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.92,
+      "offset": [40, 20]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

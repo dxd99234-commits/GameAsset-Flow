@@ -1,0 +1,158 @@
+{
+  "id": "a7e19d42-5c1b-4b64-b390-202612270004",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameAssetPropStudio",
+      "pos": [60, 60],
+      "size": [1200, 780],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "label": "2D 透明道具图",
+          "links": [1]
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "label": "2D 目录",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "label": "2D 质检报告",
+          "links": []
+        }
+      ],
+      "title": "01 · 2D 道具工坊 Pro",
+      "properties": {
+        "Node name for S&R": "GameAssetPropStudio"
+      },
+      "widgets_values": [
+        "",
+        "",
+        "维京战斧",
+        "weapon",
+        "欧美卡通厚涂风格，重型锻铁战斧，金环木柄，透明底",
+        "rare",
+        "512",
+        "generic_universal@v1",
+        true,
+        "none",
+        0.9,
+        "",
+        "none",
+        0.6,
+        "",
+        "",
+        "",
+        "prop_2d_to_3d_onestop",
+        1,
+        1,
+        42,
+        false,
+        true,
+        true,
+        85,
+        2
+      ],
+      "color": "#111827",
+      "bgcolor": "#080b11"
+    },
+    {
+      "id": 2,
+      "type": "GameAssetProp3DStudio",
+      "pos": [1340, 60],
+      "size": [1280, 780],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source_image",
+          "type": "IMAGE",
+          "label": "上游 2D 道具图",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hero_render",
+          "type": "IMAGE",
+          "label": "3D 棚拍主图",
+          "links": []
+        },
+        {
+          "name": "turnaround_sheet",
+          "type": "IMAGE",
+          "label": "五视角转台图",
+          "links": []
+        },
+        {
+          "name": "lod_sheet",
+          "type": "IMAGE",
+          "label": "四档 LOD 对照图",
+          "links": []
+        },
+        {
+          "name": "glb_path",
+          "type": "STRING",
+          "label": "主模 GLB 路径",
+          "links": []
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "label": "成品目录",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "label": "拓扑与 LOD 报告",
+          "links": []
+        }
+      ],
+      "title": "02 · 3D 道具工坊 Pro（一站式接力）",
+      "properties": {
+        "Node name for S&R": "GameAssetProp3DStudio"
+      },
+      "widgets_values": [
+        "",
+        "ONESTOP_PROP_001",
+        "prop_2d_to_3d_onestop",
+        16000,
+        "16000,6000,2500,1000",
+        42,
+        50,
+        "384",
+        false,
+        false
+      ],
+      "color": "#111827",
+      "bgcolor": "#080b11"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [30, 60]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

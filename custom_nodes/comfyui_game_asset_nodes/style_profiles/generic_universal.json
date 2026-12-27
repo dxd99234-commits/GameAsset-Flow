@@ -1,0 +1,70 @@
+{
+  "id": "generic_universal",
+  "version": "v1",
+  "name": "通用纯净底座（适合自训 LoRA 或自由画风）",
+  "setting": "Universal Game Asset",
+  "style_prompt": "Clean polished game concept art asset, crisp readable silhouette, faithful to the requested subject colors and materials, balanced studio lighting, smooth anti-aliased edges.",
+  "llm_style_guide": {
+    "visual_composition": "Neutral clean stylized game asset illustration with clear silhouette, balanced studio lighting, and faithful representation of the user's described colors and structure.",
+    "adaptation_rules": "Stay visually neutral without forcing any heavy stylistic gimmick so user custom style prompts or attached style LoRAs can fully define the rendering style.",
+    "style_keywords": [
+      "clean stylized game asset illustration",
+      "crisp readable silhouette",
+      "balanced neutral studio lighting"
+    ],
+    "character_composition": "Clean neutral stylized 2D game character illustration with balanced 6-head proportions, crisp readable silhouette, even studio lighting, and faithful representation of the user's colors and costume.",
+    "character_rules": "Keep clothing rig-friendly (hip-length top, clear waist belt, fitted trousers, distinct boots, visible elbows and wrists; no long cape or skirt hiding the legs). Stay stylistically neutral so custom style prompts or attached Krea 2 LoRAs define the final rendering style."
+  },
+  "palette": [
+    "#2A313D",
+    "#5E7187",
+    "#D9CFC1",
+    "#C88E4A",
+    "#4B8A8B"
+  ],
+  "composition": {
+    "prop": "One single isolated game item centered on a plain uniform solid light-gray matte background, fully visible silhouette with generous negative space margin on all sides, clean crisp edges for alpha cutout.",
+    "character": "Readable costume layers, consistent facial landmarks and accessories, neutral even studio lighting, clear full-body silhouette.",
+    "scene": "Clear foreground, middle distance and skyline with readable silhouettes and lighting matching the requested mood."
+  },
+  "categories": {
+    "bell": "A single game bell item",
+    "flask": "A single game flask or potion bottle",
+    "compass": "A single game compass item",
+    "lantern": "A single game lantern item",
+    "key": "A single game key item",
+    "brooch": "A single game brooch or emblem badge",
+    "weapon": "A single game weapon asset with clean proportions and clear hilt-to-blade silhouette",
+    "armor": "A single game armor piece or shield asset",
+    "consumable": "A single game consumable item",
+    "chest": "A single game chest or container",
+    "generic": "One single stylized game item"
+  },
+  "rarity": {
+    "common": "Simple practical silhouette, modest undecorated finish, minimal trim.",
+    "uncommon": "Refined silhouette with clean crafted accent details and sharper material contrast.",
+    "rare": "Intricate crafted detailing, focal emblem accent and crisp luminous specular highlights.",
+    "epic": "Masterwork legendary silhouette, ornate finely sculpted motifs and radiant energy accents tightly integrated into the design while preserving the requested color scheme."
+  },
+  "negative_prompt": "watermark, typography, UI border, cropped silhouette, blurry, lowres",
+  "conflict_terms": {
+    "global": [
+      "watermark",
+      "typography",
+      "UI border",
+      "水印",
+      "文字边框",
+      "text overlay"
+    ],
+    "prop_only": [
+      "holding hand",
+      "human hand",
+      "character portrait",
+      "手持",
+      "人手",
+      "人物肖像"
+    ],
+    "category_aliases": {}
+  },
+  "lora_stack": []
+}

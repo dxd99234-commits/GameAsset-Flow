@@ -1,0 +1,92 @@
+{
+  "id": "9f2a4c18-3b7d-4e51-a822-202612270003",
+  "revision": 0,
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameAssetProp3DStudio",
+      "pos": [80, 60],
+      "size": [1280, 780],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source_image",
+          "type": "IMAGE",
+          "label": "上游 2D 道具图（可选）",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hero_render",
+          "type": "IMAGE",
+          "label": "3D 棚拍主图",
+          "links": []
+        },
+        {
+          "name": "turnaround_sheet",
+          "type": "IMAGE",
+          "label": "五视角转台图",
+          "links": []
+        },
+        {
+          "name": "lod_sheet",
+          "type": "IMAGE",
+          "label": "四档 LOD 对照图",
+          "links": []
+        },
+        {
+          "name": "glb_path",
+          "type": "STRING",
+          "label": "主模 GLB 路径",
+          "links": []
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "label": "成品目录",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "label": "拓扑与 LOD 报告",
+          "links": []
+        }
+      ],
+      "title": "3D 道具工坊 Pro",
+      "properties": {
+        "Node name for S&R": "GameAssetProp3DStudio"
+      },
+      "widgets_values": [
+        "",
+        "PROP_3D_001",
+        "prop3d_studio_demo",
+        16000,
+        "16000,6000,2500,1000",
+        42,
+        50,
+        "384",
+        false,
+        true
+      ],
+      "color": "#111827",
+      "bgcolor": "#080b11"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [30, 20]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}

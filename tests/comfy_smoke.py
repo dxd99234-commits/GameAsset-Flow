@@ -14,7 +14,11 @@ from icon_fixture import tide_bell
 ROOT = Path(__file__).resolve().parents[1]
 NODE_NAMES = [
     "GamePromptStyleGuard", "GameAssetSpecNormalizer", "GameAssetQualityGate",
-    "GameAssetManifestExporter",
+    "GameAssetManifestExporter", "GameAssetCsvBatchLoader",
+    "GameCharacterCsvLoader", "GameCharacterRigBuilder", "GameCharacterViewAligner",
+    "GameSceneCsvLoader", "GameSceneLayerPacker",
+    "GameStyleConfig", "GameLoraStackApply", "GameAssetOutputViewer", "GameAssetPropStudio",
+    "GameAssetCharacterStudio",
 ]
 RUN = "phase1_bell"
 ASSET = "PROP_BELL_001"

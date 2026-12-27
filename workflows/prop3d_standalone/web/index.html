@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 道具自动生产工作台 · Hunyuan3D-2.1 × Blender LOD × Qwen3.5-9B</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three.module.min.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-0: #0a0e16;
+      --bg-1: #101725;
+      --bg-2: #172133;
+      --bg-3: #1e2b42;
+      --border: #26354e;
+      --border-hi: #3a5278;
+      --gold: #e5b869;
+      --gold-dim: rgba(229, 184, 105, 0.16);
+      --cyan: #56ccf2;
+      --mint: #4ade80;
+      --amber: #f59e0b;
+      --purple: #c084fc;
+      --text: #eef2f8;
+      --muted: #8ea0ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--bg-0); color: var(--text);
+      font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 58px 1fr;
+      height: 100vh;
+    }
+    /* Top Header */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px;
+      background: linear-gradient(180deg, #131b2b 0%, #0d1320 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(229,184,105,0.22), rgba(86,204,242,0.18));
+      border: 1px solid rgba(229,184,105,0.55);
+      display: grid; place-items: center; color: var(--gold); font-weight: 800; font-size: 14px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.4px; }
+    .brand .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .top-stats { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px;
+      background: var(--bg-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+    .pill.live { border-color: rgba(74,222,128,0.45); color: var(--mint); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ecc57a, #cfa050);
+      color: #15120c; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: transform .12s, filter .12s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* Main 3-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 290px 1fr 330px;
+      min-height: 0;
+    }
+    .panel {
+      background: var(--bg-1);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .panel.right { border-right: none; border-left: 1px solid var(--border); }
+    .panel-head {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.6px;
+    }
+    .scroll { flex: 1; overflow-y: auto; padding: 12px; }
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+
+    /* Left Prop Cards */
+    .prop-card {
+      display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center;
+      padding: 9px; border-radius: 10px; margin-bottom: 8px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      cursor: pointer; transition: all .14s;
+    }
+    .prop-card:hover { border-color: var(--border-hi); background: #1c283d; }
+    .prop-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(229,184,105,0.14), rgba(23,33,51,0.95));
+      box-shadow: 0 0 0 1px rgba(229,184,105,0.28);
+    }
+    .prop-thumb {
+      width: 58px; height: 58px; border-radius: 8px; object-fit: cover;
+      background: #101827; border: 1px solid var(--border);
+    }
+    .prop-meta .name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .prop-meta .pid { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .prop-meta .row { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+    .tag {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      border: 1px solid currentColor;
+    }
+    .tag.pass { color: var(--mint); background: rgba(74,222,128,0.1); }
+    .tag.review { color: var(--amber); background: rgba(245,158,11,0.1); }
+    .tag.r-精良 { color: var(--mint); }
+    .tag.r-稀有 { color: var(--cyan); }
+    .tag.r-史诗 { color: var(--purple); }
+    .tag.r-普通 { color: var(--muted); }
+
+    /* Center Viewport */
+    .stage {
+      position: relative; background: radial-gradient(circle at 50% 42%, #1c273b 0%, #0b1019 78%);
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+    }
+    #viewport3d { width: 100%; height: 100%; display: block; }
+    .image-stage {
+      position: absolute; inset: 54px 16px 70px 16px;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(10, 14, 22, 0.94); border-radius: 12px;
+      border: 1px solid var(--border); overflow: auto; padding: 14px;
+    }
+    .image-stage.visible { display: flex; }
+    .image-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+    .stage-tabs {
+      position: absolute; top: 12px; left: 14px; z-index: 5;
+      display: flex; gap: 6px; padding: 4px; border-radius: 10px;
+      background: rgba(13, 19, 32, 0.86); border: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--gold-dim); color: var(--gold); }
+
+    .hud-top-right {
+      position: absolute; top: 12px; right: 14px; z-index: 5;
+      padding: 7px 12px; border-radius: 9px; font-size: 12px;
+      background: rgba(13, 19, 32, 0.86); border: 1px solid var(--border);
+      color: var(--muted); backdrop-filter: blur(8px);
+    }
+    .hud-top-right strong { color: var(--cyan); }
+
+    .lod-dock {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 5;
+      display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 12px;
+      background: rgba(13, 19, 32, 0.90); border: 1px solid var(--border); backdrop-filter: blur(10px);
+    }
+    .lod-btn {
+      background: var(--bg-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; line-height: 1.25;
+      min-width: 82px; transition: all .12s;
+    }
+    .lod-btn span.sub { font-size: 10px; color: var(--muted); }
+    .lod-btn.active { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
+    .lod-btn.active span.sub { color: #f5dfb0; }
+    .dock-sep { width: 1px; height: 28px; background: var(--border); margin: 0 2px; }
+    .tool-btn {
+      background: var(--bg-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 10px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    .tool-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(86,204,242,0.12); }
+
+    /* Right Inspector */
+    .card-box {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; margin-bottom: 12px;
+    }
+    .card-box h3 {
+      font-size: 12px; color: var(--gold); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ref-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ref-item { text-align: center; }
+    .ref-item img {
+      width: 100%; aspect-ratio: 1; object-fit: contain;
+      background: #101827; border-radius: 8px; border: 1px solid var(--border); padding: 4px;
+    }
+    .ref-item div { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .score-big {
+      display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px;
+    }
+    .score-num { font-size: 28px; font-weight: 800; color: var(--mint); }
+    .score-num span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .bar-row { margin-bottom: 7px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .bar-track { height: 6px; border-radius: 99px; background: #0d1422; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--mint)); }
+    .bullet-list { list-style: none; margin-top: 8px; font-size: 11.5px; line-height: 1.5; color: #cbd5e1; }
+    .bullet-list li { margin-bottom: 4px; padding-left: 12px; position: relative; }
+    .bullet-list li::before { content: "•"; position: absolute; left: 0; color: var(--mint); }
+    .bullet-list.issues li::before { color: var(--amber); }
+
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .dl-btn {
+      display: block; text-decoration: none; text-align: center;
+      padding: 7px 6px; border-radius: 7px; font-size: 11px; font-weight: 600;
+      background: #101827; border: 1px solid var(--border); color: var(--text);
+    }
+    .dl-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Modal for New 3D Generation */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(5, 8, 14, 0.78); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 50;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      width: 680px; max-width: 92vw; max-height: 86vh;
+      background: var(--bg-1); border: 1px solid var(--border-hi); border-radius: 14px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; }
+    .src-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      max-height: 250px; overflow-y: auto; margin-top: 8px;
+    }
+    .src-item {
+      padding: 6px; border-radius: 8px; background: var(--bg-2); border: 1px solid var(--border);
+      cursor: pointer; text-align: center;
+    }
+    .src-item.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .src-item img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #101827; border-radius: 6px; }
+    .src-item .t { font-size: 11px; margin-top: 4px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 8px 10px; border-radius: 7px; font-size: 12px;
+      background: var(--bg-2); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Live Job Banner */
+    .job-bar {
+      margin-bottom: 10px; padding: 10px; border-radius: 9px;
+      background: rgba(86,204,242,0.1); border: 1px solid rgba(86,204,242,0.45);
+      display: none;
+    }
+    .job-bar.active { display: block; }
+    .job-bar .jtitle { font-size: 12px; font-weight: 700; color: var(--cyan); }
+    .job-bar .jstage { font-size: 11px; color: var(--text); margin-top: 4px; }
+    .job-bar .bar-track { margin-top: 6px; height: 7px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">3D</div>
+        <div>
+          <h1>欧卡 3D 道具自动生产工作台</h1>
+          <div class="sub">零 ComfyUI 独立管线 · Hunyuan3D-2.1 (几何+6视角 PBR) × Blender 4.2 多档 LOD × Qwen3.5-9B 轻量质检</div>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="pill live" id="statSummary">加载中...</div>
+        <button class="btn-primary" id="btnOpenGen">+ 从 2D 原画生成新 3D 道具</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: Prop Library -->
+      <aside class="panel">
+        <div class="panel-head">
+          <span>01 · 3D 资产库</span>
+          <span id="propCount" style="color:var(--muted);font-weight:500;">0 件</span>
+        </div>
+        <div class="scroll">
+          <div class="job-bar" id="jobBanner">
+            <div class="jtitle" id="jobTitle">正在生成 3D...</div>
+            <div class="jstage" id="jobStage">准备中</div>
+            <div class="bar-track"><div class="bar-fill" id="jobFill" style="width:10%"></div></div>
+          </div>
+          <div id="propList"></div>
+        </div>
+      </aside>
+
+      <!-- Center: 360° Three.js Viewport + Image Modes -->
+      <section class="stage">
+        <div class="stage-tabs">
+          <button class="tab-btn active" data-mode="3d">360° 实时 3D</button>
+          <button class="tab-btn" data-mode="turnaround">五视角转台</button>
+          <button class="tab-btn" data-mode="lod">四档 LOD 对比</button>
+          <button class="tab-btn" data-mode="board">作品集总览展板</button>
+        </div>
+        <div class="hud-top-right" id="viewportHud">左键旋转 · 滚轮缩放 · 右键平移</div>
+
+        <canvas id="viewport3d"></canvas>
+        <div class="image-stage" id="imageStage"><img id="stageImg" alt="Preview" /></div>
+
+        <div class="lod-dock" id="lodDock">
+          <div id="lodButtons" style="display:flex;gap:6px;"></div>
+          <div class="dock-sep"></div>
+          <button class="tool-btn" id="btnWire">线框</button>
+          <button class="tool-btn active" id="btnSpin">自转</button>
+          <button class="tool-btn" id="btnReset">重置视角</button>
+        </div>
+      </section>
+
+      <!-- Right: QC & Asset Delivery -->
+      <aside class="panel right">
+        <div class="panel-head">
+          <span>02 · Qwen3.5-9B 质检与交付</span>
+          <span id="activeIdTag" style="color:var(--muted);font-weight:500;">-</span>
+        </div>
+        <div class="scroll">
+          <div class="card-box">
+            <h3><span>原画 vs 3D 背面实拍</span></h3>
+            <div class="ref-pair">
+              <div class="ref-item"><img id="imgRef2d" alt="2D" /><div>2D 原画输入</div></div>
+              <div class="ref-item"><img id="imgBack3d" alt="Back" /><div>3D 背面渲染</div></div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h3><span>轻量视觉质检（Qwen3.5-9B）</span><span id="qcBadge" class="tag pass">PASS</span></h3>
+            <div class="score-big">
+              <div class="score-num" id="qcOverall">--<span> / 100</span></div>
+              <div style="font-size:11px;color:var(--muted);" id="timingMeta">-</div>
+            </div>
+            <div id="qcBars"></div>
+            <ul class="bullet-list" id="qcStrengths"></ul>
+            <ul class="bullet-list issues" id="qcIssues"></ul>
+          </div>
+
+          <div class="card-box">
+            <h3><span>多档 LOD 引擎资产下载</span></h3>
+            <div class="dl-grid" id="dlGrid"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- New 3D Prop Generator Modal -->
+  <div class="modal-mask" id="genModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong style="font-size:14px;color:var(--gold);">从 2D 道具工坊或本地 PNG 一键生成 3D + 多档 LOD</strong>
+        <button class="tool-btn" id="btnCloseGen">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12px;color:var(--muted);">选择 2D 道具工坊已有原画（或下方直接上传任意透明底 PNG）：</div>
+        <div class="src-grid" id="srcGrid"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>或上传本地 PNG（可选，优先于上方选择）</label>
+            <input type="file" id="fileUpload" accept="image/png,image/jpeg,image/webp" />
+          </div>
+          <div class="field">
+            <label>多档 LOD 三角面数梯度（自动保留 LOD0 高模）</label>
+            <input type="text" id="inpLods" value="16000,6000,2500,1000" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>资产 ID（英文/数字）</label>
+            <input type="text" id="inpId" placeholder="例如 DXD_AXE_001" />
+          </div>
+          <div class="field">
+            <label>展示名称（中文）</label>
+            <input type="text" id="inpTitle" placeholder="例如 矮人双手战斧" />
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+          <button class="tool-btn" id="btnCancelGen">取消</button>
+          <button class="btn-primary" id="btnStartGen">开始离线生成（约 2 分钟）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from '/vendor/OrbitControls.js';
+    import { GLTFLoader } from '/vendor/GLTFLoader.js';
+    import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
+
+    // ---------------- Three.js 360° PBR Studio Scene ----------------
+    const canvas = document.getElementById('viewport3d');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 50);
+    camera.position.set(1.15, 0.92, 1.55);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.6;
+    controls.target.set(0, 0.48, 0);
+
+    // Studio 3-point lighting + subtle pedestal disc
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
+    keyLight.position.set(2.4, 3.2, 2.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xaad4ff, 1.0);
+    fillLight.position.set(-2.6, 1.6, 1.8);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.4);
+    rimLight.position.set(-0.6, 2.2, -2.8);
+    scene.add(rimLight);
+
+    const pedGeo = new THREE.CylinderGeometry(0.95, 1.02, 0.04, 64);
+    const pedMat = new THREE.MeshStandardMaterial({ color: 0x1a2436, roughness: 0.72, metalness: 0.15 });
+    const pedestal = new THREE.Mesh(pedGeo, pedMat);
+    pedestal.position.y = -0.02;
+    pedestal.receiveShadow = true;
+    scene.add(pedestal);
+
+    const grid = new THREE.PolarGridHelper(0.95, 12, 4, 64, 0x334766, 0x223047);
+    grid.position.y = 0.002;
+    scene.add(grid);
+
+    const loader = new GLTFLoader();
+    let currentGroup = null;
+    let wireMode = false;
+
+    function resize() {
+      const parent = canvas.parentElement;
+      const w = parent.clientWidth, h = parent.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+
+    function applyWireframe(obj, enabled) {
+      if (!obj) return;
+      obj.traverse(n => {
+        if (n.isMesh && n.material) {
+          const mats = Array.isArray(n.material) ? n.material : [n.material];
+          mats.forEach(m => { m.wireframe = enabled; });
+        }
+      });
+    }
+
+    function loadGlb(url, lodMeta, keepCamera = false) {
+      document.getElementById('viewportHud').innerHTML = `加载中 <strong>${lodMeta.tier}</strong> ...`;
+      loader.load(url, (gltf) => {
+        if (currentGroup) {
+          scene.remove(currentGroup);
+          currentGroup.traverse(n => {
+            if (n.isMesh) {
+              n.geometry?.dispose();
+            }
+          });
+        }
+        currentGroup = gltf.scene;
+        currentGroup.traverse(n => {
+          if (n.isMesh) {
+            n.castShadow = true;
+            n.receiveShadow = true;
+          }
+        });
+        applyWireframe(currentGroup, wireMode);
+        scene.add(currentGroup);
+
+        if (!keepCamera) {
+          const box = new THREE.Box3().setFromObject(currentGroup);
+          const center = box.getCenter(new THREE.Vector3());
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z, 0.5);
+          controls.target.copy(center);
+          camera.position.set(center.x + maxDim * 1.15, center.y + maxDim * 0.55, center.z + maxDim * 1.65);
+          controls.update();
+        }
+        const kb = (lodMeta.glb_bytes / 1024).toFixed(0);
+        document.getElementById('viewportHud').innerHTML =
+          `<strong>${lodMeta.tier}</strong> · ${lodMeta.actual_tris.toLocaleString()} tris · ` +
+          `${lodMeta.actual_verts.toLocaleString()} verts · ${lodMeta.tex_size}px PBR · <strong>${kb} KB</strong>`;
+      });
+    }
+
+    // ---------------- App State & UI ----------------
+    let catalog = [];
+    let boardUrl = '';
+    let activeItem = null;
+    let activeLodIdx = 0;
+    let viewMode = '3d';
+    let selectedSource = null;
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      const imgStage = document.getElementById('imageStage');
+      const stageImg = document.getElementById('stageImg');
+      const lodDock = document.getElementById('lodDock');
+      if (mode === '3d') {
+        imgStage.classList.remove('visible');
+        lodDock.style.display = 'flex';
+      } else {
+        imgStage.classList.add('visible');
+        lodDock.style.display = 'none';
+        if (mode === 'turnaround' && activeItem) stageImg.src = activeItem.turnaround_url + '?t=' + Date.now();
+        else if (mode === 'lod' && activeItem) stageImg.src = activeItem.lod_sheet_url + '?t=' + Date.now();
+        else if (mode === 'board') stageImg.src = boardUrl + '?t=' + Date.now();
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setViewMode(b.dataset.mode)));
+    document.getElementById('btnWire').addEventListener('click', (e) => {
+      wireMode = !wireMode;
+      e.currentTarget.classList.toggle('active', wireMode);
+      applyWireframe(currentGroup, wireMode);
+    });
+    document.getElementById('btnSpin').addEventListener('click', (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.currentTarget.classList.toggle('active', controls.autoRotate);
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (activeItem) loadGlb(activeItem.lods[activeLodIdx].url, activeItem.lods[activeLodIdx], false);
+    });
+
+    function selectProp(item) {
+      activeItem = item;
+      activeLodIdx = 0;
+      document.querySelectorAll('.prop-card').forEach(c => c.classList.toggle('active', c.dataset.id === item.id));
+      document.getElementById('activeIdTag').textContent = item.id;
+      document.getElementById('imgRef2d').src = item.ref_url || item.hero_url;
+      document.getElementById('imgBack3d').src = item.back_url || item.hero_url;
+
+      // Render LOD switcher buttons
+      const lodBox = document.getElementById('lodButtons');
+      lodBox.innerHTML = '';
+      item.lods.forEach((lod, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'lod-btn' + (idx === 0 ? ' active' : '');
+        const tLabel = lod.actual_tris >= 1000 ? (lod.actual_tris / 1000).toFixed(lod.actual_tris % 1000 === 0 ? 0 : 1) + 'k' : lod.actual_tris;
+        btn.innerHTML = `<strong>${lod.tier} (${tLabel})</strong><span class="sub">${(lod.glb_bytes/1024).toFixed(0)} KB · ${lod.tex_size}px</span>`;
+        btn.onclick = () => {
+          activeLodIdx = idx;
+          lodBox.querySelectorAll('.lod-btn').forEach((b, j) => b.classList.toggle('active', j === idx));
+          loadGlb(lod.url, lod, true);
+        };
+        lodBox.appendChild(btn);
+      });
+
+      // Render QC panel
+      const qc = item.qc || {};
+      const sc = qc.overall_score ?? '--';
+      document.getElementById('qcOverall').innerHTML = `${sc}<span> / 100</span>`;
+      const badge = document.getElementById('qcBadge');
+      badge.textContent = qc.pass ? 'PASS' : 'REVIEW';
+      badge.className = 'tag ' + (qc.pass ? 'pass' : 'review');
+
+      const hy = item.hy3d_metrics || {};
+      document.getElementById('timingMeta').textContent = hy.shape_sec ? `几何 ${hy.shape_sec}s + PBR ${hy.paint_sec}s` : '';
+
+      const dims = [
+        ['轮廓还原度', qc.silhouette_score || 0],
+        ['PBR 贴图质感', qc.pbr_texture_score || 0],
+        ['欧卡风格一致', qc.style_consistency_score || 0],
+        ['360° 背面完整', qc.back_view_score || 0],
+      ];
+      document.getElementById('qcBars').innerHTML = dims.map(([lbl, val]) => `
+        <div class="bar-row">
+          <div class="bar-lbl"><span>${lbl}</span><span>${val}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('qcStrengths').innerHTML = (qc.strengths || []).map(s => `<li>${s}</li>`).join('');
+      document.getElementById('qcIssues').innerHTML = (qc.issues || []).map(s => `<li>${s}</li>`).join('');
+
+      // Download links
+      const dlGrid = document.getElementById('dlGrid');
+      dlGrid.innerHTML = item.lods.map(l =>
+        `<a class="dl-btn" href="${l.url}" download="${l.filename}">${l.tier} · ${(l.glb_bytes/1024).toFixed(0)} KB</a>`
+      ).join('') +
+      `<a class="dl-btn" href="${item.turnaround_url}" download="${item.id}_turnaround.png">五视角转台图</a>` +
+      `<a class="dl-btn" href="${item.lod_sheet_url}" download="${item.id}_lod_sheet.png">LOD 验收图</a>`;
+
+      loadGlb(item.lods[0].url, item.lods[0], false);
+      if (viewMode !== '3d') setViewMode(viewMode);
+    }
+
+    async function loadCatalog(selectId = null) {
+      const res = await fetch('/api/catalog').then(r => r.json());
+      catalog = res.items || [];
+      boardUrl = res.board_url || '';
+      document.getElementById('propCount').textContent = `${catalog.length} 件`;
+      const passN = catalog.filter(x => x.qc?.pass).length;
+      document.getElementById('statSummary').innerHTML =
+        `已产出 <strong>${catalog.length}</strong> 件道具 · <strong>${res.total_glbs}</strong> 个 LOD GLB · 质检通过 <strong>${passN}/${catalog.length}</strong>`;
+
+      const list = document.getElementById('propList');
+      list.innerHTML = '';
+      catalog.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'prop-card';
+        div.dataset.id = item.id;
+        const sc = item.qc?.overall_score ?? '--';
+        const passCls = item.qc?.pass ? 'pass' : 'review';
+        div.innerHTML = `
+          <img class="prop-thumb" src="${item.hero_url}" alt="${item.title}" />
+          <div class="prop-meta">
+            <div class="name">${item.title}</div>
+            <div class="pid">${item.id}</div>
+            <div class="row">
+              <span class="tag r-${item.rarity}">${item.rarity}</span>
+              <span class="tag ${passCls}">${sc}分</span>
+            </div>
+          </div>
+        `;
+        div.onclick = () => selectProp(item);
+        list.appendChild(div);
+      });
+      if (catalog.length) {
+        const target = (selectId && catalog.find(x => x.id === selectId)) || catalog[0];
+        selectProp(target);
+      }
+    }
+
+    // ---------------- Generator Modal & Live Progress ----------------
+    const modal = document.getElementById('genModal');
+    document.getElementById('btnOpenGen').onclick = async () => {
+      modal.classList.add('open');
+      const data = await fetch('/api/source-props').then(r => r.json());
+      const grid = document.getElementById('srcGrid');
+      grid.innerHTML = '';
+      (data.items || []).forEach(src => {
+        const el = document.createElement('div');
+        el.className = 'src-item';
+        el.innerHTML = `<img src="${src.preview_url}" /><div class="t">${src.title}${src.has_3d ? ' ✓' : ''}</div>`;
+        el.onclick = () => {
+          selectedSource = src;
+          grid.querySelectorAll('.src-item').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          document.getElementById('inpId').value = src.id;
+          document.getElementById('inpTitle').value = src.title;
+        };
+        grid.appendChild(el);
+      });
+    };
+    document.getElementById('btnCloseGen').onclick = () => modal.classList.remove('open');
+    document.getElementById('btnCancelGen').onclick = () => modal.classList.remove('open');
+
+    document.getElementById('btnStartGen').onclick = async () => {
+      const fileInput = document.getElementById('fileUpload');
+      const payload = {
+        id: document.getElementById('inpId').value.trim(),
+        title: document.getElementById('inpTitle').value.trim(),
+        lods: document.getElementById('inpLods').value.trim() || '16000,6000,2500,1000',
+        rarity: selectedSource?.rarity || '稀有',
+      };
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        payload.upload_b64 = await new Promise(resolve => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(fr.result);
+          fr.readAsDataURL(f);
+        });
+        if (!payload.id) payload.id = f.name.replace(/\.[^.]+$/, '');
+      } else if (selectedSource) {
+        payload.source_path = selectedSource.path;
+      } else {
+        alert('请先选择一件 2D 原画或上传 PNG 文件');
+        return;
+      }
+      const resp = await fetch('/api/generate', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(r => r.json());
+      if (!resp.ok) {
+        alert(resp.error || resp.message || '启动失败');
+        return;
+      }
+      modal.classList.remove('open');
+      pollJob();
+    };
+
+    let wasRunning = false;
+    async function pollJob() {
+      const j = await fetch('/api/job').then(r => r.json());
+      const bar = document.getElementById('jobBanner');
+      if (j.running) {
+        wasRunning = true;
+        bar.classList.add('active');
+        document.getElementById('jobTitle').textContent = `正在生产：${j.prop_title} (${j.elapsed_s}s)`;
+        document.getElementById('jobStage').textContent = j.stage_label;
+        document.getElementById('jobFill').style.width = `${j.progress}%`;
+        setTimeout(pollJob, 1500);
+      } else {
+        if (wasRunning) {
+          wasRunning = false;
+          bar.classList.remove('active');
+          if (j.error) alert('生成失败：' + j.error);
+          else await loadCatalog(j.last_completed_id);
+        }
+      }
+    }
+
+    loadCatalog();
+    pollJob();
+  </script>
+</body>
+</html>

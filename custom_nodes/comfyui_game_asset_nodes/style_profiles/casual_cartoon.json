@@ -1,0 +1,80 @@
+{
+  "id": "casual_cartoon",
+  "version": "v1",
+  "name": "欧美休闲卡通（SLG / 休闲图标通用）",
+  "setting": "Casual Stylized Cartoon",
+  "style_prompt": "Stylized Western casual mobile game icon art in bold Supercell and Clash Royale cartoon aesthetic, exaggerated chunky rounded proportions, thick clean dark outer contour, glossy toy-like beveled surfaces, vibrant high-saturation colors, soft candy-like rim highlights, cute playful stylized geometry.",
+  "llm_style_guide": {
+    "visual_composition": "2D/2.5D Western casual mobile game inventory icon in bold Supercell / Clash Royale cartoon art style. Emphasize exaggerated chunky rounded proportions, a bold thick dark outer contour outline around the entire silhouette, simplified large geometric facets with soft rounded bevels, bright high-saturation cheerful colors, and smooth stylized hand-painted specular pops.",
+    "adaptation_rules": "Translate any fine craft or metallic words from the user (such as plate armor, engraving, filigree, polished steel, or heraldic crest) into bold, simplified, chunky cartoon shapes with thick clean linework and painterly toy-like shading. Keep shapes chunky and instantly readable at small icon scale. Never describe realistic reflective PBR steel, photorealistic lighting, micro-engraving, or delicate realistic filigree.",
+    "style_keywords": [
+      "Supercell Clash Royale mobile game icon style",
+      "thick clean dark outer outline",
+      "exaggerated chunky rounded cartoon proportions",
+      "simplified bold shapes and smooth glossy bevels",
+      "vibrant high-saturation stylized colors"
+    ],
+    "character_composition": "2D stylized Western cartoon adventure game character illustration (Brawl Stars / Disney / Fortnite stylized 2D character art) with readable 5.5-to-6.5-head athletic proportions, clean dark outer contour outline, simplified stylized costume shapes, expressive cartoon face, vibrant high-saturation colors, and smooth cel-painted cartoon shading.",
+    "character_rules": "Always depict ONE single solo full-body character centered in frame. Keep proportions athletic and clearly articulated for 2D skeletal rigging: distinct slim waist, compact shoulder trim so both straight arms extend cleanly away from the chest with wide air gaps, long clearly separated legs with wide gap between knees and boots, and distinct pointed-toe boots facing clearly right. Avoid photorealistic PBR metal or heavy realistic skin pores.",
+    "character_keywords": [
+      "2D stylized Western cartoon adventure game character art",
+      "clean dark outer contour outline",
+      "smooth vibrant hand-painted cartoon shading",
+      "stylized athletic cartoon proportions with clear slim waist and separated limbs"
+    ]
+  },
+  "palette": [
+    "#2F5EA8",
+    "#F6B93B",
+    "#E55039",
+    "#38ADA9",
+    "#F8EFBA"
+  ],
+  "composition": {
+    "prop": "One single isolated chunky cartoon mobile game inventory icon centered on a plain uniform solid light-gray matte background, slightly tilted three-quarter view, bold exaggerated readable silhouette at small icon size, generous negative space margin.",
+    "character": "Appealing stylized Western casual cartoon game character with chunky exaggerated proportions, bold clean shapes, bright expressive studio lighting, smooth glossy stylized shading.",
+    "scene": "Bright welcoming stylized Western casual cartoon game environment with chunky rounded architecture, vibrant color harmony, clear foreground, midground and cheerful sky."
+  },
+  "categories": {
+    "bell": "A chunky stylized cartoon bell",
+    "flask": "A plump rounded cartoon potion bottle",
+    "compass": "A chunky stylized cartoon compass",
+    "lantern": "A cozy rounded cartoon lantern",
+    "key": "An oversized chunky cartoon game key",
+    "brooch": "A rounded cartoon emblem badge",
+    "weapon": "A chunky exaggerated Western cartoon game weapon with bold oversized hilt, thick beveled guard and playful toy-like proportions",
+    "armor": "A rounded chunky cartoon shield or armor piece",
+    "consumable": "A juicy vibrant cartoon consumable icon",
+    "chest": "A chunky stylized cartoon treasure chest",
+    "generic": "One chunky stylized Western cartoon game item"
+  },
+  "rarity": {
+    "common": "Simple charming chunky shapes with smooth clean matte surfaces and minimal ornament.",
+    "uncommon": "Chunky beveled trim, crisp bright specular pops and clean contrasting bands.",
+    "rare": "Rich stylized bevel detailing, glossy inlaid accent centerpiece and vibrant cartoon rim glow.",
+    "epic": "Heroic exaggerated chunky legendary icon with sculpted stylized crest ornaments, sparkling crystalline highlights and vibrant luminous energy aura integrated tightly into the silhouette."
+  },
+  "negative_prompt": "photorealism, gritty dark horror, realistic metal rust, muddy noise, typography, watermark, UI border, cropped silhouette",
+  "conflict_terms": {
+    "global": [
+      "photorealism",
+      "photorealistic",
+      "watermark",
+      "typography",
+      "UI border",
+      "照片写实",
+      "水印",
+      "文字边框"
+    ],
+    "prop_only": [
+      "holding hand",
+      "human hand",
+      "character portrait",
+      "手持",
+      "人手",
+      "人物肖像"
+    ],
+    "category_aliases": {}
+  },
+  "lora_stack": []
+}

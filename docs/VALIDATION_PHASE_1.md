@@ -1,5 +1,7 @@
 # GameAsset-Flow · Phase 1 验收记录
 
+> **历史实测记录**　下文标为「本机」的素材仅在原验收目录或本机复现后可见。文末列出原始相对路径。仓库随附[四件透明样例](../examples/outputs/manifest.json)和[道具成图预览](phase3a/01_props.jpg)。
+
 **通过，停在 Phase 1**　|　2026-12-16　|　雾钟群岛 · 欧美手绘奇幻风
 
 本阶段完成 4 个纯 CPU 核心模块和 4 个 ComfyUI V3 节点。真实 ComfyUI 在本机读入一张程序绘制的 RGBA 退潮铃，完成规格化、像素质检和归档。没有调用生成模型或视觉评分模型。
@@ -26,9 +28,9 @@
 
 ### 本次产物
 
-以下链接指向本机忽略目录。换机后可通过下方命令重新生成。
+下列本机编号对应文末索引。换机后可通过下方命令重新生成。
 
-[原始测试图](../outputs/phase1-smoke/input/bell.png) · [512 主图](../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/PROP_BELL_001_v01.png) · [64 缩略图](../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/_thumb64/PROP_BELL_001_64px.png) · [128 缩略图](../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/_thumb128/PROP_BELL_001_128px.png) · [manifest.json](../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/manifest.json)
+原始测试图（本机 1） · 512 主图（本机 2） · 64 缩略图（本机 3） · 128 缩略图（本机 4） · manifest.json（本机 5）
 
 ## 规则与回归
 
@@ -75,3 +77,15 @@ verified manifest 1.0, one completed item, 512 / 64 / 128 RGBA, PNG provenance
 | 依赖与说明 | [pyproject.toml](../pyproject.toml)、[uv.lock](../uv.lock)、[README.md](../README.md) 及本记录。项目环境使用 Python 3.13.18、Pillow 13.0.0、NumPy 2.5.5、SciPy 1.18.1、filelock 4.6.1 |
 
 本次没有下载模型、训练 LoRA 或编写编排器。清单中的视觉评分保持关闭，独立导出时的签名只覆盖已提供的输入。后续完整计划指纹与批量续跑留待 Phase 2。当前等待确认。
+
+## 本机验收文件索引
+
+以下路径相对于本报告。相同批次名下的历史版本和评分需要保留原验收目录才能逐字节核对。
+
+| 编号 | 内容 | 相对路径 |
+| ---: | --- | --- |
+| 1 | 原始测试图 | `../outputs/phase1-smoke/input/bell.png` |
+| 2 | 512 主图 | `../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/PROP_BELL_001_v01.png` |
+| 3 | 64 缩略图 | `../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/_thumb64/PROP_BELL_001_64px.png` |
+| 4 | 128 缩略图 | `../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/props/common/_thumb128/PROP_BELL_001_128px.png` |
+| 5 | manifest.json | `../outputs/phase1-smoke/output/GameAsset-Flow/phase1_bell/manifest.json` |

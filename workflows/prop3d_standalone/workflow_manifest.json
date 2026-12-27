@@ -1,0 +1,50 @@
+{
+  "workflow_id": "gameasset_prop2d_to_3d_hy3d_v2",
+  "name": "2D 道具原画 -> 3D 多档 LOD 游戏资产管线 (Plan C 零破面高烘低)",
+  "version": "2.0.0",
+  "saved_at": "2026-12-27",
+  "hardware_verified": "NVIDIA GeForce RTX 5090 (32 GB VRAM) + 48 GB RAM",
+  "offline_zero_vpn": true,
+  "env_vars": {
+    "GAMEASSET_3D_ROOT": "Root directory containing hunyuan3d/, blender/, models/",
+    "GAMEASSET_HY3D_PYTHON": "Optional override for Hunyuan3D-2.1 Python executable",
+    "GAMEASSET_BLENDER_EXE": "Optional override for Blender 4.2+ executable",
+    "GAMEASSET_HY3D_MODEL_DIR": "Optional override for local Hunyuan3D-2.1 weights directory",
+    "GAMEASSET_DINO_DIR": "Optional override for local dinov2-giant weights directory"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "name": "3D Shape & 6-View PBR Paint",
+      "engine": "Hunyuan3D-2.1 (Standalone Python 3.12 + PyTorch CUDA + custom_rasterizer)",
+      "weights": [
+        "<GAMEASSET_3D_ROOT>/models/Hunyuan3D-2.1",
+        "<GAMEASSET_3D_ROOT>/models/dinov2-giant",
+        "<GAMEASSET_HY3D_REPO>/hy3dpaint/ckpt/RealESRGAN_x4plus.pth"
+      ],
+      "script": "run_hunyuan3d21_single.py",
+      "vram_peak_gb": { "shape": 7.66, "paint": 14.12 }
+    },
+    {
+      "step": 2,
+      "name": "Headless Plan C Watertight Multi-LOD, Normal Bake & Topology Gate",
+      "engine": "Blender 4.2+ LTS (Headless Cycles)",
+      "executable": "<GAMEASSET_BLENDER_EXE>",
+      "script": "blender_prop_finish.py",
+      "default_lods": [
+        { "tier": "LOD0", "max_tris": 16000, "tex_size": 2048, "strategy": "UV-seam protected + High-poly Data Transfer normals", "usage": "PC / 展示主模" },
+        { "tier": "LOD1", "max_tris": 6000, "tex_size": 1024, "strategy": "Re-UV + Cycles High-to-Low PBR & Tangent Normal Bake", "usage": "中近景 / 旗舰手游" },
+        { "tier": "LOD2", "max_tris": 2500, "tex_size": 1024, "strategy": "Re-UV + Cycles High-to-Low PBR & Tangent Normal Bake", "usage": "常规手游道具" },
+        { "tier": "LOD3", "max_tris": 1000, "tex_size": 512, "strategy": "Re-UV + Cycles High-to-Low PBR & Tangent Normal Bake", "usage": "远景 / 俯视角 SLG" }
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Optional Lightweight Multiview Visual QC",
+      "engine": "Qwen3.5-9B (Q4_K_M + mmproj-F16 via llama.cpp)",
+      "weights": "<GAMEASSET_3D_ROOT>/models/Qwen3.5-9B-GGUF",
+      "orchestrator": "prop2d_to_3d_hy3d.py / batch_prop2d_to_3d_hy3d.py",
+      "vram_peak_gb": 7.2
+    }
+  ]
+}

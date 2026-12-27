@@ -1,0 +1,11 @@
+asset_id,name,category,rarity,description,target_size,style_profile
+KNIGHT_SWORD_001,精钢骑士长剑,weapon,common,中世纪双手骑士直剑，银灰拉丝精钢长刃，十字锻铁护手，棕色缠皮剑柄配圆球铁剑首，朴素耐战,512,generic_universal@v1
+KNIGHT_SHIELD_001,橡木铁箍圆盾,armor,common,中世纪厚实深棕橡木圆盾，外缘包着铆钉锻铁箍，中央凸起圆形铁盾脐，盾面带有细微战斗划痕,512,generic_universal@v1
+KNIGHT_HELM_001,十字面甲头盔,armor,uncommon,中世纪骑士全覆式铁盔，抛光钢灰色盔顶，正面带十字形呼吸孔面甲与黄铜镶边，顶部点缀简短暗红羽饰,512,generic_universal@v1
+KNIGHT_MACE_001,晨星钉头锤,weapon,uncommon,中世纪骑士单手钉头锤，六瓣棱刺精钢锤头，黄铜颈环连接深色硬木长柄，底部带防滑铁箍,512,generic_universal@v1
+KNIGHT_GAUNTLET_001,铆钉板甲护手,armor,uncommon,单只中世纪骑士关节板甲铁护手，分节指甲清晰，腕部镶嵌金铜滚边与深棕皮扣带，金属质感硬朗,512,generic_universal@v1
+KNIGHT_POTION_001,绯红生命药剂,flask,common,圆润厚壁透明玻璃药水瓶，内装清亮宝石红色治疗药液，外缠棕色皮革护带，瓶口塞着蜡封软木塞,256,generic_universal@v1
+KNIGHT_CREST_001,金狮荣誉徽章,brooch,rare,盾形中世纪骑士团胸针徽章，深蓝珐琅底面浮雕昂首金狮纹章，外圈精雕镀金月桂花边,256,generic_universal@v1
+KNIGHT_CHEST_001,银纹板甲胸铠,armor,rare,中世纪精工骑士半身板甲胸铠，亮银抛光钢甲搭配雕花镀金胸徽与多层肩甲护片，腰部束有深蓝织金战袍腰带,512,generic_universal@v1
+KNIGHT_LANCE_001,蓝旗锦标骑枪,weapon,rare,中世纪骑士冲锋长骑枪，螺旋槽亮银钢制枪尖，锥形雕花护手盘，深蓝与金色螺旋涂装枪杆，枪颈系着燕尾蓝金小三角旗,512,generic_universal@v1
+KNIGHT_GREATSWORD_001,圣光誓约大剑,weapon,epic,史诗级中世纪圣骑士双手大剑，修长璀璨的银白精钢阔刃刻满金色圣纹，展翼雕金十字护手中央镶嵌耀眼暖金色宝石，深蓝天鹅绒缠柄配王冠形金剑首，剑刃萦绕柔和圣光,512,generic_universal@v1

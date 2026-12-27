@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "run_id": "p3a_props",
+  "style_profile": "fantasy_handpainted@v1",
+  "items": [
+    {
+      "asset_id": "PROP_COMPASS_001",
+      "asset_type": "prop",
+      "name": "拾潮罗盘",
+      "rarity": "uncommon",
+      "plan_signature": "872674dae166a305",
+      "status": "completed",
+      "attempts": 1,
+      "selected_file": "props/uncommon/PROP_COMPASS_001_v01.png",
+      "thumbnail_file": "props/uncommon/_thumb64/PROP_COMPASS_001_64px.png",
+      "rule_gate": {
+        "passed": true,
+        "width": 512,
+        "height": 512,
+        "alpha_coverage": 0.378952,
+        "edge_halo_ratio": 0.028764,
+        "border_clipped": false,
+        "issues": []
+      },
+      "vlm_qc": {
+        "enabled": true,
+        "passed": true,
+        "score": 95,
+        "dimensions": {
+          "subject_accuracy": 90,
+          "style_consistency": 95,
+          "composition_readability": 90,
+          "completeness": 95,
+          "artifact_cleanliness": 95
+        },
+        "hard_failures": [],
+        "issues": []
+      },
+      "provenance": {
+        "backend": "comfyui_local",
+        "workflow": "01_prop_icon_batch_api.json",
+        "base_model": "krea2_turbo_fp8_scaled.safetensors",
+        "loras": [],
+        "seed": 2768456887,
+        "final_prompt": "A circular compass with a raised rim and a single needle. Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents. One isolated item centered on a plain matte background, three-quarter view, fully visible with ample negative space. Keep a readable contour at icon size. Round pearwood compass with scallop graduations and one slender blue copper needle pointing to a crescent notch. 梨木罗盘嵌着扇贝刻度, 细长的蓝铜指针朝向唯一的月牙凹槽. Paint the specified material accurately. Bold hand-painted 2D inventory icon, broad opaque brush marks and a clean silhouette against a solid neutral field, no ground shadow, no floating debris. One crafted accent, a contrasting trim and a distinct material change.",
+        "duration_sec": 7.497
+      }
+    },
+    {
+      "asset_id": "PROP_FLASK_002",
+      "asset_type": "prop",
+      "name": "封浪瓶",
+      "rarity": "rare",
+      "plan_signature": "7e189a38e4747331",
+      "status": "completed",
+      "attempts": 1,
+      "selected_file": "props/rare/PROP_FLASK_002_v01.png",
+      "thumbnail_file": "props/rare/_thumb64/PROP_FLASK_002_64px.png",
+      "rule_gate": {
+        "passed": true,
+        "width": 512,
+        "height": 512,
+        "alpha_coverage": 0.287888,
+        "edge_halo_ratio": 0.030162,
+        "border_clipped": false,
+        "issues": []
+      },
+      "vlm_qc": {
+        "enabled": true,
+        "passed": true,
+        "score": 92,
+        "dimensions": {
+          "subject_accuracy": 95,
+          "style_consistency": 90,
+          "composition_readability": 90,
+          "completeness": 95,
+          "artifact_cleanliness": 95
+        },
+        "hard_failures": [],
+        "issues": []
+      },
+      "provenance": {
+        "backend": "comfyui_local",
+        "workflow": "01_prop_icon_batch_api.json",
+        "base_model": "krea2_turbo_fp8_scaled.safetensors",
+        "loras": [],
+        "seed": 4161389742,
+        "final_prompt": "A sealed flask with a readable neck and glass body. Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents. One isolated item centered on a plain matte background, three-quarter view, fully visible with ample negative space. Keep a readable contour at icon size. Hexagonal glass flask containing a single curling ocean wave. A fine silver chain links the stopper to its shoulder. 六棱玻璃瓶里封着一道翻卷的浪, 银色细链将瓶塞与瓶肩扣在一起. Paint the specified material accurately. Bold hand-painted 2D inventory icon, broad opaque brush marks and a clean silhouette against a solid neutral field, no ground shadow, no floating debris. Refined inlay, one saturated focal color and a controlled glint.",
+        "duration_sec": 7.223
+      }
+    },
+    {
+      "asset_id": "PROP_KEY_001",
+      "asset_type": "prop",
+      "name": "闸亭钥匙",
+      "rarity": "common",
+      "plan_signature": "fdf1c224a444ec55",
+      "status": "completed",
+      "attempts": 1,
+      "selected_file": "props/common/PROP_KEY_001_v01.png",
+      "thumbnail_file": "props/common/_thumb64/PROP_KEY_001_64px.png",
+      "rule_gate": {
+        "passed": true,
+        "width": 256,
+        "height": 256,
+        "alpha_coverage": 0.171371,
+        "edge_halo_ratio": 0.002581,
+        "border_clipped": false,
+        "issues": []
+      },
+      "vlm_qc": {
+        "enabled": true,
+        "passed": true,
+        "score": 92,
+        "dimensions": {
+          "subject_accuracy": 95,
+          "style_consistency": 90,
+          "composition_readability": 90,
+          "completeness": 95,
+          "artifact_cleanliness": 95
+        },
+        "hard_failures": [],
+        "issues": []
+      },
+      "provenance": {
+        "backend": "comfyui_local",
+        "workflow": "01_prop_icon_batch_api.json",
+        "base_model": "krea2_turbo_fp8_scaled.safetensors",
+        "loras": [],
+        "seed": 3375602829,
+        "final_prompt": "A single key with a shaped bow, long shaft and distinct teeth. Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents. One isolated item centered on a plain matte background, three-quarter view, fully visible with ample negative space. Keep a readable contour at icon size. Old bronze key with a circular bow wrapped in coarse hemp. Three square teeth of increasing length. 旧铜钥匙的圆柄绕着麻线, 三枚方齿从短到长排列. Paint the specified material accurately. Bold hand-painted 2D inventory icon, broad opaque brush marks and a clean silhouette against a solid neutral field, no ground shadow, no floating debris. Plain construction, worn edges and two quiet local colors.",
+        "duration_sec": 7.086
+      }
+    },
+    {
+      "asset_id": "PROP_LANTERN_002",
+      "asset_type": "prop",
+      "name": "寻港星灯",
+      "rarity": "epic",
+      "plan_signature": "fe6a33730854ea29",
+      "status": "completed",
+      "attempts": 1,
+      "selected_file": "props/epic/PROP_LANTERN_002_v01.png",
+      "thumbnail_file": "props/epic/_thumb64/PROP_LANTERN_002_64px.png",
+      "rule_gate": {
+        "passed": true,
+        "width": 1024,
+        "height": 1024,
+        "alpha_coverage": 0.153749,
+        "edge_halo_ratio": 0.020487,
+        "border_clipped": false,
+        "issues": []
+      },
+      "vlm_qc": {
+        "enabled": true,
+        "passed": true,
+        "score": 95,
+        "dimensions": {
+          "subject_accuracy": 97,
+          "style_consistency": 93,
+          "composition_readability": 90,
+          "completeness": 95,
+          "artifact_cleanliness": 98
+        },
+        "hard_failures": [],
+        "issues": []
+      },
+      "provenance": {
+        "backend": "comfyui_local",
+        "workflow": "01_prop_icon_batch_api.json",
+        "base_model": "krea2_turbo_fp8_scaled.safetensors",
+        "loras": [],
+        "seed": 1847428890,
+        "final_prompt": "A portable lantern with a large handle and a luminous core. Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents. One isolated item centered on a plain matte background, three-quarter view, fully visible with ample negative space. Keep a readable contour at icon size. Two concentric brass star hoops encircle a teal light core, with a coral tassel attached to the base. 两圈悬浮的黄铜星环环绕青绿色灯芯, 底座拖着一枚珊瑚红流苏. Paint the specified material accurately. Bold hand-painted 2D inventory icon, broad opaque brush marks and a clean silhouette against a solid neutral field, no ground shadow, no floating debris. A sculpted silhouette, luminous insets and faint glints painted directly along attached ornaments.",
+        "duration_sec": 8.032
+      }
+    }
+  ]
+}

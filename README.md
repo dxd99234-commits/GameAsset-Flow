@@ -1,103 +1,149 @@
-# GameAsset-Flow
+# GameAsset-Flow v0.4 · ComfyUI 游戏美术资产自动化生产套件
 
-**雾钟群岛 · 欧美手绘奇幻风**
+**从一张策划表或原画，到引擎可用的 2D 图标、0-Cut 骨骼动画与 3D 多档 LOD 模型。**  
+一套 **100% 本地离线运行的 ComfyUI V3 自定义节点套件与编排框架**，内置三大全中文可视化 Studio 单节点（**2D 道具批产** / **2D 角色 0-Cut 柔性绑定** / **一站式 2D→3D 多档 LOD**），以及离线可交互 2D 试玩关卡。
 
-面向游戏道具、角色与场景的本地美术资产管线。Phase 3A 已实测透明道具、SSR 角色和场景多视角的本机出图与质检。当前使用未挂载 LoRA 的基线。
+**From CSV briefs or 2D concepts to production-ready 2D icons, 0-Cut rigged characters, and multi-LOD 3D PBR assets — 100% local & offline.**
 
-**The Mistbell Isles · Hand-painted Western fantasy**
+[开箱画布 · Canvases](workflows/canvas/README.md)　·　[3D 独立管线 · 3D Standalone](workflows/prop3d_standalone/README_3D_PROP_WORKFLOW.md)　·　[离线试玩 · Playtest](examples/playtest/fog_quay_playtest.html)　·　[第三方许可 · Third-Party Notices](THIRD_PARTY_LICENSES.md)
 
-A local game art pipeline for props, characters and locations. Phase 3A adds transparent icons and reference-conditioned character and location workflows. Offline tests use synthetic inputs.
+**ComfyUI V3 原生架构　·　16 个 V3 自定义节点　·　3 大一体化 Studio 面板　·　457 项纯 CPU 自动化测试　·　100% 离线零云端 API**
 
-## 本地验证 / Local checks
+---
 
-使用 Python 3.11 或更新版本及 uv。在仓库根目录用 PowerShell 执行以下命令。首次安装只需测试依赖，之后可在断网环境中直接运行测试。
+## 一、三大核心 Studio 节点（v0.4 推荐主入口）
 
-Use Python 3.11+ and uv. Run from the repository root in PowerShell. The test requires neither ComfyUI nor a GPU.
+将原本数十个连线节点收敛为 **3 个开箱即用的可视化工作台节点**，均支持实时 WebSocket 阶段进度条与内置资产预览：
+
+| 核心节点 | ComfyUI 节点 ID | 核心链路与交付能力 | 开箱画布 |
+|---|---|---|---|
+| **① 道具批量工坊 Pro** | `GameAssetPropStudio` | CSV 导表/单件输入 → 本地 `Qwen3-VL` 扩写 → `Krea 2` + 双槽 LoRA 生图 → `BiRefNet` 自动抠图归一化 → 像素门禁 + 双图风格锚点审片自动重跑 → 输出 `512/128/64 px` 透明图标与 `manifest.json` | [pro_01_props_studio.json](workflows/canvas/pro_01_props_studio.json) |
+| **② 角色 2D 柔性绑定 Pro** | `GameAssetCharacterStudio` | 角色立绘生成（3D 素体骨架引导）→ `Qwen3-VL` 语义定位 + `SAM 2.1` 六部件拆解 → 连续单网格狄利克雷谐波权重 0-Cut 2D DQS 蒙皮 → 面板内实时预览待机/走路/权重热力图 → 直出 **Spine 4.2 / 龙骨 5.5 / 分层 PSD** | [pro_02_character_studio.json](workflows/canvas/pro_02_character_studio.json) |
+| **③ 3D 道具工坊 Pro** | `GameAssetProp3DStudio` | 直连上游 2D 节点或拖入透明 PNG → `Hunyuan3D-2.1` 几何与 6 视角 PBR 烘焙 → 无头 `Blender 4.2+` 方案 C（焊点闭合 + `LOD0` 保 UV 传法线 + `LOD1–3` 重展 UV 与 Cycles 高烘低切线法线 + 拓扑门禁）→ **节点内嵌离线 Three.js 360° 视口**热切 LOD0–LOD3 与导出 `.glb` | [pro_03_prop3d_studio.json](workflows/canvas/pro_03_prop3d_studio.json)<br>[pro_04_prop_2d_to_3d_onestop.json](workflows/canvas/pro_04_prop_2d_to_3d_onestop.json)（2D→3D 一站式串联） |
+
+---
+
+## 二、环境要求与安装
+
+### 环境要求
+- **ComfyUI**：`>= 0.46.0`（纯 V3 节点，需支持 `comfy_api.latest`、`Krea 2`、`TextGenerateV2` 与内置 `bg_removal_model`）
+- **Python**：`>= 3.11`
+- **硬件建议**：NVIDIA GPU（2D 节点建议 ≥ 16 GB 显存；3D 节点建议 ≥ 24 GB 显存；全链路在 RTX 5090 实测通过）
+- **3D 节点额外外部工具（仅使用 `GameAssetProp3DStudio` 时需要）**：本机独立安装的 `Hunyuan3D-2.1` Python 环境及权重 + `Blender 4.2+`
+
+### 安装方式（二选一）
+
+#### 方式 A：直接克隆到 `ComfyUI/custom_nodes/`（推荐，即装即用）
+```bash
+cd <ComfyUI根目录>/custom_nodes
+git clone https://github.com/dxd99234-commits/GameAsset-Flow.git
+<ComfyUI_Python> -m pip install -r GameAsset-Flow/custom_nodes/comfyui_game_asset_nodes/requirements.txt
+```
+
+#### 方式 B：独立目录 + `extra_model_paths.yaml` 挂载（适合与 ComfyUI 分离管理）
+1. 将仓库放在与 `ComfyUI/` 同级目录并安装依赖：
+   ```bash
+   <ComfyUI_Python> -m pip install -r GameAsset-Flow/custom_nodes/comfyui_game_asset_nodes/requirements.txt
+   ```
+2. 在 `<ComfyUI根目录>/extra_model_paths.yaml` 中追加：
+   ```yaml
+   gameasset_flow:
+     base_path: ../GameAsset-Flow
+     custom_nodes: custom_nodes/
+   ```
+
+> 若启用角色节点的 **SAM 2.1** 语义分割，请确保 ComfyUI 环境的 `transformers` 版本支持 `Sam2Model`（无需额外安装 `sam2` 包）。重启 ComfyUI 后，在搜索框输入 **`GameAsset-Flow`** 即可找到全部 16 个节点。
+
+---
+
+## 三、模型准备与放置路径
+
+本仓库**不包含任何模型权重**。所有 2D 模型放在 `<ComfyUI根目录>/models/` 对应目录下（底座文件名也支持通过环境变量 `GAMEASSET_DEFAULT_UNET` / `GAMEASSET_DEFAULT_CLIP` / `GAMEASSET_DEFAULT_VAE` / `GAMEASSET_DEFAULT_BIREFNET` 覆盖）：
+
+| 适用节点 | 相对路径（`<COMFYUI>/models/`） | 默认文件名 | 必选/可选 | 许可来源 |
+|---|---|---|---|---|
+| 道具 / 角色 | `diffusion_models/` | `krea2_turbo_fp8_scaled.safetensors` | 必选 | [Krea 2 Community License](https://huggingface.co/krea/Krea-2-Turbo) |
+| 道具 / 角色 | `text_encoders/` | `qwen3vl_4b_fp8_scaled.safetensors` | 必选 | [Qwen3-VL Apache-2.0](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) |
+| 道具 / 角色 | `vae/` | `qwen_image_vae.safetensors` | 必选 | [Apache-2.0](https://huggingface.co/Qwen/Qwen-Image) |
+| 道具 / 角色 | `background_removal/` | `BiRefNet-general.safetensors` | 必选 | [MIT](https://huggingface.co/ZhengPeng7/BiRefNet) |
+| 道具 / 角色 | `loras/` | 任意自训 `Krea 2` LoRA `.safetensors` | 可选 | 下拉自动识别 |
+| 角色 | `detection/` | `rtmpose-m_body7_256x192.onnx` | 必选 | [MMPose Apache-2.0](https://github.com/open-mmlab/mmpose/blob/main/LICENSE) |
+| 角色 | `sam2/sam2.1-hiera-base-plus/` | `model.safetensors` + `config.json` | 推荐（缺失自动降级） | [SAM 2 Apache-2.0](https://huggingface.co/facebook/sam2.1-hiera-base-plus) |
+
+### 3D 节点外部环境配置（环境变量）
+将 `3D_Tools` 放在 `ComfyUI/` 同级目录会自动发现，也可显式配置环境变量：
+
+| 环境变量 | 作用 |
+|---|---|
+| `GAMEASSET_3D_ROOT` | 3D 工具根目录（含 `hunyuan3d/`、`blender/`、`models/`） |
+| `GAMEASSET_HY3D_PYTHON` | `Hunyuan3D-2.1` 独立 Python 解释器路径 |
+| `GAMEASSET_HY3D_REPO` | `Hunyuan3D-2.1` 源码目录 |
+| `GAMEASSET_BLENDER_EXE` | `Blender 4.2+` 可执行文件路径 |
+| `GAMEASSET_HY3D_MODEL_DIR` | `Hunyuan3D-2.1` 本地权重目录 |
+| `GAMEASSET_DINO_DIR` | `dinov2-giant` 本地权重目录（可选） |
+
+---
+
+## 四、节点使用要点与串联指南
+
+1. **道具批量工坊 Pro (`GameAssetPropStudio`)**
+   - 拖入 `workflows/canvas/pro_01_props_studio.json`，在面板左侧点选/拖入 `.csv`（示例：[examples/medieval_knight_props.csv](examples/medieval_knight_props.csv)）或切换单件手填。
+   - 勾选 `enable_lora` 选择自训 LoRA；若 `custom_nodes/comfyui_game_asset_nodes/lora_skills/` 中存在同名 Skill JSON，自动激活专属提示词模板与双图画风锚点审片。
+   - 勾选 `skip_completed` 可实现二次提交自动跳过已合格项（断点续跑）。
+2. **角色 2D 柔性绑定 Pro (`GameAssetCharacterStudio`)**
+   - 拖入 `workflows/canvas/pro_02_character_studio.json`，支持 CSV 批量（示例：[examples/demo_normal_characters.csv](examples/demo_normal_characters.csv)）或单人描述。
+   - 建议保持 `rig_view = three_quarter_right`、`enable_pose_guide = True`，生成后可在节点内直接切换 **待机 / 走路 / 骨骼 / 谐波权重热力图**，并一键打开目录获取 Spine 4.2 / 龙骨 5.5 / PSD 工程包。
+3. **3D 道具工坊 Pro (`GameAssetProp3DStudio`)**
+   - **独立使用**：拖入 `workflows/canvas/pro_03_prop3d_studio.json`，直接拖入任意透明 PNG 道具图即可生成四档零破面 `.glb`（默认 `16000,6000,2500,1000`）。
+   - **2D→3D 一站式串联**：拖入 `workflows/canvas/pro_04_prop_2d_to_3d_onestop.json`，已自动将 `GameAssetPropStudio.images` 连至 `GameAssetProp3DStudio.source_image`，一条画布直出 2D 图标与 3D 多档资产。
+   - 生成完成后，直接在节点内置的离线 Three.js 360° 视口内拖拽旋转、热切 `LOD0–LOD3`、开启线框或点击下载 GLB。
+
+---
+
+## 五、全部 16 个 ComfyUI V3 节点一览
+
+除上述 3 个一体化 Studio 节点外，套件还保留 13 个原子级 V3 节点供自由拼装（定义见 [nodes.py](custom_nodes/comfyui_game_asset_nodes/nodes.py)）：
+
+| 分组 | 节点 ID | 用途 |
+|---|---|---|
+| **一体化 Studio（3）** | `GameAssetPropStudio`、`GameAssetCharacterStudio`、`GameAssetProp3DStudio` | 道具批产、角色 0-Cut 绑定、一站式 2D→3D 多档 LOD |
+| **风格与 LoRA（2）** | `GameStyleConfig`、`GameLoraStackApply` | 4 套 JSON 画风预设、双槽 Krea 2 LoRA 无冲突路由与溯源 |
+| **道具流水线（5）** | `GameAssetCsvBatchLoader`、`GamePromptStyleGuard`、`GameAssetSpecNormalizer`、`GameAssetQualityGate`、`GameAssetManifestExporter` | CSV 导表、Qwen 扩写清洗、居中缩放、像素门禁、版本归档 |
+| **角色与场景（5）** | `GameCharacterCsvLoader`、`GameCharacterRigBuilder`、`GameCharacterViewAligner`、`GameSceneCsvLoader`、`GameSceneLayerPacker` | 角色拆件/三视图对齐、4 层视差横版场景打包与离线试走 |
+| **预览工具（1）** | `GameAssetOutputViewer` | 成品画廊预览 + 带沙箱校验的一键打开本地输出目录 |
+
+---
+
+## 六、纯 CPU 本地测试与无头编排
+
+无需 GPU 或模型权重即可运行全部 457 项纯 CPU 单元测试与工作流校验：
 
 ```powershell
 uv sync --locked --group dev
-.\.venv\Scripts\python.exe -m pytest -q
+$py = '.\.venv\Scripts\python.exe'
+& $py -B -X utf8 -m pytest -q -p no:cacheprovider
+& $py -m orchestrator report --manifest examples/outputs/manifest.json
 ```
 
-如需本机配置，复制 `config.example.yaml` 到 `config.yaml`，保留自己已有的配置。模型名称相对于 ComfyUI 对应的模型子目录。视觉质检默认关闭。使用 `--qc local_vlm` 启用经本机测试的 Qwen3-VL 与 TextGenerateV2 组合。
+---
 
-Copy `config.example.yaml` to `config.yaml` for local settings. Keep weights and secrets outside Git. Use `--qc local_vlm` to enable the local image reviewer.
+## 七、常见问题（FAQ）
 
-## Phase 3A · 批量执行 / Batch commands
+- **Q：节点启动报错找不到 `krea2_turbo_fp8_scaled.safetensors` 或 `BiRefNet-general.safetensors`？**  
+  A：请按第三节核对模型子目录与文件名；若本地权重文件名不同，可设置环境变量 `GAMEASSET_DEFAULT_UNET` / `GAMEASSET_DEFAULT_CLIP` / `GAMEASSET_DEFAULT_VAE` / `GAMEASSET_DEFAULT_BIREFNET`。
+- **Q：3D 节点提示 `3D 道具工坊运行环境缺失`？**  
+  A：请配置 `GAMEASSET_3D_ROOT`（或分别指定 `GAMEASSET_HY3D_PYTHON`、`GAMEASSET_BLENDER_EXE`），确认 Blender 4.2+ 可命令行执行。
+- **Q：没有下载 SAM 2.1 模型时，角色节点能运行吗？**  
+  A：可以，缺失 `models/sam2/` 时会自动回退到骨骼语义分区 + 谐波权重蒙皮，不影响 Spine / 龙骨导出。
+- **Q：产出文件保存在哪里？**  
+  A：统一归档在 `<ComfyUI根目录>/output/GameAsset-Flow/<run_id>/`，点击节点右下角「打开本地目录」按钮即可直达。
 
-[真机验收与逐图耗时](docs/VALIDATION_PHASE_3A.md) · [透明道具](docs/phase3a/01_props.jpg) · [角色套图](docs/phase3a/02_mira.jpg) · [雾港码头](docs/phase3a/03_quay.jpg) · [失败案例](docs/phase3a/04_review.jpg) · [Phase 2 记录](docs/VALIDATION_PHASE_2.md)
+---
 
-使用 `config.yaml` 配置本机回环地址、Krea 2 Turbo、Qwen3-VL 和 VAE。道具模板还要在 `<COMFYUI_ROOT>/models/background_removal/` 存放 `BiRefNet-general.safetensors`，将相同文件名填入 `comfyui.models.background_removal`。下载来源、许可和校验值见验收记录。运行时不会自动下载模型。
+## 八、开源协议与第三方模型声明 · License & Third-Party Notice
 
-下列命令在项目根目录执行。先离线校验和扫描，确认本机 ComfyUI 已启动后再运行 `run`。每条命令只处理对应的资产表。
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-Get-ChildItem workflows -Filter '*_api.json' | ForEach-Object { & $python -m orchestrator validate --workflow $_.FullName }
-& $python -m orchestrator scan --csv examples/props.csv --workflow workflows/01_prop_icon_batch_api.json --size 1024 --run-id demo_props --stage final --qc local_vlm --keep-attempts
-& $python -m orchestrator run --csv examples/props.csv --workflow workflows/01_prop_icon_batch_api.json --size 1024 --run-id demo_props --stage final --qc local_vlm --keep-attempts
-& $python -m orchestrator run --csv examples/characters.csv --limit 1 --workflow workflows/00_full_frame_base_api.json --ref-workflow workflows/02_character_consistency_api.json --run-id demo_character --stage final --qc local_vlm --keep-attempts
-& $python -m orchestrator run --csv examples/scenes.csv --location-group FOG_QUAY --workflow workflows/00_full_frame_base_api.json --ref-workflow workflows/03_scene_multiview_api.json --run-id demo_scene --stage final --qc local_vlm --keep-attempts
-& $python -m orchestrator report --manifest outputs/demo_props/manifest.json --out outputs/demo_props/report.md
-```
-
-- 按 Ctrl+C 后，用原批次 ID 与参数运行 `scan`、`run` 即可补缺。换表或换风格请使用新 ID。原图、清单和逐轮结果保存在被 Git 忽略的 `outputs/` 下。
-- `--size N` 覆盖所有步骤的生图边长。`--width W --height H` 可指定矩形，两者需同时给出，取 8 的正倍数且不超过 8192。道具交付边长仍由 CSV 决定。未指定时道具按 768 方图生成，角色按步骤选择画幅，场景默认 1280 × 720。
-- `--stage final` 时道具先抠图、规整再检查透明像素，角色和场景保留全幅。`--qc local_vlm` 追加本地五维评分。每步最多 5 轮，未通过时保留得分最高的候选并标记 `needs_review`。`--keep-attempts` 另存每一轮 PNG 和 JSON。
-- 首步使用 `--workflow`。有 `reference_id` 时，`--ref-workflow` 将上游已通过的 PNG 上传给本机 ComfyUI，绑定 `{{reference}}`。上游未通过会阻止衍生步骤。衍生图默认保存参考图 SHA-256 和评分记录。单独给带输入槽的主模板传图可用 `--reference`。
-- `--stage generate` 只做单次生图检查点，配合 `00_full_frame_base_api.json` 可保留 RGB 基线。该模式不产生已通过的上游成品，衍生工作流请选择 `final`。
-- `art_notes` 按 CSV 的资产 ID 增补美术说明，`style_overrides` 可按资产类型替换画风导语和构图要求。说明和画风通过最终提示词影响计划指纹。
-- `comfyui.models.loras` 声明全局模型权重，`asset_loras` 用原始资产 ID 覆盖。相同文件名原位替换，新文件追加，空列表清除该资产全部 LoRA。以下为结构示例，默认配置不挂载任何 LoRA。
-
-```yaml
-# 放在 comfyui.models 下
-loras:
-  - {name: "<STYLE_FILE>", weight: 0.6}
-asset_loras:
-  CHAR_MIRA_001:
-    - {name: "<CHARACTER_FILE>", weight: 0.7}
-  PROP_BELL_001: []
-```
-
-- 只有显式选择 `--backend cloud_api` 或 `--qc compatible` 才会使用对照接口。分别通过 `GAMEASSET_CLOUD_` 或 `GAMEASSET_VISION_` 前缀加上 `BASE_URL`、`MODEL`、`API_KEY` 配置进程环境。地址包含版本前缀，远程服务必须使用 HTTPS。外部生成会发送提示词，外部质检还会发送图片。请勿把密钥写入仓库。
-
-For a local batch, run the commands above against a loopback ComfyUI server. Resume with identical arguments. A generation checkpoint preserves RGB output without certifying a finished transparent icon. External comparison backends are opt-in.
-
-## 示例表 / Example sheets
-
-| 文件 | 内容 | 读取约定 |
-| --- | --- | --- |
-| [props.csv](examples/props.csv) | 10 件道具，4 档品质 | `target_size` 为图标边长，单位为像素 |
-| [characters.csv](examples/characters.csv) | 4 名独立角色和 1 组群演 | `group_flag` 用 `true/false`。最高规格留空时沿用原档位，服装变体用 `\|` 分隔 |
-| [scenes.csv](examples/scenes.csv) | 雾港码头、芦灯工坊各 4 个镜头 | 每组以全景确定空间关系，正打、反打、夜景都引用同组全景的 ID |
-
-三表使用 UTF-8，资产 ID 全局唯一。道具和角色引用 [`fantasy_handpainted@v1`](custom_nodes/comfyui_game_asset_nodes/style_profiles/fantasy_handpainted.json)，场景沿用默认风格。
-
-The sheets use UTF-8 and unique IDs. Each location has an establishing view, a shot, a reverse shot and a night variant. The last three reference the same establishing view.
-
-## 单图验证 / One-image check
-
-用装有本项目运行依赖的 ComfyUI Python 运行下列命令。两个尖括号参数需替换为本机路径。验证脚本在独立目录中调用真实 V3 加载器和图执行器，只加载本项目的自定义节点，无需启动网页、模型服务或训练任务。
-
-```powershell
-& '<COMFYUI_PYTHON>' -B -s -X utf8 tests/comfy_smoke.py --comfy-root '<COMFYUI_ROOT>'
-```
-
-Run this from the project root with the host interpreter. The test uses a synthetic RGBA bell and writes local results under `outputs/phase1-smoke/`. To use the nodes in a canvas, add the checkout's `custom_nodes/` to the host's custom node paths. Keep the adjacent `core/` directory in place.
-
-| 节点 | 输入与连接 |
-| --- | --- |
-| GamePromptStyleGuard | 选择 `id@version` 画风。道具使用配置定义的类别名，角色和场景允许配饰。将 `final_prompt` 接到导出节点 |
-| GameAssetSpecNormalizer | 输入一张 RGBA 图，或 RGB 图与同尺寸遮罩。LoadImage 用 `transparency`，前景抠图用 `foreground`。同时输出 64 和 128 像素缩略图 |
-| GameAssetQualityGate | 将 `rgba` 接到 `image`，两节点的目标尺寸和透明度阈值保持一致。输出 `checked`、是否通过和 JSON 报告 |
-| GameAssetManifestExporter | 将 `checked` 接到同名输入，填写批次和资产信息。结果按 `<OUTPUT_ROOT>/GameAsset-Flow/<run_id>/` 保存，未通过的图保留为 `needs_review` |
-
-[Phase 1 验收记录 / Validation report](docs/VALIDATION_PHASE_1.md)
-
-## 模块边界 / Module boundaries
-
-- `core/` 保持纯 Python，可独立做 CPU 测试。Keep the core independent of ComfyUI and GPU libraries.
-- `custom_nodes/` 只做节点注册与输入输出转换。The V3 adapter only handles registration and transport.
-- `orchestrator/` 负责读取和执行计划，`workflows/` 存放 API 模板。训练和引擎桥接仍为预留目录。Training and engine integration are out of scope.
-
-[Phase 0 验收记录 / Validation report](docs/VALIDATION_PHASE_0.md)
+- **本项目原创代码**：本仓库内的原创 Python / JS / JSON / 文档代码采用 [MIT License](LICENSE) 开源（不涵盖任何第三方模型权重与外部二进制程序）。
+- **内置前端依赖**：`custom_nodes/comfyui_game_asset_nodes/web/vendor/` 中打包的 Three.js r170 模块遵循其原始 [MIT License](THIRD_PARTY_LICENSES.md)。
+- **第三方模型与工具**：本仓库**不包含、不二次分发**任何模型权重、Blender 程序或 Hunyuan3D 源码。用户需自行从官方渠道下载并遵守对应许可条款，详见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)：
+  - **Tencent Hunyuan3D-2.1**：遵循 [Tencent Hunyuan 3D 2.1 Community License Agreement](https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE)（Copyright © 2025 Tencent. All Rights Reserved.）。该协议包含 **月活 100 万（1M MAU）免费商用上限**、**禁止用于训练或改进其他 AI 模型**以及**不适用于欧盟（EU）、英国（UK）和韩国（South Korea）地区**等限制。
+  - **非背书与免责声明**：本项目为个人独立开源工具，与腾讯（Tencent）、Krea、Meta、Comfy-Org、Blender Foundation 等任何第三方机构**无隶属、关联、赞助或背书关系**。

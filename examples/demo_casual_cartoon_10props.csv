@@ -1,0 +1,11 @@
+asset_id,name,category,rarity,description,target_size,style_profile
+CASUAL_BAG_001,探险家皮革背包,bag,rare,圆润可爱的暖棕皮革卡通探险双肩背包，大翻盖配亮黄色金属圆扣与双肩带，正面缝有饱满鼓起的小口袋和明快车线,512,casual_cartoon@v1
+CASUAL_CHEST_001,蓝金船锚宝箱,chest,epic,饱满圆润的亮蓝色木质海岛小宝箱，包着明黄色厚圆金边与圆头大铆钉，正面中央嵌着白色小船锚徽章，造型讨喜可爱,512,casual_cartoon@v1
+CASUAL_POTION_001,草莓果酱甜罐,flask,common,圆嘟嘟的透明玻璃果酱罐，装满红彤彤晶莹草莓果酱与完整草莓粒，罐口盖着红白格子布与黄色麻绳蝴蝶结,512,casual_cartoon@v1
+CASUAL_CAKE_001,蜂蜜浆果小蛋糕,food,common,松软可爱的双层奶油小蛋糕，淋着金黄诱人融化蜂蜜糖浆，顶部点缀饱满红草莓、蓝莓与翠绿薄荷叶,512,casual_cartoon@v1
+CASUAL_CAN_001,阳光黄金洒水壶,tool,uncommon,圆润萌趣的明黄色复古金属园艺洒水壶，大圆莲蓬喷头与弧形粗提手，壶身画着一朵俏皮的小白花图案,512,casual_cartoon@v1
+CASUAL_COMPASS_001,航海黄金指南针,compass,rare,圆润精致的亮金色翻盖怀表式航海指南针，奶油白表盘上配着红蓝双向粗指针，顶部带大圆金属吊环,512,casual_cartoon@v1
+CASUAL_HAT_001,夏日向日葵草帽,armor,common,宽檐圆顶的金黄编织休闲草帽，帽冠系着天蓝色蝴蝶结丝带，侧边别着一朵饱满亮眼的向日葵花朵,512,casual_cartoon@v1
+CASUAL_JAR_001,彩虹星星糖果罐,potion,uncommon,胖乎乎的圆肚玻璃糖果罐，里面塞满红橙黄绿紫五彩星星糖果，顶部扣着粉色圆球把手密封盖,512,casual_cartoon@v1
+CASUAL_BADGE_001,幸运四叶草徽章,crest,rare,圆润厚实的黄金边框荣誉徽章，翠绿釉面底盘上浮雕着饱满发光的嫩绿四叶草，顶部饰有迷你红丝带蝴蝶结,512,casual_cartoon@v1
+CASUAL_TROPHY_001,星光宝石冠军杯,trophy,epic,闪亮圆润的纯金双耳卡通冠军奖杯，杯身正中镶嵌大颗粉红心形宝石，稳坐深棕圆木底座配金色铭牌,512,casual_cartoon@v1

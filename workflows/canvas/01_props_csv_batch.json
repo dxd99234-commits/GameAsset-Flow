@@ -1,0 +1,2068 @@
+{
+  "id": "bd3570bd-18a3-43bf-a2c6-88204e571a6a",
+  "revision": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameAssetCsvBatchLoader",
+      "pos": [
+        20,
+        182
+      ],
+      "size": [
+        407,
+        379
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "slot_index": 0,
+          "links": [
+            2,
+            18,
+            21,
+            23
+          ],
+          "shape": 6
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "slot_index": 1,
+          "links": [
+            10
+          ],
+          "shape": 6
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            1
+          ],
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameAssetCsvBatchLoader"
+      },
+      "widgets_values": [
+        "examples/props.csv",
+        "canvas_props_batch",
+        1,
+        3,
+        42,
+        true,
+        true,
+        ""
+      ],
+      "title": "道具导表  ·  只需在这里设置",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 2,
+      "type": "PreviewAny",
+      "pos": [
+        20,
+        637
+      ],
+      "size": [
+        407,
+        247
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "待生成清单  ·  名称 / 规格 / 种子",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        20,
+        953
+      ],
+      "size": [
+        407,
+        163
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "直接运行    前 3 件，256 / 256 / 512 px\n扩充批次    limit 改为 4 补第 4 件，0 读到表尾\n粘贴试跑    csv_text 含表头，优先于文件\n另起批次    修改 run_id，重做可关闭 skip_completed\n\n已接 asset_spec 的节点以表格为准。\n输出在 ComfyUI 输出目录的 GameAsset-Flow 下。"
+      ],
+      "title": "画布使用说明",
+      "color": "#21483f",
+      "bgcolor": "#162e2c"
+    },
+    {
+      "id": 4,
+      "type": "GamePromptStyleGuard",
+      "pos": [
+        546,
+        182
+      ],
+      "size": [
+        310,
+        242
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            4,
+            24
+          ]
+        },
+        {
+          "name": "warnings",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GamePromptStyleGuard"
+      },
+      "widgets_values": [
+        "",
+        "bell",
+        "prop",
+        "common",
+        "fantasy_handpainted@v1"
+      ],
+      "title": "风格护栏  ·  从表格读取",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 5,
+      "type": "CLIPLoader",
+      "pos": [
+        546,
+        511
+      ],
+      "size": [
+        310,
+        121
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "title": "文本编码器  ·  Qwen3-VL",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 6,
+      "type": "UNETLoader",
+      "pos": [
+        546,
+        720
+      ],
+      "size": [
+        310,
+        92
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "生成模型  ·  Krea 2 Turbo",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 7,
+      "type": "VAELoader",
+      "pos": [
+        546,
+        935
+      ],
+      "size": [
+        310,
+        77
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "title": "图像解码器  ·  VAE",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [
+        919,
+        182
+      ],
+      "size": [
+        277,
+        130
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            5,
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "正向条件  ·  风格提示词",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 9,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        919,
+        400
+      ],
+      "size": [
+        277,
+        65
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": [],
+      "title": "负向条件  ·  置零",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 10,
+      "type": "EmptyLatentImage",
+      "pos": [
+        919,
+        547
+      ],
+      "size": [
+        277,
+        114
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "title": "画幅  ·  每件独立采样",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        1307,
+        182
+      ],
+      "size": [
+        320,
+        311
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 8
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 9
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 10,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "title": "Krea 2 Turbo  ·  8 步 / CFG 1",
+      "color": "#51436e",
+      "bgcolor": "#29243d"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        1307,
+        584
+      ],
+      "size": [
+        320,
+        75
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            13,
+            15,
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "解码  ·  原始 RGB",
+      "color": "#51436e",
+      "bgcolor": "#29243d"
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [
+        1307,
+        757
+      ],
+      "size": [
+        320,
+        355
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "抠图前  ·  1024 px",
+      "color": "#51436e",
+      "bgcolor": "#29243d"
+    },
+    {
+      "id": 14,
+      "type": "LoadBackgroundRemovalModel",
+      "pos": [
+        1754,
+        182
+      ],
+      "size": [
+        324,
+        82
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "bg_model",
+          "type": "BACKGROUND_REMOVAL",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadBackgroundRemovalModel"
+      },
+      "widgets_values": [
+        "BiRefNet-general.safetensors"
+      ],
+      "title": "抠图模型  ·  BiRefNet",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 15,
+      "type": "RemoveBackground",
+      "pos": [
+        1754,
+        353
+      ],
+      "size": [
+        324,
+        81
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bg_removal_model",
+          "type": "BACKGROUND_REMOVAL",
+          "link": 14
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RemoveBackground"
+      },
+      "widgets_values": [],
+      "title": "前景遮罩  ·  分离背景",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 16,
+      "type": "GameAssetSpecNormalizer",
+      "pos": [
+        1754,
+        525
+      ],
+      "size": [
+        324,
+        193
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 17
+        },
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            19,
+            20
+          ]
+        },
+        {
+          "name": "thumb64",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "thumb128",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameAssetSpecNormalizer"
+      },
+      "widgets_values": [
+        "512",
+        8,
+        0.78,
+        "foreground"
+      ],
+      "title": "图标规格化  ·  尺寸取自表格",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "pos": [
+        1754,
+        788
+      ],
+      "size": [
+        324,
+        323
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "透明底成品  ·  按表格顺序",
+      "color": "#185950",
+      "bgcolor": "#133836"
+    },
+    {
+      "id": 18,
+      "type": "GameAssetQualityGate",
+      "pos": [
+        2202,
+        182
+      ],
+      "size": [
+        403,
+        121
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 20
+        },
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "checked",
+          "type": "GAME_ASSET_CHECKED",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "passed",
+          "type": "BOOLEAN",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "rule_gate",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameAssetQualityGate"
+      },
+      "widgets_values": [
+        "512",
+        8
+      ],
+      "title": "像素检查  ·  按行核对",
+      "color": "#76472c",
+      "bgcolor": "#39291f"
+    },
+    {
+      "id": 19,
+      "type": "GameAssetManifestExporter",
+      "pos": [
+        2202,
+        399
+      ],
+      "size": [
+        403,
+        406
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "checked",
+          "type": "GAME_ASSET_CHECKED",
+          "link": 22
+        },
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "link": 23
+        },
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "link": 24,
+          "widget": {
+            "name": "final_prompt"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "selected_file",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            25
+          ]
+        },
+        {
+          "name": "item_json",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameAssetManifestExporter"
+      },
+      "widgets_values": [
+        "canvas_props_batch",
+        "PROP_BELL_001",
+        "退潮铃",
+        "prop",
+        "common",
+        "fantasy_handpainted@v1",
+        "",
+        "{\"backend\":\"comfyui_local\",\"workflow\":\"01_props_csv_batch\",\"base_model\":\"krea2_turbo_fp8_scaled.safetensors\",\"loras\":[]}",
+        "",
+        "R",
+        ""
+      ],
+      "title": "资产归档  ·  自动读取批次与资产 ID",
+      "color": "#76472c",
+      "bgcolor": "#39291f"
+    },
+    {
+      "id": 20,
+      "type": "PreviewAny",
+      "pos": [
+        2202,
+        881
+      ],
+      "size": [
+        403,
+        229
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "本轮归档  ·  相对路径",
+      "color": "#76472c",
+      "bgcolor": "#39291f"
+    },
+    {
+      "id": 21,
+      "type": "PreviewAny",
+      "pos": [
+        919,
+        910
+      ],
+      "size": [
+        277,
+        180
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "提示词检查  ·  冲突提醒",
+      "color": "#2b456b",
+      "bgcolor": "#1c2a40"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      2,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      1,
+      0,
+      4,
+      0,
+      "GAME_ASSET_SPEC"
+    ],
+    [
+      3,
+      5,
+      0,
+      8,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      4,
+      0,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      5,
+      8,
+      0,
+      9,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      6,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      8,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      9,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      10,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      10,
+      1,
+      1,
+      11,
+      4,
+      "INT"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      12,
+      7,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      0,
+      "BACKGROUND_REMOVAL"
+    ],
+    [
+      15,
+      12,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      16,
+      12,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      15,
+      0,
+      16,
+      1,
+      "MASK"
+    ],
+    [
+      18,
+      1,
+      0,
+      16,
+      2,
+      "GAME_ASSET_SPEC"
+    ],
+    [
+      19,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      16,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      21,
+      1,
+      0,
+      18,
+      1,
+      "GAME_ASSET_SPEC"
+    ],
+    [
+      22,
+      18,
+      0,
+      19,
+      0,
+      "GAME_ASSET_CHECKED"
+    ],
+    [
+      23,
+      1,
+      0,
+      19,
+      1,
+      "GAME_ASSET_SPEC"
+    ],
+    [
+      24,
+      4,
+      0,
+      19,
+      2,
+      "STRING"
+    ],
+    [
+      25,
+      19,
+      0,
+      20,
+      0,
+      "STRING"
+    ],
+    [
+      26,
+      4,
+      1,
+      21,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   导入道具表   /   CSV",
+      "bounding": [
+        0,
+        90,
+        448,
+        1049
+      ],
+      "color": "#24776c",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   提示词与模型   /   KREA 2",
+      "bounding": [
+        528,
+        90,
+        689,
+        1049
+      ],
+      "color": "#345a83",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03   逐件生成   /   SAMPLE",
+      "bounding": [
+        1289,
+        90,
+        358,
+        1049
+      ],
+      "color": "#455788",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04   透明图标   /   MATTE",
+      "bounding": [
+        1736,
+        90,
+        360,
+        1049
+      ],
+      "color": "#286e6e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05   像素检查与归档   /   EXPORT",
+      "bounding": [
+        2184,
+        90,
+        439,
+        1049
+      ],
+      "color": "#906034",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.605,
+      "offset": [
+        130,
+        129
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "reroutes": [
+      {
+        "id": 1,
+        "pos": [
+          462,
+          191
+        ],
+        "linkIds": [
+          2,
+          18,
+          21,
+          23
+        ]
+      },
+      {
+        "id": 2,
+        "pos": [
+          490,
+          -24
+        ],
+        "linkIds": [
+          18,
+          21,
+          23
+        ],
+        "parentId": 1
+      },
+      {
+        "id": 3,
+        "pos": [
+          1686,
+          -24
+        ],
+        "linkIds": [
+          18,
+          21,
+          23
+        ],
+        "parentId": 2
+      },
+      {
+        "id": 4,
+        "pos": [
+          2121,
+          -24
+        ],
+        "linkIds": [
+          21,
+          23
+        ],
+        "parentId": 3
+      },
+      {
+        "id": 5,
+        "pos": [
+          442,
+          238
+        ],
+        "linkIds": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "pos": [
+          442,
+          587
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 5
+      },
+      {
+        "id": 7,
+        "pos": [
+          8,
+          587
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 6
+      },
+      {
+        "id": 8,
+        "pos": [
+          8,
+          636
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 7
+      },
+      {
+        "id": 9,
+        "pos": [
+          879,
+          519
+        ],
+        "linkIds": [
+          3
+        ]
+      },
+      {
+        "id": 10,
+        "pos": [
+          879,
+          189
+        ],
+        "linkIds": [
+          3
+        ],
+        "parentId": 9
+      },
+      {
+        "id": 11,
+        "pos": [
+          1208,
+          345
+        ],
+        "linkIds": [
+          5
+        ]
+      },
+      {
+        "id": 12,
+        "pos": [
+          901,
+          345
+        ],
+        "linkIds": [
+          5
+        ],
+        "parentId": 11
+      },
+      {
+        "id": 13,
+        "pos": [
+          901,
+          407
+        ],
+        "linkIds": [
+          5
+        ],
+        "parentId": 12
+      },
+      {
+        "id": 14,
+        "pos": [
+          1087,
+          725
+        ],
+        "linkIds": [
+          6
+        ]
+      },
+      {
+        "id": 15,
+        "pos": [
+          1237,
+          725
+        ],
+        "linkIds": [
+          6
+        ],
+        "parentId": 14
+      },
+      {
+        "id": 16,
+        "pos": [
+          1237,
+          191
+        ],
+        "linkIds": [
+          6
+        ],
+        "parentId": 15
+      },
+      {
+        "id": 17,
+        "pos": [
+          1253,
+          409
+        ],
+        "linkIds": [
+          8
+        ]
+      },
+      {
+        "id": 18,
+        "pos": [
+          1253,
+          225
+        ],
+        "linkIds": [
+          8
+        ],
+        "parentId": 17
+      },
+      {
+        "id": 19,
+        "pos": [
+          1266,
+          557
+        ],
+        "linkIds": [
+          9
+        ]
+      },
+      {
+        "id": 20,
+        "pos": [
+          1266,
+          244
+        ],
+        "linkIds": [
+          9
+        ],
+        "parentId": 19
+      },
+      {
+        "id": 21,
+        "pos": [
+          475,
+          208
+        ],
+        "linkIds": [
+          10
+        ]
+      },
+      {
+        "id": 22,
+        "pos": [
+          506,
+          14
+        ],
+        "linkIds": [
+          10
+        ],
+        "parentId": 21
+      },
+      {
+        "id": 23,
+        "pos": [
+          1280,
+          14
+        ],
+        "linkIds": [
+          10
+        ],
+        "parentId": 22
+      },
+      {
+        "id": 24,
+        "pos": [
+          1280,
+          261
+        ],
+        "linkIds": [
+          10
+        ],
+        "parentId": 23
+      },
+      {
+        "id": 25,
+        "pos": [
+          1639,
+          528
+        ],
+        "linkIds": [
+          11
+        ]
+      },
+      {
+        "id": 26,
+        "pos": [
+          1298,
+          528
+        ],
+        "linkIds": [
+          11
+        ],
+        "parentId": 25
+      },
+      {
+        "id": 27,
+        "pos": [
+          1298,
+          593
+        ],
+        "linkIds": [
+          11
+        ],
+        "parentId": 26
+      },
+      {
+        "id": 28,
+        "pos": [
+          884,
+          945
+        ],
+        "linkIds": [
+          12
+        ]
+      },
+      {
+        "id": 29,
+        "pos": [
+          884,
+          836
+        ],
+        "linkIds": [
+          12
+        ],
+        "parentId": 28
+      },
+      {
+        "id": 30,
+        "pos": [
+          1283,
+          836
+        ],
+        "linkIds": [
+          12
+        ],
+        "parentId": 29
+      },
+      {
+        "id": 31,
+        "pos": [
+          1283,
+          611
+        ],
+        "linkIds": [
+          12
+        ],
+        "parentId": 30
+      },
+      {
+        "id": 32,
+        "pos": [
+          1658,
+          593
+        ],
+        "linkIds": [
+          13,
+          15,
+          16
+        ]
+      },
+      {
+        "id": 33,
+        "pos": [
+          1658,
+          698
+        ],
+        "linkIds": [
+          13
+        ],
+        "parentId": 32
+      },
+      {
+        "id": 34,
+        "pos": [
+          1298,
+          698
+        ],
+        "linkIds": [
+          13
+        ],
+        "parentId": 33
+      },
+      {
+        "id": 35,
+        "pos": [
+          1298,
+          765
+        ],
+        "linkIds": [
+          13
+        ],
+        "parentId": 34
+      },
+      {
+        "id": 36,
+        "pos": [
+          2085,
+          303
+        ],
+        "linkIds": [
+          14
+        ]
+      },
+      {
+        "id": 37,
+        "pos": [
+          1745,
+          303
+        ],
+        "linkIds": [
+          14
+        ],
+        "parentId": 36
+      },
+      {
+        "id": 38,
+        "pos": [
+          1745,
+          363
+        ],
+        "linkIds": [
+          14
+        ],
+        "parentId": 37
+      },
+      {
+        "id": 39,
+        "pos": [
+          1714,
+          593
+        ],
+        "linkIds": [
+          15
+        ],
+        "parentId": 32
+      },
+      {
+        "id": 40,
+        "pos": [
+          1714,
+          380
+        ],
+        "linkIds": [
+          15
+        ],
+        "parentId": 39
+      },
+      {
+        "id": 41,
+        "pos": [
+          1729,
+          534
+        ],
+        "linkIds": [
+          16
+        ],
+        "parentId": 32
+      },
+      {
+        "id": 42,
+        "pos": [
+          2085,
+          476
+        ],
+        "linkIds": [
+          17
+        ]
+      },
+      {
+        "id": 43,
+        "pos": [
+          1746,
+          476
+        ],
+        "linkIds": [
+          17
+        ],
+        "parentId": 42
+      },
+      {
+        "id": 44,
+        "pos": [
+          1746,
+          551
+        ],
+        "linkIds": [
+          17
+        ],
+        "parentId": 43
+      },
+      {
+        "id": 45,
+        "pos": [
+          1686,
+          569
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 3
+      },
+      {
+        "id": 46,
+        "pos": [
+          2110,
+          534
+        ],
+        "linkIds": [
+          19,
+          20
+        ]
+      },
+      {
+        "id": 47,
+        "pos": [
+          2110,
+          751
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 46
+      },
+      {
+        "id": 48,
+        "pos": [
+          1744,
+          751
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 47
+      },
+      {
+        "id": 49,
+        "pos": [
+          1744,
+          796
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 48
+      },
+      {
+        "id": 50,
+        "pos": [
+          2148,
+          534
+        ],
+        "linkIds": [
+          20
+        ],
+        "parentId": 46
+      },
+      {
+        "id": 51,
+        "pos": [
+          2148,
+          191
+        ],
+        "linkIds": [
+          20
+        ],
+        "parentId": 50
+      },
+      {
+        "id": 52,
+        "pos": [
+          2121,
+          210
+        ],
+        "linkIds": [
+          21
+        ],
+        "parentId": 4
+      },
+      {
+        "id": 53,
+        "pos": [
+          2613,
+          338
+        ],
+        "linkIds": [
+          22
+        ]
+      },
+      {
+        "id": 54,
+        "pos": [
+          2192,
+          338
+        ],
+        "linkIds": [
+          22
+        ],
+        "parentId": 53
+      },
+      {
+        "id": 55,
+        "pos": [
+          2192,
+          408
+        ],
+        "linkIds": [
+          22
+        ],
+        "parentId": 54
+      },
+      {
+        "id": 56,
+        "pos": [
+          2132,
+          425
+        ],
+        "linkIds": [
+          23
+        ],
+        "parentId": 4
+      },
+      {
+        "id": 57,
+        "pos": [
+          870,
+          192
+        ],
+        "linkIds": [
+          24
+        ]
+      },
+      {
+        "id": 58,
+        "pos": [
+          895,
+          52
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 57
+      },
+      {
+        "id": 59,
+        "pos": [
+          2166,
+          52
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 58
+      },
+      {
+        "id": 60,
+        "pos": [
+          2166,
+          444
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 59
+      },
+      {
+        "id": 61,
+        "pos": [
+          2613,
+          837
+        ],
+        "linkIds": [
+          25
+        ]
+      },
+      {
+        "id": 62,
+        "pos": [
+          2192,
+          837
+        ],
+        "linkIds": [
+          25
+        ],
+        "parentId": 61
+      },
+      {
+        "id": 63,
+        "pos": [
+          2192,
+          891
+        ],
+        "linkIds": [
+          25
+        ],
+        "parentId": 62
+      },
+      {
+        "id": 64,
+        "pos": [
+          868,
+          209
+        ],
+        "linkIds": [
+          26
+        ]
+      },
+      {
+        "id": 65,
+        "pos": [
+          868,
+          873
+        ],
+        "linkIds": [
+          26
+        ],
+        "parentId": 64
+      },
+      {
+        "id": 66,
+        "pos": [
+          904,
+          919
+        ],
+        "linkIds": [
+          26
+        ],
+        "parentId": 65
+      }
+    ],
+    "linkExtensions": [
+      {
+        "id": 1,
+        "parentId": 8
+      },
+      {
+        "id": 2,
+        "parentId": 1
+      },
+      {
+        "id": 3,
+        "parentId": 10
+      },
+      {
+        "id": 5,
+        "parentId": 13
+      },
+      {
+        "id": 6,
+        "parentId": 16
+      },
+      {
+        "id": 8,
+        "parentId": 18
+      },
+      {
+        "id": 9,
+        "parentId": 20
+      },
+      {
+        "id": 10,
+        "parentId": 24
+      },
+      {
+        "id": 11,
+        "parentId": 27
+      },
+      {
+        "id": 12,
+        "parentId": 31
+      },
+      {
+        "id": 13,
+        "parentId": 35
+      },
+      {
+        "id": 14,
+        "parentId": 38
+      },
+      {
+        "id": 15,
+        "parentId": 40
+      },
+      {
+        "id": 16,
+        "parentId": 41
+      },
+      {
+        "id": 17,
+        "parentId": 44
+      },
+      {
+        "id": 18,
+        "parentId": 45
+      },
+      {
+        "id": 19,
+        "parentId": 49
+      },
+      {
+        "id": 20,
+        "parentId": 51
+      },
+      {
+        "id": 21,
+        "parentId": 52
+      },
+      {
+        "id": 22,
+        "parentId": 55
+      },
+      {
+        "id": 23,
+        "parentId": 56
+      },
+      {
+        "id": 24,
+        "parentId": 60
+      },
+      {
+        "id": 25,
+        "parentId": 63
+      },
+      {
+        "id": 26,
+        "parentId": 66
+      }
+    ]
+  },
+  "version": 0.4,
+  "last_node_id": 21,
+  "last_link_id": 26
+}

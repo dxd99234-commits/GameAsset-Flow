@@ -1,0 +1,2129 @@
+{
+  "id": "2fc51f6d-ed73-47f8-b888-5f0b19e8da49",
+  "revision": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameCharacterCsvLoader",
+      "pos": [
+        18,
+        178
+      ],
+      "size": [
+        413,
+        329
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "character_spec",
+          "type": "GAME_CHARACTER_SPEC",
+          "slot_index": 0,
+          "links": [
+            18
+          ],
+          "shape": 6
+        },
+        {
+          "name": "apose_prompt",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            3
+          ],
+          "shape": 6
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "slot_index": 2,
+          "links": [
+            9
+          ],
+          "shape": 6
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": [
+            1
+          ],
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameCharacterCsvLoader"
+      },
+      "widgets_values": [
+        "examples/characters.csv",
+        "canvas_character_walk_ankle",
+        "CHAR_MIRA_001",
+        1,
+        1,
+        40,
+        true,
+        "",
+        "three_quarter_right"
+      ],
+      "title": "选角色  ·  从文字起稿",
+      "color": "#277466",
+      "bgcolor": "#173731"
+    },
+    {
+      "id": 2,
+      "type": "PreviewAny",
+      "pos": [
+        18,
+        571
+      ],
+      "size": [
+        413,
+        103
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "本轮角色  ·  档位与种子",
+      "color": "#277466",
+      "bgcolor": "#173731"
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        528,
+        178
+      ],
+      "size": [
+        355,
+        125
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            2,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "title": "编码 / 手部复核  ·  Qwen3-VL",
+      "color": "#385d8c",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [
+        528,
+        385
+      ],
+      "size": [
+        355,
+        126
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 3,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            4,
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "3/4 朝右  ·  读取策划表",
+      "color": "#385d8c",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 5,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        528,
+        594
+      ],
+      "size": [
+        355,
+        65
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": [],
+      "title": "负向条件  ·  置零",
+      "color": "#385d8c",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 6,
+      "type": "UNETLoader",
+      "pos": [
+        984,
+        178
+      ],
+      "size": [
+        358,
+        86
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_fp8_scaled.safetensors",
+        "default"
+      ],
+      "title": "Krea 2 Turbo",
+      "color": "#675184",
+      "bgcolor": "#2b2340"
+    },
+    {
+      "id": 7,
+      "type": "EmptyLatentImage",
+      "pos": [
+        984,
+        340
+      ],
+      "size": [
+        358,
+        112
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        896,
+        1344,
+        1
+      ],
+      "title": "全身画幅  ·  896 × 1344",
+      "color": "#675184",
+      "bgcolor": "#2b2340"
+    },
+    {
+      "id": 8,
+      "type": "VAELoader",
+      "pos": [
+        984,
+        565
+      ],
+      "size": [
+        358,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "title": "解码器  ·  Qwen-Image VAE",
+      "color": "#675184",
+      "bgcolor": "#2b2340"
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [
+        1444,
+        178
+      ],
+      "size": [
+        322,
+        294
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 6
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 7
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 8
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 9,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "title": "采样  ·  每个角色独立种子",
+      "color": "#675184",
+      "bgcolor": "#2b2340"
+    },
+    {
+      "id": 10,
+      "type": "VAEDecode",
+      "pos": [
+        1444,
+        565
+      ],
+      "size": [
+        322,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 10
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            13,
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "title": "解码  ·  原始全身图",
+      "color": "#675184",
+      "bgcolor": "#2b2340"
+    },
+    {
+      "id": 11,
+      "type": "LoadBackgroundRemovalModel",
+      "pos": [
+        1871,
+        178
+      ],
+      "size": [
+        258,
+        85
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "bg_model",
+          "type": "BACKGROUND_REMOVAL",
+          "slot_index": 0,
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadBackgroundRemovalModel"
+      },
+      "widgets_values": [
+        "BiRefNet-general.safetensors"
+      ],
+      "title": "BiRefNet  ·  分离前景",
+      "color": "#326c77",
+      "bgcolor": "#14323b"
+    },
+    {
+      "id": 12,
+      "type": "RemoveBackground",
+      "pos": [
+        1871,
+        335
+      ],
+      "size": [
+        258,
+        78
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bg_removal_model",
+          "type": "BACKGROUND_REMOVAL",
+          "link": 12
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RemoveBackground"
+      },
+      "widgets_values": [],
+      "title": "前景遮罩",
+      "color": "#326c77",
+      "bgcolor": "#14323b"
+    },
+    {
+      "id": 13,
+      "type": "InvertMask",
+      "pos": [
+        1871,
+        486
+      ],
+      "size": [
+        258,
+        66
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "widgets_values": [],
+      "title": "转换为透明度遮罩",
+      "color": "#326c77",
+      "bgcolor": "#14323b"
+    },
+    {
+      "id": 14,
+      "type": "JoinImageWithAlpha",
+      "pos": [
+        2156,
+        178
+      ],
+      "size": [
+        248,
+        86
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            17,
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "widgets_values": [],
+      "title": "合成 RGBA",
+      "color": "#326c77",
+      "bgcolor": "#14323b"
+    },
+    {
+      "id": 15,
+      "type": "GameCharacterRigBuilder",
+      "pos": [
+        2156,
+        352
+      ],
+      "size": [
+        248,
+        146
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "apose",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "character_spec",
+          "type": "GAME_CHARACTER_SPEC",
+          "link": 18
+        },
+        {
+          "name": "hand_clip",
+          "type": "CLIP",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rig_preview",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "parts_sheet",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            23
+          ]
+        },
+        {
+          "name": "rig_report",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "export_dir",
+          "type": "STRING",
+          "slot_index": 3,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GameCharacterRigBuilder"
+      },
+      "widgets_values": [
+        "three_quarter_right"
+      ],
+      "title": "验手  ·  补面  ·  拆件",
+      "color": "#925633",
+      "bgcolor": "#36271f"
+    },
+    {
+      "id": 16,
+      "type": "PreviewAny",
+      "pos": [
+        2156,
+        557
+      ],
+      "size": [
+        248,
+        119
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "输出目录或拦截原因",
+      "color": "#925633",
+      "bgcolor": "#36271f"
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "pos": [
+        22,
+        867
+      ],
+      "size": [
+        387,
+        623
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "A   完整立绘   ·   RGBA",
+      "color": "#277466",
+      "bgcolor": "#173731"
+    },
+    {
+      "id": 18,
+      "type": "PreviewImage",
+      "pos": [
+        466,
+        867
+      ],
+      "size": [
+        387,
+        623
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "B   关节定位   ·   COCO 17",
+      "color": "#385d8c",
+      "bgcolor": "#1c2a40"
+    },
+    {
+      "id": 19,
+      "type": "PreviewImage",
+      "pos": [
+        916,
+        867
+      ],
+      "size": [
+        845,
+        623
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "C   12 层拆件   ·   独立脚踝      +      D   8 帧试走",
+      "color": "#326c77",
+      "bgcolor": "#14323b"
+    },
+    {
+      "id": 20,
+      "type": "PreviewAny",
+      "pos": [
+        1870,
+        867
+      ],
+      "size": [
+        534,
+        623
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [],
+      "title": "关键点  ·  轮廓  ·  双手检查与原文",
+      "color": "#925633",
+      "bgcolor": "#36271f"
+    },
+    {
+      "id": 21,
+      "type": "Note",
+      "pos": [
+        1871,
+        604
+      ],
+      "size": [
+        258,
+        72
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "右向出 12 件，保留手检线。\n正面请同时改两处 rig_view\n并换 run_id，详见画布指南。"
+      ],
+      "title": "操作提示",
+      "color": "#925633",
+      "bgcolor": "#36271f"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      3,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      1,
+      1,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      5,
+      6,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      4,
+      0,
+      9,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      5,
+      0,
+      9,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      8,
+      7,
+      0,
+      9,
+      3,
+      "LATENT"
+    ],
+    [
+      9,
+      1,
+      2,
+      9,
+      4,
+      "INT"
+    ],
+    [
+      10,
+      9,
+      0,
+      10,
+      0,
+      "LATENT"
+    ],
+    [
+      11,
+      8,
+      0,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      12,
+      11,
+      0,
+      12,
+      0,
+      "BACKGROUND_REMOVAL"
+    ],
+    [
+      13,
+      10,
+      0,
+      12,
+      1,
+      "IMAGE"
+    ],
+    [
+      14,
+      12,
+      0,
+      13,
+      0,
+      "MASK"
+    ],
+    [
+      15,
+      10,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      13,
+      0,
+      14,
+      1,
+      "MASK"
+    ],
+    [
+      17,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      1,
+      0,
+      15,
+      1,
+      "GAME_CHARACTER_SPEC"
+    ],
+    [
+      19,
+      3,
+      0,
+      15,
+      2,
+      "CLIP"
+    ],
+    [
+      20,
+      15,
+      3,
+      16,
+      0,
+      "STRING"
+    ],
+    [
+      21,
+      14,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      15,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      15,
+      1,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      15,
+      2,
+      20,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01   角色表   /   TEXT ONLY",
+      "bounding": [
+        0,
+        80,
+        449,
+        620
+      ],
+      "color": "#277466",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02   画风与条件   /   ENCODE",
+      "bounding": [
+        510,
+        80,
+        391,
+        620
+      ],
+      "color": "#385d8c",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03   生成模型   /   KREA 2",
+      "bounding": [
+        966,
+        80,
+        394,
+        620
+      ],
+      "color": "#675184",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04   采样与解码   /   SAMPLE",
+      "bounding": [
+        1425,
+        80,
+        360,
+        620
+      ],
+      "color": "#326c77",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05   抠图和骨骼拆件",
+      "bounding": [
+        1850,
+        80,
+        574,
+        620
+      ],
+      "color": "#925633",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "06   分层与步态   /   WALK PREVIEW",
+      "bounding": [
+        0,
+        777,
+        1785,
+        737
+      ],
+      "color": "#277466",
+      "font_size": 23,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "07   姿态与手部复核   /   REPORT",
+      "bounding": [
+        1850,
+        777,
+        574,
+        737
+      ],
+      "color": "#925633",
+      "font_size": 23,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        156,
+        104
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "reroutes": [
+      {
+        "id": 1,
+        "pos": [
+          442,
+          248
+        ],
+        "linkIds": [
+          1
+        ]
+      },
+      {
+        "id": 2,
+        "pos": [
+          442,
+          534
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 1
+      },
+      {
+        "id": 3,
+        "pos": [
+          8,
+          534
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 2
+      },
+      {
+        "id": 4,
+        "pos": [
+          8,
+          580
+        ],
+        "linkIds": [
+          1
+        ],
+        "parentId": 3
+      },
+      {
+        "id": 5,
+        "pos": [
+          895,
+          342
+        ],
+        "linkIds": [
+          2
+        ]
+      },
+      {
+        "id": 6,
+        "pos": [
+          518,
+          342
+        ],
+        "linkIds": [
+          2
+        ],
+        "parentId": 5
+      },
+      {
+        "id": 7,
+        "pos": [
+          518,
+          395
+        ],
+        "linkIds": [
+          2
+        ],
+        "parentId": 6
+      },
+      {
+        "id": 8,
+        "pos": [
+          481,
+          208
+        ],
+        "linkIds": [
+          3
+        ]
+      },
+      {
+        "id": 9,
+        "pos": [
+          481,
+          414
+        ],
+        "linkIds": [
+          3
+        ],
+        "parentId": 8
+      },
+      {
+        "id": 10,
+        "pos": [
+          895,
+          548
+        ],
+        "linkIds": [
+          4
+        ]
+      },
+      {
+        "id": 11,
+        "pos": [
+          518,
+          548
+        ],
+        "linkIds": [
+          4
+        ],
+        "parentId": 10
+      },
+      {
+        "id": 12,
+        "pos": [
+          518,
+          605
+        ],
+        "linkIds": [
+          4
+        ],
+        "parentId": 11
+      },
+      {
+        "id": 13,
+        "pos": [
+          921,
+          395
+        ],
+        "linkIds": [
+          6
+        ]
+      },
+      {
+        "id": 14,
+        "pos": [
+          921,
+          302
+        ],
+        "linkIds": [
+          6
+        ],
+        "parentId": 13
+      },
+      {
+        "id": 15,
+        "pos": [
+          1383,
+          302
+        ],
+        "linkIds": [
+          6
+        ],
+        "parentId": 14
+      },
+      {
+        "id": 16,
+        "pos": [
+          1383,
+          208
+        ],
+        "linkIds": [
+          6
+        ],
+        "parentId": 15
+      },
+      {
+        "id": 17,
+        "pos": [
+          942,
+          604
+        ],
+        "linkIds": [
+          7
+        ]
+      },
+      {
+        "id": 18,
+        "pos": [
+          942,
+          506
+        ],
+        "linkIds": [
+          7
+        ],
+        "parentId": 17
+      },
+      {
+        "id": 19,
+        "pos": [
+          1404,
+          506
+        ],
+        "linkIds": [
+          7
+        ],
+        "parentId": 18
+      },
+      {
+        "id": 20,
+        "pos": [
+          1404,
+          229
+        ],
+        "linkIds": [
+          7
+        ],
+        "parentId": 19
+      },
+      {
+        "id": 21,
+        "pos": [
+          1371,
+          350
+        ],
+        "linkIds": [
+          8
+        ]
+      },
+      {
+        "id": 22,
+        "pos": [
+          1371,
+          249
+        ],
+        "linkIds": [
+          8
+        ],
+        "parentId": 21
+      },
+      {
+        "id": 23,
+        "pos": [
+          466,
+          230
+        ],
+        "linkIds": [
+          9
+        ]
+      },
+      {
+        "id": 24,
+        "pos": [
+          493,
+          36
+        ],
+        "linkIds": [
+          9
+        ],
+        "parentId": 23
+      },
+      {
+        "id": 25,
+        "pos": [
+          1416,
+          36
+        ],
+        "linkIds": [
+          9
+        ],
+        "parentId": 24
+      },
+      {
+        "id": 26,
+        "pos": [
+          1416,
+          268
+        ],
+        "linkIds": [
+          9
+        ],
+        "parentId": 25
+      },
+      {
+        "id": 27,
+        "pos": [
+          1775,
+          510
+        ],
+        "linkIds": [
+          10
+        ]
+      },
+      {
+        "id": 28,
+        "pos": [
+          1434,
+          510
+        ],
+        "linkIds": [
+          10
+        ],
+        "parentId": 27
+      },
+      {
+        "id": 29,
+        "pos": [
+          1434,
+          575
+        ],
+        "linkIds": [
+          10
+        ],
+        "parentId": 28
+      },
+      {
+        "id": 30,
+        "pos": [
+          2140,
+          294
+        ],
+        "linkIds": [
+          12
+        ]
+      },
+      {
+        "id": 31,
+        "pos": [
+          1860,
+          294
+        ],
+        "linkIds": [
+          12
+        ],
+        "parentId": 30
+      },
+      {
+        "id": 32,
+        "pos": [
+          1860,
+          345
+        ],
+        "linkIds": [
+          12
+        ],
+        "parentId": 31
+      },
+      {
+        "id": 33,
+        "pos": [
+          1813,
+          575
+        ],
+        "linkIds": [
+          13
+        ]
+      },
+      {
+        "id": 34,
+        "pos": [
+          1813,
+          365
+        ],
+        "linkIds": [
+          13
+        ],
+        "parentId": 33
+      },
+      {
+        "id": 35,
+        "pos": [
+          2140,
+          453
+        ],
+        "linkIds": [
+          14
+        ]
+      },
+      {
+        "id": 36,
+        "pos": [
+          1860,
+          453
+        ],
+        "linkIds": [
+          14
+        ],
+        "parentId": 35
+      },
+      {
+        "id": 37,
+        "pos": [
+          1860,
+          496
+        ],
+        "linkIds": [
+          14
+        ],
+        "parentId": 36
+      },
+      {
+        "id": 38,
+        "pos": [
+          1802,
+          575
+        ],
+        "linkIds": [
+          15
+        ]
+      },
+      {
+        "id": 39,
+        "pos": [
+          1802,
+          53
+        ],
+        "linkIds": [
+          15
+        ],
+        "parentId": 38
+      },
+      {
+        "id": 40,
+        "pos": [
+          2145,
+          53
+        ],
+        "linkIds": [
+          15
+        ],
+        "parentId": 39
+      },
+      {
+        "id": 41,
+        "pos": [
+          2145,
+          188
+        ],
+        "linkIds": [
+          15
+        ],
+        "parentId": 40
+      },
+      {
+        "id": 42,
+        "pos": [
+          2147,
+          496
+        ],
+        "linkIds": [
+          16
+        ]
+      },
+      {
+        "id": 43,
+        "pos": [
+          2147,
+          208
+        ],
+        "linkIds": [
+          16
+        ],
+        "parentId": 42
+      },
+      {
+        "id": 44,
+        "pos": [
+          2414,
+          308
+        ],
+        "linkIds": [
+          17
+        ]
+      },
+      {
+        "id": 45,
+        "pos": [
+          2150,
+          308
+        ],
+        "linkIds": [
+          17
+        ],
+        "parentId": 44
+      },
+      {
+        "id": 46,
+        "pos": [
+          2150,
+          361
+        ],
+        "linkIds": [
+          17
+        ],
+        "parentId": 45
+      },
+      {
+        "id": 47,
+        "pos": [
+          451,
+          188
+        ],
+        "linkIds": [
+          18
+        ]
+      },
+      {
+        "id": 48,
+        "pos": [
+          472,
+          -6
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 47
+      },
+      {
+        "id": 49,
+        "pos": [
+          2444,
+          -6
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 48
+      },
+      {
+        "id": 50,
+        "pos": [
+          2444,
+          322
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 49
+      },
+      {
+        "id": 51,
+        "pos": [
+          2140,
+          322
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 50
+      },
+      {
+        "id": 52,
+        "pos": [
+          2140,
+          382
+        ],
+        "linkIds": [
+          18
+        ],
+        "parentId": 51
+      },
+      {
+        "id": 53,
+        "pos": [
+          911,
+          188
+        ],
+        "linkIds": [
+          19
+        ]
+      },
+      {
+        "id": 54,
+        "pos": [
+          911,
+          16
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 53
+      },
+      {
+        "id": 55,
+        "pos": [
+          2456,
+          16
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 54
+      },
+      {
+        "id": 56,
+        "pos": [
+          2456,
+          304
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 55
+      },
+      {
+        "id": 57,
+        "pos": [
+          2134,
+          304
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 56
+      },
+      {
+        "id": 58,
+        "pos": [
+          2134,
+          401
+        ],
+        "linkIds": [
+          19
+        ],
+        "parentId": 57
+      },
+      {
+        "id": 59,
+        "pos": [
+          2413,
+          525
+        ],
+        "linkIds": [
+          20
+        ]
+      },
+      {
+        "id": 60,
+        "pos": [
+          2146,
+          525
+        ],
+        "linkIds": [
+          20
+        ],
+        "parentId": 59
+      },
+      {
+        "id": 61,
+        "pos": [
+          2146,
+          567
+        ],
+        "linkIds": [
+          20
+        ],
+        "parentId": 60
+      },
+      {
+        "id": 62,
+        "pos": [
+          2460,
+          188
+        ],
+        "linkIds": [
+          21
+        ]
+      },
+      {
+        "id": 63,
+        "pos": [
+          2460,
+          762
+        ],
+        "linkIds": [
+          21
+        ],
+        "parentId": 62
+      },
+      {
+        "id": 64,
+        "pos": [
+          9,
+          762
+        ],
+        "linkIds": [
+          21
+        ],
+        "parentId": 63
+      },
+      {
+        "id": 65,
+        "pos": [
+          9,
+          877
+        ],
+        "linkIds": [
+          21
+        ],
+        "parentId": 64
+      },
+      {
+        "id": 66,
+        "pos": [
+          2480,
+          360
+        ],
+        "linkIds": [
+          22
+        ]
+      },
+      {
+        "id": 67,
+        "pos": [
+          2480,
+          744
+        ],
+        "linkIds": [
+          22
+        ],
+        "parentId": 66
+      },
+      {
+        "id": 68,
+        "pos": [
+          448,
+          744
+        ],
+        "linkIds": [
+          22
+        ],
+        "parentId": 67
+      },
+      {
+        "id": 69,
+        "pos": [
+          448,
+          877
+        ],
+        "linkIds": [
+          22
+        ],
+        "parentId": 68
+      },
+      {
+        "id": 70,
+        "pos": [
+          2500,
+          380
+        ],
+        "linkIds": [
+          23
+        ]
+      },
+      {
+        "id": 71,
+        "pos": [
+          2500,
+          726
+        ],
+        "linkIds": [
+          23
+        ],
+        "parentId": 70
+      },
+      {
+        "id": 72,
+        "pos": [
+          898,
+          726
+        ],
+        "linkIds": [
+          23
+        ],
+        "parentId": 71
+      },
+      {
+        "id": 73,
+        "pos": [
+          898,
+          877
+        ],
+        "linkIds": [
+          23
+        ],
+        "parentId": 72
+      },
+      {
+        "id": 74,
+        "pos": [
+          2520,
+          400
+        ],
+        "linkIds": [
+          24
+        ]
+      },
+      {
+        "id": 75,
+        "pos": [
+          2520,
+          708
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 74
+      },
+      {
+        "id": 76,
+        "pos": [
+          1859,
+          708
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 75
+      },
+      {
+        "id": 77,
+        "pos": [
+          1859,
+          877
+        ],
+        "linkIds": [
+          24
+        ],
+        "parentId": 76
+      }
+    ],
+    "linkExtensions": [
+      {
+        "id": 1,
+        "parentId": 4
+      },
+      {
+        "id": 2,
+        "parentId": 7
+      },
+      {
+        "id": 3,
+        "parentId": 9
+      },
+      {
+        "id": 4,
+        "parentId": 12
+      },
+      {
+        "id": 6,
+        "parentId": 16
+      },
+      {
+        "id": 7,
+        "parentId": 20
+      },
+      {
+        "id": 8,
+        "parentId": 22
+      },
+      {
+        "id": 9,
+        "parentId": 26
+      },
+      {
+        "id": 10,
+        "parentId": 29
+      },
+      {
+        "id": 12,
+        "parentId": 32
+      },
+      {
+        "id": 13,
+        "parentId": 34
+      },
+      {
+        "id": 14,
+        "parentId": 37
+      },
+      {
+        "id": 15,
+        "parentId": 41
+      },
+      {
+        "id": 16,
+        "parentId": 43
+      },
+      {
+        "id": 17,
+        "parentId": 46
+      },
+      {
+        "id": 18,
+        "parentId": 52
+      },
+      {
+        "id": 19,
+        "parentId": 58
+      },
+      {
+        "id": 20,
+        "parentId": 61
+      },
+      {
+        "id": 21,
+        "parentId": 65
+      },
+      {
+        "id": 22,
+        "parentId": 69
+      },
+      {
+        "id": 23,
+        "parentId": 73
+      },
+      {
+        "id": 24,
+        "parentId": 77
+      }
+    ]
+  },
+  "version": 0.4,
+  "last_node_id": 21,
+  "last_link_id": 24
+}

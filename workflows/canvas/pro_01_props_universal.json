@@ -1,0 +1,1629 @@
+{
+  "id": "b1ec62d9-4477-52b5-bc4c-c86df46ce650",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40,
+        15
+      ],
+      "size": [
+        1800,
+        76
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "GameAsset-Flow 工坊 01  ·  通用道具批量生产（全中文面板 · 高级选项折叠）",
+      "properties": {},
+      "widgets_values": [
+        "① 左卡：拖入/选择本地 CSV 表格或切换单件手填，点击金色按钮直接开始生成；② 中卡：自由切换画风预设并挂载 1–2 个 Krea 2 LoRA（不选即直通）；③ 右卡：实时预览透明成品并一键打开本地输出目录。双击中下引擎节点可随时展开全部 15 个底层节点。"
+      ],
+      "color": "#26231f",
+      "bgcolor": "#14161c"
+    },
+    {
+      "id": 2,
+      "type": "GameAssetCsvBatchLoader",
+      "pos": [
+        60,
+        195
+      ],
+      "size": [
+        520,
+        740
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 1,
+          "label": "画风与LoRA配置",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "links": [
+            2
+          ],
+          "label": "道具规格",
+          "shape": 6
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            3
+          ],
+          "label": "随机种子",
+          "shape": 6
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "links": [],
+          "label": "待生成摘要",
+          "shape": 6
+        }
+      ],
+      "title": "道具批量工坊",
+      "properties": {
+        "Node name for S&R": "GameAssetCsvBatchLoader"
+      },
+      "widgets_values": [
+        "examples/props.csv",
+        "pro_props_universal",
+        1,
+        3,
+        42,
+        true,
+        true,
+        "",
+        "",
+        "generic",
+        "common",
+        "512",
+        "",
+        2
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 3,
+      "type": "GameStyleConfig",
+      "pos": [
+        680,
+        195
+      ],
+      "size": [
+        520,
+        580
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "links": [
+            1,
+            4
+          ],
+          "label": "画风与LoRA配置"
+        },
+        {
+          "name": "style_summary",
+          "type": "STRING",
+          "links": [],
+          "label": "当前画风摘要"
+        }
+      ],
+      "title": "画风与 LoRA 控制",
+      "properties": {
+        "Node name for S&R": "GameStyleConfig"
+      },
+      "widgets_values": [
+        "generic_universal@v1",
+        true,
+        "none",
+        0.8,
+        "none",
+        0.6,
+        "",
+        "",
+        "",
+        "",
+        true,
+        true,
+        85
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 4,
+      "type": "02ae73ee-9a65-516f-bfee-6e197f4d16ff",
+      "pos": [
+        680,
+        810
+      ],
+      "size": [
+        520,
+        125
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "asset_spec",
+          "type": "GAME_ASSET_SPEC",
+          "link": 2,
+          "label": "道具规格"
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 3,
+          "label": "随机种子"
+        },
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 4,
+          "label": "风格与LoRA配置"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rgba",
+          "type": "IMAGE",
+          "links": [
+            5
+          ],
+          "label": "透明底成品"
+        },
+        {
+          "name": "thumb128",
+          "type": "IMAGE",
+          "links": [
+            8
+          ],
+          "label": "128px 缩略图"
+        },
+        {
+          "name": "selected_file",
+          "type": "STRING",
+          "links": [
+            6
+          ],
+          "label": "成品文件"
+        },
+        {
+          "name": "item_json",
+          "type": "STRING",
+          "links": [
+            7
+          ],
+          "label": "质检与归档记录"
+        }
+      ],
+      "title": "⚙️ 核心道具引擎（已封装 15 节点 · 含 Qwen 扩写与双门禁 · 双击展开）",
+      "properties": {
+        "proxyWidgets": []
+      },
+      "color": "#282b33",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 5,
+      "type": "GameAssetOutputViewer",
+      "pos": [
+        1300,
+        195
+      ],
+      "size": [
+        520,
+        740
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5,
+          "label": "主成品图"
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "link": 6,
+          "label": "输出目录",
+          "widget": {
+            "name": "output_dir"
+          },
+          "shape": 7
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "link": 7,
+          "label": "质检与归档记录",
+          "widget": {
+            "name": "summary"
+          },
+          "shape": 7
+        },
+        {
+          "name": "secondary_image",
+          "type": "IMAGE",
+          "link": 8,
+          "label": "副预览图",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resolved_dir",
+          "type": "STRING",
+          "links": [],
+          "label": "成品路径"
+        },
+        {
+          "name": "summary_out",
+          "type": "STRING",
+          "links": [],
+          "label": "摘要输出"
+        }
+      ],
+      "title": "成品预览与导出",
+      "properties": {
+        "Node name for S&R": "GameAssetOutputViewer"
+      },
+      "widgets_values": [
+        "",
+        ""
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "GAME_ASSET_SPEC"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      1,
+      "INT"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      2,
+      "STRING"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      4,
+      2,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      7,
+      4,
+      3,
+      5,
+      2,
+      "STRING"
+    ],
+    [
+      8,
+      4,
+      1,
+      5,
+      3,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 内容与导表输入",
+      "bounding": [
+        40,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02 画风与 LoRA  ·  折叠引擎",
+      "bounding": [
+        660,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03 成品预览与本地目录",
+      "bounding": [
+        1280,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "02ae73ee-9a65-516f-bfee-6e197f4d16ff",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 15,
+          "lastLinkId": 35,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "核心道具生产引擎（Krea 2 + LoRA + 抠图 + 质检归档）",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -440,
+            80,
+            180,
+            172
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2380,
+            80,
+            180,
+            208
+          ]
+        },
+        "inputs": [
+          {
+            "id": "4115530a-319a-59b7-b6a8-5ec8a388afb4",
+            "name": "asset_spec",
+            "type": "GAME_ASSET_SPEC",
+            "linkIds": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "localized_name": "asset_spec",
+            "label": "道具规格",
+            "pos": [
+              -260,
+              120
+            ]
+          },
+          {
+            "id": "b09becaa-b55b-5bd4-bd80-b719485c22bd",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              21
+            ],
+            "localized_name": "seed",
+            "label": "随机种子",
+            "pos": [
+              -260,
+              156
+            ]
+          },
+          {
+            "id": "397d78b8-6d02-5b12-b6af-455c11572446",
+            "name": "style_bundle",
+            "type": "STRING",
+            "linkIds": [
+              22,
+              25,
+              28
+            ],
+            "localized_name": "style_bundle",
+            "label": "风格与LoRA配置",
+            "pos": [
+              -260,
+              192
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "876cb6f9-cc47-511b-81ee-2db63f1bc604",
+            "name": "rgba",
+            "type": "IMAGE",
+            "linkIds": [
+              32
+            ],
+            "localized_name": "rgba",
+            "label": "透明底成品",
+            "pos": [
+              2400,
+              120
+            ]
+          },
+          {
+            "id": "8defa00b-0b89-57e1-ad60-7f7d46f5392a",
+            "name": "thumb128",
+            "type": "IMAGE",
+            "linkIds": [
+              33
+            ],
+            "localized_name": "thumb128",
+            "label": "128px 缩略图",
+            "pos": [
+              2400,
+              156
+            ]
+          },
+          {
+            "id": "8bf893e7-a2ce-5e2e-a835-1d64d16060c0",
+            "name": "selected_file",
+            "type": "STRING",
+            "linkIds": [
+              34
+            ],
+            "localized_name": "selected_file",
+            "label": "成品文件",
+            "pos": [
+              2400,
+              192
+            ]
+          },
+          {
+            "id": "0d54e932-d883-5800-a0b8-1b53f1268a01",
+            "name": "item_json",
+            "type": "STRING",
+            "linkIds": [
+              35
+            ],
+            "localized_name": "item_json",
+            "label": "质检与归档记录",
+            "pos": [
+              2400,
+              228
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "GamePromptStyleGuard",
+            "pos": [
+              546,
+              182
+            ],
+            "size": [
+              310,
+              242
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "asset_spec",
+                "type": "GAME_ASSET_SPEC",
+                "link": 17
+              },
+              {
+                "name": "style_bundle",
+                "type": "STRING",
+                "link": 22,
+                "shape": 7
+              },
+              {
+                "name": "expand_clip",
+                "type": "CLIP",
+                "link": 23,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "final_prompt",
+                "type": "STRING",
+                "slot_index": 0,
+                "links": [
+                  2,
+                  16,
+                  26
+                ]
+              },
+              {
+                "name": "warnings",
+                "type": "STRING",
+                "slot_index": 1,
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GamePromptStyleGuard"
+            },
+            "widgets_values": [
+              "",
+              "bell",
+              "prop",
+              "common",
+              "fantasy_handpainted@v1"
+            ],
+            "title": "风格护栏  ·  从表格读取",
+            "color": "#185950",
+            "bgcolor": "#133836"
+          },
+          {
+            "id": 2,
+            "type": "CLIPLoader",
+            "pos": [
+              546,
+              511
+            ],
+            "size": [
+              310,
+              121
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "slot_index": 0,
+                "links": [
+                  1,
+                  23,
+                  24,
+                  29
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_4b_fp8_scaled.safetensors",
+              "krea2",
+              "default"
+            ],
+            "title": "文本编码器  ·  Qwen3-VL",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 3,
+            "type": "UNETLoader",
+            "pos": [
+              546,
+              720
+            ],
+            "size": [
+              310,
+              92
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "slot_index": 0,
+                "links": [
+                  27
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "krea2_turbo_fp8_scaled.safetensors",
+              "default"
+            ],
+            "title": "生成模型  ·  Krea 2 Turbo",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 4,
+            "type": "VAELoader",
+            "pos": [
+              546,
+              935
+            ],
+            "size": [
+              310,
+              77
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "slot_index": 0,
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "qwen_image_vae.safetensors"
+            ],
+            "title": "图像解码器  ·  VAE",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 5,
+            "type": "CLIPTextEncode",
+            "pos": [
+              919,
+              182
+            ],
+            "size": [
+              277,
+              130
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 1
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 2,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  3,
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "title": "正向条件  ·  风格提示词",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 6,
+            "type": "ConditioningZeroOut",
+            "pos": [
+              919,
+              400
+            ],
+            "size": [
+              277,
+              65
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningZeroOut"
+            },
+            "widgets_values": [],
+            "title": "负向条件  ·  置零",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 7,
+            "type": "EmptyLatentImage",
+            "pos": [
+              919,
+              547
+            ],
+            "size": [
+              277,
+              114
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1024,
+              1024,
+              1
+            ],
+            "title": "画幅  ·  每件独立采样",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 8,
+            "type": "KSampler",
+            "pos": [
+              1307,
+              182
+            ],
+            "size": [
+              320,
+              311
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 30
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 5
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 6
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 7
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 21,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              42,
+              "fixed",
+              8,
+              1,
+              "euler",
+              "simple",
+              1
+            ],
+            "title": "Krea 2 Turbo  ·  8 步 / CFG 1",
+            "color": "#51436e",
+            "bgcolor": "#29243d"
+          },
+          {
+            "id": 9,
+            "type": "VAEDecode",
+            "pos": [
+              1307,
+              584
+            ],
+            "size": [
+              320,
+              75
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 8
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  11,
+                  12
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "title": "解码  ·  原始 RGB",
+            "color": "#51436e",
+            "bgcolor": "#29243d"
+          },
+          {
+            "id": 10,
+            "type": "LoadBackgroundRemovalModel",
+            "pos": [
+              1754,
+              182
+            ],
+            "size": [
+              324,
+              82
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "bg_model",
+                "type": "BACKGROUND_REMOVAL",
+                "slot_index": 0,
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LoadBackgroundRemovalModel"
+            },
+            "widgets_values": [
+              "BiRefNet-general.safetensors"
+            ],
+            "title": "抠图模型  ·  BiRefNet",
+            "color": "#2b456b",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 11,
+            "type": "RemoveBackground",
+            "pos": [
+              1754,
+              353
+            ],
+            "size": [
+              324,
+              81
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "bg_removal_model",
+                "type": "BACKGROUND_REMOVAL",
+                "link": 10
+              },
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemoveBackground"
+            },
+            "widgets_values": [],
+            "title": "前景遮罩  ·  分离背景",
+            "color": "#185950",
+            "bgcolor": "#133836"
+          },
+          {
+            "id": 12,
+            "type": "GameAssetSpecNormalizer",
+            "pos": [
+              1754,
+              525
+            ],
+            "size": [
+              324,
+              193
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 12
+              },
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 13
+              },
+              {
+                "name": "asset_spec",
+                "type": "GAME_ASSET_SPEC",
+                "link": 18
+              }
+            ],
+            "outputs": [
+              {
+                "name": "rgba",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  14,
+                  32
+                ]
+              },
+              {
+                "name": "thumb64",
+                "type": "IMAGE",
+                "slot_index": 1,
+                "links": []
+              },
+              {
+                "name": "thumb128",
+                "type": "IMAGE",
+                "slot_index": 2,
+                "links": [
+                  33
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GameAssetSpecNormalizer"
+            },
+            "widgets_values": [
+              "512",
+              8,
+              0.78,
+              "foreground"
+            ],
+            "title": "图标规格化  ·  尺寸取自表格",
+            "color": "#185950",
+            "bgcolor": "#133836"
+          },
+          {
+            "id": 13,
+            "type": "GameAssetQualityGate",
+            "pos": [
+              2202,
+              182
+            ],
+            "size": [
+              403,
+              121
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 14
+              },
+              {
+                "name": "asset_spec",
+                "type": "GAME_ASSET_SPEC",
+                "link": 19
+              },
+              {
+                "name": "review_clip",
+                "type": "CLIP",
+                "link": 24,
+                "shape": 7
+              },
+              {
+                "name": "style_bundle",
+                "type": "STRING",
+                "link": 25,
+                "shape": 7
+              },
+              {
+                "name": "final_prompt",
+                "type": "STRING",
+                "link": 26,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "checked",
+                "type": "GAME_ASSET_CHECKED",
+                "slot_index": 0,
+                "links": [
+                  15
+                ]
+              },
+              {
+                "name": "passed",
+                "type": "BOOLEAN",
+                "slot_index": 1,
+                "links": []
+              },
+              {
+                "name": "rule_gate",
+                "type": "STRING",
+                "slot_index": 2,
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GameAssetQualityGate"
+            },
+            "widgets_values": [
+              "512",
+              8
+            ],
+            "title": "像素检查  ·  按行核对",
+            "color": "#76472c",
+            "bgcolor": "#39291f"
+          },
+          {
+            "id": 14,
+            "type": "GameAssetManifestExporter",
+            "pos": [
+              2202,
+              399
+            ],
+            "size": [
+              403,
+              406
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "checked",
+                "type": "GAME_ASSET_CHECKED",
+                "link": 15
+              },
+              {
+                "name": "asset_spec",
+                "type": "GAME_ASSET_SPEC",
+                "link": 20
+              },
+              {
+                "name": "final_prompt",
+                "type": "STRING",
+                "link": 16,
+                "widget": {
+                  "name": "final_prompt"
+                }
+              },
+              {
+                "name": "applied_loras_json",
+                "type": "STRING",
+                "link": 31,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "selected_file",
+                "type": "STRING",
+                "slot_index": 0,
+                "links": [
+                  34
+                ]
+              },
+              {
+                "name": "item_json",
+                "type": "STRING",
+                "slot_index": 1,
+                "links": [
+                  35
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GameAssetManifestExporter"
+            },
+            "widgets_values": [
+              "canvas_props_batch",
+              "PROP_BELL_001",
+              "退潮铃",
+              "prop",
+              "common",
+              "fantasy_handpainted@v1",
+              "",
+              "{\"backend\":\"comfyui_local\",\"workflow\":\"01_props_csv_batch\",\"base_model\":\"krea2_turbo_fp8_scaled.safetensors\",\"loras\":[]}",
+              "",
+              "R",
+              ""
+            ],
+            "title": "资产归档  ·  自动读取批次与资产 ID",
+            "color": "#76472c",
+            "bgcolor": "#39291f"
+          },
+          {
+            "id": 15,
+            "type": "GameLoraStackApply",
+            "pos": [
+              620,
+              320
+            ],
+            "size": [
+              300,
+              110
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 27
+              },
+              {
+                "name": "style_bundle",
+                "type": "STRING",
+                "link": 28
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 29,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  30
+                ]
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "links": []
+              },
+              {
+                "name": "applied_loras_json",
+                "type": "STRING",
+                "links": [
+                  31
+                ]
+              }
+            ],
+            "title": "Krea 2 多 LoRA 路由 · 直通/挂载",
+            "properties": {
+              "Node name for S&R": "GameLoraStackApply"
+            },
+            "color": "#2d2924",
+            "bgcolor": "#15171d"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 2,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 3,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 6,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 7,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 8,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 9,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 10,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "BACKGROUND_REMOVAL"
+          },
+          {
+            "id": 11,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 12,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 13,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 14,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 15,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "GAME_ASSET_CHECKED"
+          },
+          {
+            "id": 16,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "GAME_ASSET_SPEC"
+          },
+          {
+            "id": 18,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 2,
+            "type": "GAME_ASSET_SPEC"
+          },
+          {
+            "id": 19,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "GAME_ASSET_SPEC"
+          },
+          {
+            "id": 20,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 1,
+            "type": "GAME_ASSET_SPEC"
+          },
+          {
+            "id": 21,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 8,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 22,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 1,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 23,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 24,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 25,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 13,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 26,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 27,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 28,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 15,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 29,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 30,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 31,
+            "origin_id": 15,
+            "origin_slot": 2,
+            "target_id": 14,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 32,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 33,
+            "origin_id": 12,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 34,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 35,
+            "origin_id": 14,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

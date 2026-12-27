@@ -39,6 +39,23 @@ datasets/
 training/data/
 training/runs/
 outputs/
+# Only the selected demo files are portable. Keep all other batches private.
+!/examples/outputs/
+/examples/outputs/**
+!/examples/outputs/**/
+!/examples/outputs/manifest.json
+!/examples/outputs/props/common/_thumb128/PROP_KEY_001_128px.png
+!/examples/outputs/props/common/_thumb64/PROP_KEY_001_64px.png
+!/examples/outputs/props/common/PROP_KEY_001_v01.png
+!/examples/outputs/props/epic/_thumb128/PROP_LANTERN_002_128px.png
+!/examples/outputs/props/epic/_thumb64/PROP_LANTERN_002_64px.png
+!/examples/outputs/props/epic/PROP_LANTERN_002_v01.png
+!/examples/outputs/props/rare/_thumb128/PROP_FLASK_002_128px.png
+!/examples/outputs/props/rare/_thumb64/PROP_FLASK_002_64px.png
+!/examples/outputs/props/rare/PROP_FLASK_002_v01.png
+!/examples/outputs/props/uncommon/_thumb128/PROP_COMPASS_001_128px.png
+!/examples/outputs/props/uncommon/_thumb64/PROP_COMPASS_001_64px.png
+!/examples/outputs/props/uncommon/PROP_COMPASS_001_v01.png
 input/
 temp/
 *.safetensors

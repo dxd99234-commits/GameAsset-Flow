@@ -17,6 +17,8 @@ class CheckedAsset:
 
     image: Image.Image
     report: dict
+    vlm_qc: dict | None = None
+    vlm_threshold: float = 85.0
 
 
 def _halo_ratio(rgb: np.ndarray, visible: np.ndarray) -> float:

@@ -1,0 +1,120 @@
+{
+  "id": "krea2_dxd_oka",
+  "version": "v1",
+  "name": "欧卡立体哑光 Skill (DXD)",
+  "description": "专用于蒸馏版 Krea 2 欧卡 LoRA (DXD)，强制本地 Qwen3-VL 严格按粗体圆润欧卡模板扩写，避免偏写实或 2D 扁平化。",
+  "match_loras": [
+    "krea2_dxd_oka_v1.safetensors",
+    "krea2_dxd_oka_s1500.safetensors",
+    "krea2_dxd_oka*.safetensors"
+  ],
+  "default_trigger": "DXD",
+  "prop_skill": {
+    "word_budget": "24-38 English words, ONE single sentence",
+    "template": "isolated chunky <object_type> <view_angle>, <2 to 4 thick rounded parts and bold colors>, centered on a solid neutral light gray background.",
+    "rules": [
+      "Strictly follow the exact template and tone of the examples below. Do NOT improvise extra prose or change the sentence structure.",
+      "Always start with 'isolated chunky ' and always end with 'centered on a solid neutral light gray background.'",
+      "Use bold chunky volume adjectives (chunky, thick, rounded, bold, heavy, big, wide, sturdy) so proportions stay compact and heroic.",
+      "For badges, brooches, crests, or medallions: ALWAYS describe them as a 'thick beveled 3D sculpted metal shield medallion relic in three-quarter front view' with deep recessed surface and thick rounded outer rim so it never looks like a flat 2D sticker.",
+      "For weapons (swords, maces, lances, axes): ALWAYS use 'angled upright' and emphasize thick broad blades, heavy spiked heads, or wide conical guards so silhouettes stay chunky and readable.",
+      "NEVER write realistic micro-texture, flat 2D, or meta words (no polished, brushed, scratches, weathered, filigree, finely engraved, intricate, slender, thin, minimalist, icon style, 2D, illustration, Krea, LoRA, margins, alpha)."
+    ],
+    "glossary": {
+      "钉头锤 / 晨星钉头锤": "medieval knight spiked morningstar mace angled upright, heavy six-flanged spiked steel head",
+      "长剑 / 直剑 / 阔剑": "medieval knight broadsword angled upright, thick broad silver-gray steel blade, sturdy dark iron crossguard",
+      "双手大剑 / 圣光大剑": "epic medieval paladin greatsword angled upright, thick broad silver-white blade with bold golden runes, winged golden crossguard",
+      "骑枪 / 冲锋枪": "medieval knight jousting lance angled upright, chunky spiral steel tip, wide conical golden hand guard, striped shaft",
+      "徽章 / 胸针 / 盾徽": "thick beveled medieval metal shield medallion relic in three-quarter front view, deep recessed enamel face, bold sculpted relief emblem, thick rounded metal rim",
+      "胸铠 / 胸甲": "medieval knight silver breastplate armor in three-quarter front view, thick rounded shoulder pauldrons, bold raised chest crest, wide waist belt",
+      "护手 / 铁护手": "medieval knight armored steel gauntlet fist standing upright, thick rounded silver metal plates, bold wrist trim, brown leather strap",
+      "头盔 / 铁盔": "closed-visor medieval knight iron helmet in three-quarter front view, smooth rounded steel dome, thick brass cross trim",
+      "药水 / 药剂 / 药瓶": "round glass potion bottle, thick glass walls, bright glowing liquid, wide brown leather belt strap with big buckle, big cork stopper with dripping wax seal",
+      "圆盾 / 木盾": "round wooden medieval shield in three-quarter front view, thick dark wood planks, heavy rounded riveted iron rim, big dome iron boss"
+    },
+    "forbidden_terms": [
+      "polished",
+      "brushed",
+      "scratches",
+      "battle-scarred",
+      "weathered",
+      "filigree",
+      "finely engraved",
+      "intricately",
+      "intricate",
+      "slender",
+      "minimalist",
+      "icon style",
+      "iconography",
+      "2d",
+      "flat",
+      "krea",
+      "lora"
+    ],
+    "few_shot_examples": [
+      {
+        "input": "晨星钉头锤 — 中世纪骑士单手钉头锤，六瓣棱刺精钢锤头，黄铜颈环连接深色硬木长柄，底部带防滑铁箍",
+        "output": "isolated chunky medieval knight spiked morningstar mace angled upright, heavy six-flanged spiked steel head, bold brass collar ring, and thick dark brown wooden handle with iron butt cap, centered on a solid neutral light gray background."
+      },
+      {
+        "input": "金狮荣誉徽章 — 盾形中世纪骑士团胸针徽章，深蓝珐琅底面浮雕昂首金狮纹章，外圈精雕镀金月桂花边",
+        "output": "isolated chunky thick beveled medieval metal shield medallion relic in three-quarter front view, deep royal blue recessed enamel face, bold sculpted 3D golden lion relief in center, thick rounded golden outer rim with chunky carved laurel leaves, centered on a solid neutral light gray background."
+      },
+      {
+        "input": "精钢骑士长剑 — 中世纪双手骑士直剑，银灰拉丝精钢长刃，十字锻铁护手，棕色缠皮剑柄配圆球铁剑首",
+        "output": "isolated chunky medieval knight broadsword angled upright, thick broad silver-gray steel blade, sturdy dark iron crossguard, brown leather wrapped handle, and big round iron pommel, centered on a solid neutral light gray background."
+      }
+    ]
+  },
+  "character_skill": {
+    "word_budget": "28-46 English words, ONE single sentence",
+    "template": "chunky 3.5-head chibi-heroic <character_role> with <big_expressive_head_face_and_hair>, wearing <thick_rounded_rig_friendly_short_armor_or_tunic>, <wide_belt>, <separate_trousers>, and <oversized_chunky_boots>",
+    "rules": [
+      "Strictly use 3-to-4 head chibi-heroic European-cartoon proportions (Supercell / Clash Royale style): big expressive head, stout chunky torso, short sturdy arms and legs, oversized chunky boots.",
+      "Keep outfit 100% 2D-rig-friendly: hip-length fitted armor or tunic, wide waist belt, clearly separated trousers, distinct chunky boots, NO long cloak or skirt hiding knees/ankles, hands empty.",
+      "NEVER write adult realistic 7-head proportions, slender/tall, realistic skin pores, photorealistic, brushed metal, 2D anime lineart, Krea, or LoRA."
+    ],
+    "forbidden_terms": [
+      "photorealistic",
+      "2d anime",
+      "lineart",
+      "slender",
+      "tall adult",
+      "krea",
+      "lora"
+    ],
+    "few_shot_examples": [
+      {
+        "input": "铁壁小圣骑 — 三头半身矮壮欧卡中世纪圣骑士，浓黑粗眉与大胡子，圆润银色短板甲配黄金肩甲与蓝布短战袍，深色长裤配厚重棕色短靴",
+        "output": "chunky 3.5-head chibi-heroic medieval paladin with a big expressive face, thick black eyebrows and bushy groomed beard, wearing thick rounded silver chest armor, bold golden shoulder pauldrons, royal blue hip-length tunic with wide brown leather belt, dark separate trousers, and oversized chunky brown leather boots."
+      },
+      {
+        "input": "森林小游侠 — 三头半身灵动欧卡女游侠，金色高马尾与大眼睛，翠绿修身短皮甲配棕皮宽腰带与短护腕，深棕长裤配粗大翻口短靴",
+        "output": "chunky 3.5-head chibi-heroic forest ranger girl with a big expressive face, bright golden high ponytail and emerald green eyes, wearing a thick fitted forest-green leather vest, bold brown waist belt with big brass buckle, short leather bracers, dark brown separate trousers, and oversized chunky cuffed leather boots."
+      }
+    ]
+  },
+  "qc_skill": {
+    "style_name": "DXD 欧卡立体哑光 (Chunky Stylized 3D)",
+    "min_style_score": 85,
+    "reference_image": "anchors/krea2_dxd_oka_anchor.png",
+    "target_style_traits": [
+      "Chunky, stout, oversized heroic proportions with thick simplified silhouettes (Supercell / Clash Royale stylized 3D game asset look).",
+      "Thick rounded beveled edges, heavy chunky metal rims, and bold carved 3D relief depth — never paper-thin, needle-thin, or overly delicate.",
+      "Smooth matte-to-satin hand-sculpted 3D shading with soft ambient occlusion and broad clean specular highlights — no photorealistic micro-noise or gritty fine scratches.",
+      "Clean bold color blocking with rich stylized saturation and clear 3D volumetric form."
+    ],
+    "style_hard_failures": [
+      "Flat 2D vector, flat sticker, flat UI emblem, or paper-thin cutout lacking 3D beveled depth and volumetric shading",
+      "2D anime cel-shading, comic-book lineart, or heavy black ink outlines",
+      "Photorealistic or hyper-realistic PBR photography, gritty rust/scratches micro-texture, or ultra-fine realistic filigree",
+      "Slender realistic medieval proportions or dark desaturated grimdark realism",
+      "Chinese ink-wash, watercolor painting, or retro pixel art"
+    ],
+    "grading_instructions": [
+      "When a style reference sheet (Image 2) is provided, compare Image 1 directly against Image 2 for proportion chunkiness, bevel thickness, matte 3D shading, and stylized simplification.",
+      "Grade style_consistency strictly against the target style traits and reference sheet — NEVER award style_consistency >= 85 just because the asset looks clean or detailed in a DIFFERENT art style.",
+      "If Image 1 is flat 2D/sticker-like, photorealistic, slender realistic, inked/cel-shaded, painterly, or pixel art instead of chunky matte 3D like Image 2, set style_consistency <= 65, add 'style_drift:<short_reason>' to hard_failures, and set passed=false."
+    ]
+  }
+}

@@ -1,0 +1,1563 @@
+{
+  "id": "9ab3d04e-f98f-5643-8e96-1fb9b637c863",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40,
+        15
+      ],
+      "size": [
+        1800,
+        76
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "GameAsset-Flow 工坊 02b  ·  通用角色 3D 等高三视图（全中文面板 · 高级选项折叠）",
+      "properties": {},
+      "widgets_values": [
+        "① 左卡：上传任意正面 A-Pose 参考图并核对服装描述；② 中卡：自由切换画风预设或挂载 Krea 2 LoRA；③ 右卡：直接预览等高对齐后的正/侧/背建模参考图并一键打开输出目录。"
+      ],
+      "color": "#26231f",
+      "bgcolor": "#14161c"
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        60,
+        195
+      ],
+      "size": [
+        520,
+        410
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "label": "参考图"
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "上传正面 A-Pose 参考图",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "GameAsset_canvas_character_rig_CHAR_MIRA_001_apose.png",
+        "image"
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 3,
+      "type": "GamePromptStyleGuard",
+      "pos": [
+        60,
+        645
+      ],
+      "size": [
+        520,
+        290
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 1,
+          "label": "画风与LoRA配置",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_prompt",
+          "type": "STRING",
+          "links": [
+            3
+          ],
+          "label": "三视图提示词"
+        },
+        {
+          "name": "warnings",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "角色三视图服装描述（自动拼接画风与触发词）",
+      "properties": {
+        "Node name for S&R": "GamePromptStyleGuard"
+      },
+      "widgets_values": [
+        "Orthographic three-view character turnaround sheet of the exact same character: front view on left, right side profile in center, back view on right. Matching outfit, proportions, hair and boots at identical ground level on clean solid ivory background.",
+        "generic",
+        "character",
+        "common",
+        "generic_universal@v1"
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 4,
+      "type": "GameStyleConfig",
+      "pos": [
+        680,
+        195
+      ],
+      "size": [
+        520,
+        580
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "links": [
+            1,
+            4
+          ],
+          "label": "画风与LoRA配置"
+        },
+        {
+          "name": "style_summary",
+          "type": "STRING",
+          "links": [],
+          "label": "当前画风摘要"
+        }
+      ],
+      "title": "画风与 LoRA 控制",
+      "properties": {
+        "Node name for S&R": "GameStyleConfig"
+      },
+      "widgets_values": [
+        "generic_universal@v1",
+        true,
+        "none",
+        0.8,
+        "none",
+        0.6,
+        "",
+        "",
+        "",
+        "",
+        true,
+        false,
+        85
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 5,
+      "type": "bfcdfedc-1fda-5fba-b46d-f3cfca3356e6",
+      "pos": [
+        680,
+        810
+      ],
+      "size": [
+        520,
+        125
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ref_image",
+          "type": "IMAGE",
+          "link": 2,
+          "label": "正面全身参考图"
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 3,
+          "label": "三视图提示词"
+        },
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 4,
+          "label": "风格与LoRA配置"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "aligned_sheet",
+          "type": "IMAGE",
+          "links": [
+            5
+          ],
+          "label": "等高三视图"
+        },
+        {
+          "name": "raw_sheet",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "label": "原始三视图"
+        },
+        {
+          "name": "alignment_report",
+          "type": "STRING",
+          "links": [
+            6
+          ],
+          "label": "等高对齐报告"
+        }
+      ],
+      "title": "⚙️ 核心三视图引擎（已封装 18 节点 · 双击展开）",
+      "properties": {
+        "proxyWidgets": []
+      },
+      "color": "#282b33",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 6,
+      "type": "GameAssetOutputViewer",
+      "pos": [
+        1300,
+        195
+      ],
+      "size": [
+        520,
+        740
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5,
+          "label": "主成品图"
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "link": null,
+          "label": "输出目录",
+          "widget": {
+            "name": "output_dir"
+          },
+          "shape": 7
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "link": 6,
+          "label": "质检与归档记录",
+          "widget": {
+            "name": "summary"
+          },
+          "shape": 7
+        },
+        {
+          "name": "secondary_image",
+          "type": "IMAGE",
+          "link": 7,
+          "label": "副预览图",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resolved_dir",
+          "type": "STRING",
+          "links": [],
+          "label": "成品路径"
+        },
+        {
+          "name": "summary_out",
+          "type": "STRING",
+          "links": [],
+          "label": "摘要输出"
+        }
+      ],
+      "title": "成品预览与导出",
+      "properties": {
+        "Node name for S&R": "GameAssetOutputViewer"
+      },
+      "widgets_values": [
+        "",
+        ""
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      3,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      2,
+      "STRING"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      2,
+      6,
+      2,
+      "STRING"
+    ],
+    [
+      7,
+      5,
+      1,
+      6,
+      3,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 参考图与服装描述",
+      "bounding": [
+        40,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02 画风与 LoRA  ·  折叠引擎",
+      "bounding": [
+        660,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03 等高三视图与本地目录",
+      "bounding": [
+        1280,
+        115,
+        560,
+        845
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "bfcdfedc-1fda-5fba-b46d-f3cfca3356e6",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 18,
+          "lastLinkId": 28,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "核心三视图引擎（Krea 2 多参考 + LoRA + 等高对齐）",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -440,
+            80,
+            180,
+            172
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2380,
+            80,
+            180,
+            172
+          ]
+        },
+        "inputs": [
+          {
+            "id": "232ba33e-6f78-500a-a343-87694268d5ec",
+            "name": "ref_image",
+            "type": "IMAGE",
+            "linkIds": [
+              20
+            ],
+            "localized_name": "ref_image",
+            "label": "正面全身参考图",
+            "pos": [
+              -260,
+              120
+            ]
+          },
+          {
+            "id": "b8b947c0-e871-54fd-8108-ec733fa359b2",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              21
+            ],
+            "localized_name": "prompt",
+            "label": "三视图提示词",
+            "pos": [
+              -260,
+              156
+            ]
+          },
+          {
+            "id": "97fd1e94-d4c8-5c4e-b0a3-d88bce349423",
+            "name": "style_bundle",
+            "type": "STRING",
+            "linkIds": [
+              23
+            ],
+            "localized_name": "style_bundle",
+            "label": "风格与LoRA配置",
+            "pos": [
+              -260,
+              192
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "ddbdeaf8-fbba-584c-9308-cc3cdbd5e8be",
+            "name": "aligned_sheet",
+            "type": "IMAGE",
+            "linkIds": [
+              26
+            ],
+            "localized_name": "aligned_sheet",
+            "label": "等高三视图",
+            "pos": [
+              2400,
+              120
+            ]
+          },
+          {
+            "id": "ae34a874-940a-577e-9fe0-150a077a22cb",
+            "name": "raw_sheet",
+            "type": "IMAGE",
+            "linkIds": [
+              27
+            ],
+            "localized_name": "raw_sheet",
+            "label": "原始三视图",
+            "pos": [
+              2400,
+              156
+            ]
+          },
+          {
+            "id": "79807663-295c-5348-bdd7-3f9b3d1ba1b3",
+            "name": "alignment_report",
+            "type": "STRING",
+            "linkIds": [
+              28
+            ],
+            "localized_name": "alignment_report",
+            "label": "等高对齐报告",
+            "pos": [
+              2400,
+              192
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "VAELoader",
+            "pos": [
+              18,
+              878
+            ],
+            "size": [
+              385,
+              75
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "slot_index": 0,
+                "links": [
+                  1,
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "qwen_image_vae.safetensors"
+            ],
+            "title": "参考图与成品共用 VAE",
+            "color": "#385d8c",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 2,
+            "type": "VAEEncode",
+            "pos": [
+              495,
+              170
+            ],
+            "size": [
+              423,
+              99
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "pixels",
+                "type": "IMAGE",
+                "link": 20
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEEncode"
+            },
+            "widgets_values": [],
+            "title": "编码全身参考  ·  保留衣饰",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 3,
+            "type": "CLIPLoader",
+            "pos": [
+              495,
+              348
+            ],
+            "size": [
+              423,
+              112
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "slot_index": 0,
+                "links": [
+                  2,
+                  24
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_4b_fp8_scaled.safetensors",
+              "krea2",
+              "default"
+            ],
+            "title": "文本编码  ·  Qwen3-VL",
+            "color": "#385d8c",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 4,
+            "type": "CLIPTextEncode",
+            "pos": [
+              495,
+              544
+            ],
+            "size": [
+              423,
+              283
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 21,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  3,
+                  4,
+                  18
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              "Paint the exact same young adult woman in three complete views for an orthographic model sheet. Standing naturally, arms lowered close to her sides in all three views. From left to right: front view, strict left-facing profile with her near arm against her hip, back view. Identical scale, hairline and boot soles aligned. Preserve her face, short curly auburn hair, and the original dark indigo uniform exactly. High blue collar, small indigo shawl clasped with the same central white twin sailboat brooch and two dark hanging scarf ends, fitted long navy sleeves, dark bracers, a single slim plain belt, short dark indigo flared tunic over navy trousers, tall dark-blue cuffed boots. Carry these same plain deep indigo fabrics through each view. Painted Western fantasy character illustration, rich dark gouache, soft even light. Three full bodies from head to toe only, on a plain warm ivory background."
+            ],
+            "title": "设定描述  ·  弥菈 / 正面 / 左侧 / 背面",
+            "color": "#385d8c",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 5,
+            "type": "ConditioningZeroOut",
+            "pos": [
+              495,
+              920
+            ],
+            "size": [
+              423,
+              69
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningZeroOut"
+            },
+            "widgets_values": [],
+            "title": "负向条件  ·  置零",
+            "color": "#385d8c",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 6,
+            "type": "UNETLoader",
+            "pos": [
+              1482,
+              170
+            ],
+            "size": [
+              331,
+              88
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "slot_index": 0,
+                "links": [
+                  22
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "krea2_turbo_fp8_scaled.safetensors",
+              "default"
+            ],
+            "title": "Krea 2 Turbo",
+            "color": "#675184",
+            "bgcolor": "#2b2340"
+          },
+          {
+            "id": 7,
+            "type": "EmptyLatentImage",
+            "pos": [
+              1482,
+              351
+            ],
+            "size": [
+              331,
+              116
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1536,
+              960,
+              1
+            ],
+            "title": "三视图画幅  ·  1536 × 960",
+            "color": "#675184",
+            "bgcolor": "#2b2340"
+          },
+          {
+            "id": 8,
+            "type": "ReferenceLatent",
+            "pos": [
+              1018,
+              170
+            ],
+            "size": [
+              358,
+              88
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 4
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ReferenceLatent"
+            },
+            "widgets_values": [],
+            "title": "注入正面全身参考",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 9,
+            "type": "KSampler",
+            "pos": [
+              1482,
+              668
+            ],
+            "size": [
+              331,
+              303
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 25
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 7
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 8
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 9
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              1681850735,
+              "fixed",
+              8,
+              1,
+              "euler",
+              "simple",
+              1
+            ],
+            "title": "全身参考采样  ·  8 步  CFG 1",
+            "color": "#675184",
+            "bgcolor": "#2b2340"
+          },
+          {
+            "id": 10,
+            "type": "VAEDecode",
+            "pos": [
+              1912,
+              170
+            ],
+            "size": [
+              583,
+              79
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 10
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  12,
+                  13,
+                  27
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "title": "解码  ·  三视图",
+            "color": "#385d8c",
+            "bgcolor": "#1c2a40"
+          },
+          {
+            "id": 11,
+            "type": "SaveImage",
+            "pos": [
+              1912,
+              340
+            ],
+            "size": [
+              583,
+              733
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "link": 12
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "SaveImage"
+            },
+            "widgets_values": [
+              "GameAsset-Flow/v02_turnaround/Mira_APose"
+            ],
+            "title": "保留原图  ·  正面 / 左侧 / 背面",
+            "color": "#326c77",
+            "bgcolor": "#14323b"
+          },
+          {
+            "id": 12,
+            "type": "FluxKontextMultiReferenceLatentMethod",
+            "pos": [
+              1018,
+              334
+            ],
+            "size": [
+              358,
+              86
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 15
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "FluxKontextMultiReferenceLatentMethod"
+            },
+            "widgets_values": [
+              "index_timestep_zero"
+            ],
+            "title": "启用图像参考  ·  Krea 2",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 13,
+            "type": "ConditioningSetTimestepRange",
+            "pos": [
+              1018,
+              493
+            ],
+            "size": [
+              358,
+              110
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 16
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  17
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningSetTimestepRange"
+            },
+            "widgets_values": [
+              0,
+              0.32
+            ],
+            "title": "参考参与范围  ·  0 至 0.32",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 14,
+            "type": "ConditioningSetAreaStrength",
+            "pos": [
+              1018,
+              682
+            ],
+            "size": [
+              358,
+              84
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 17
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  19
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningSetAreaStrength"
+            },
+            "widgets_values": [
+              1
+            ],
+            "title": "参考权重  ·  与原文本条件合并",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 15,
+            "type": "ConditioningCombine",
+            "pos": [
+              1018,
+              848
+            ],
+            "size": [
+              358,
+              92
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "conditioning_1",
+                "type": "CONDITIONING",
+                "link": 18
+              },
+              {
+                "name": "conditioning_2",
+                "type": "CONDITIONING",
+                "link": 19
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ConditioningCombine"
+            },
+            "widgets_values": [],
+            "title": "文本全程  +  前段参考",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 16,
+            "type": "GameCharacterViewAligner",
+            "pos": [
+              2595,
+              170
+            ],
+            "size": [
+              581,
+              79
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "views",
+                "type": "IMAGE",
+                "link": 13
+              }
+            ],
+            "outputs": [
+              {
+                "name": "sheet",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  14,
+                  26
+                ]
+              },
+              {
+                "name": "alignment_report",
+                "type": "STRING",
+                "slot_index": 1,
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GameCharacterViewAligner"
+            },
+            "widgets_values": [],
+            "title": "等比对齐  ·  头顶与靴底",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 17,
+            "type": "SaveImage",
+            "pos": [
+              2595,
+              340
+            ],
+            "size": [
+              581,
+              485
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "link": 14
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "SaveImage"
+            },
+            "widgets_values": [
+              "GameAsset-Flow/v02_turnaround/Mira_Fit"
+            ],
+            "title": "建模参考  ·  查看下方对齐结果",
+            "color": "#277466",
+            "bgcolor": "#173731"
+          },
+          {
+            "id": 18,
+            "type": "GameLoraStackApply",
+            "pos": [
+              620,
+              260
+            ],
+            "size": [
+              300,
+              110
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 22
+              },
+              {
+                "name": "style_bundle",
+                "type": "STRING",
+                "link": 23
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 24,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  25
+                ]
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "links": []
+              },
+              {
+                "name": "applied_loras_json",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "title": "Krea 2 多 LoRA 路由 · 直通/挂载",
+            "properties": {
+              "Node name for S&R": "GameLoraStackApply"
+            },
+            "color": "#2d2924",
+            "bgcolor": "#15171d"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 2,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 3,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 4,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "LATENT"
+          },
+          {
+            "id": 7,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 8,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 9,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 10,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 11,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 10,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 12,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 13,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 14,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 15,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 16,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 17,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 18,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 19,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 20,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 21,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 22,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 23,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 18,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 24,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 25,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 26,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 27,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 28,
+            "origin_id": 16,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

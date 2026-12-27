@@ -14,18 +14,18 @@
 
 ## 本机工具链
 
-核查于 2026-12-16，Windows / PowerShell 7.7.0。仓库与 ComfyUI 使用两个独立虚拟环境，均基于本机 CPython 3.13.18。终端的默认 `python` 指向 WindowsApps 别名，`uv` 不在 PATH 中。复现时请使用下表中的路径。
+核查于 2026-12-16，Windows / PowerShell 7.7.0。仓库与 ComfyUI 使用两个独立虚拟环境，均基于本机 CPython 3.13.18。终端的默认 `python` 指向 WindowsApps 别名，`uv` 不在 PATH 中。复现时将下表的占位符替换为本机路径。
 
 | 用途 | 版本或入口 |
 | --- | --- |
-| 仓库 | `E:\作品集\GameAsset-Flow` |
-| 独立 Python | `E:\铁匠模拟\.tools\python\cpython-3.13.18-windows-x86_64-none\python.exe` |
-| 本项目 Python | `E:\作品集\GameAsset-Flow\.venv\Scripts\python.exe` |
-| uv 0.13.10 | `E:\铁匠模拟\.tools\uv\uv.exe` |
+| 仓库 | `<PROJECT_ROOT>` |
+| 独立 Python | `<PYTHON_BIN>` |
+| 本项目 Python | `<PROJECT_ROOT>/.venv/Scripts/python.exe` |
+| uv 0.13.10 | `<UV_BIN>` |
 | Git | `2.56.1.windows.2` |
-| ComfyUI 0.46.0 | `E:\铁匠模拟\ComfyUI\main.py` · 本机版本 `026ed501e0ac` |
-| ComfyUI Python | `E:\铁匠模拟\ComfyUI\.venv\Scripts\python.exe` |
-| 本机入口 | `E:\铁匠模拟\start_comfyui.bat` 配置为 `http://127.0.0.1:8188`。核查时端口拒绝连接，本阶段未启动服务 |
+| ComfyUI 0.46.0 | `<COMFYUI_ROOT>/main.py` · 本机版本 `026ed501e0ac` |
+| ComfyUI Python | `<COMFYUI_ROOT>/.venv/Scripts/python.exe` |
+| 本机入口 | `<COMFYUI_ROOT>/../start_comfyui.bat` 配置为 `http://127.0.0.1:8188`。核查时端口拒绝连接，本阶段未启动服务 |
 
 ### GPU 实测
 
@@ -44,7 +44,7 @@
 
 ## 本地模型与工具
 
-以下路径均相对 `E:\铁匠模拟\ComfyUI\models`。四个文件的 Safetensors 头部可解析，数据偏移连续且末端与文件大小一致。未读取完整权重或运行模型，文件头检查不能证明出图效果。
+以下路径均相对 `<COMFYUI_ROOT>/models`。四个文件的 Safetensors 头部可解析，数据偏移连续且末端与文件大小一致。未读取完整权重或运行模型，文件头检查不能证明出图效果。
 
 | 相对路径 | 大小 | 用途及验证范围 |
 | --- | ---: | --- |
@@ -63,7 +63,7 @@
 | --- | --- |
 | 环境与配置 | [README.md](../README.md)、[pyproject.toml](../pyproject.toml)、[uv.lock](../uv.lock)、[.gitignore](../.gitignore)、[config.example.yaml](../config.example.yaml) |
 | 策划表 | [props.csv](../examples/props.csv)、[characters.csv](../examples/characters.csv)、[scenes.csv](../examples/scenes.csv) |
-| 风格及测试 | [style_profile.json](../custom_nodes/comfyui_game_asset_nodes/style_profiles/style_profile.json)、[test_phase0_smoke.py](../tests/test_phase0_smoke.py) |
+| 风格及测试 | [fantasy_handpainted.json](../custom_nodes/comfyui_game_asset_nodes/style_profiles/fantasy_handpainted.json)（原名 `style_profile.json`）、[test_phase0_smoke.py](../tests/test_phase0_smoke.py) |
 | 目录占位 | `core/`、`orchestrator/backends/`、`workflows/`、`training/configs/`、`training/eval_reports/`、`engine_bridges/unity_asset_importer/` 各含一个空 `.gitkeep` |
 | 验收记录 | `docs/VALIDATION_PHASE_0.md`，即本文件 |
 | 仅本机 | `config.yaml`、`.venv/`、`.uv-cache/` 已忽略，不进入 Git |
@@ -73,7 +73,7 @@
 在仓库根目录用 PowerShell 复现。命令只使用已安装的依赖，关闭 pytest 的外部插件加载和缓存。
 
 ```powershell
-$uv = 'E:\铁匠模拟\.tools\uv\uv.exe'
+$uv = '<UV_BIN>'
 & $uv pip check --offline --no-cache --no-config --python .\.venv\Scripts\python.exe
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
@@ -88,7 +88,7 @@ git status --porcelain=v1 --untracked-files=all
 ```text
 All installed packages are compatible
 1 passed in 0.04s
-E:/作品集/GameAsset-Flow
+<PROJECT_ROOT>
 torch 2.14.1+cu130 CUDA 13.0 available True
 SDPA FP16 (1, 1, 4, 32) finite True allclose True
 ComfyUI ComfyNode ComfyExtension
@@ -96,7 +96,7 @@ ComfyUI ComfyNode ComfyExtension
 
 在骨架提交 `23be9a4` 后执行 `git status --porcelain=v1 --untracked-files=all` 和 `git remote`，两者均无输出。暂存差异通过 `git diff --cached --check`。逐项核对文件清单、常见密钥格式、下载域名和大小，未发现匹配的密钥或权重文件。最大文件为 `uv.lock`，共 26,206 字节。提交使用项目署名，仅在本机保存。
 
-上级目录 `E:\作品集` 自身是另一个 Git 仓库。在上级目录查询时，新目录显示为 `?? GameAsset-Flow/`。本阶段没有在上级仓库暂存或提交文件。项目仅限本机使用，未配置远端。
+上级目录 `<PROJECT_ROOT>/..` 自身是另一个 Git 仓库。在上级目录查询时，新目录显示为 `?? GameAsset-Flow/`。本阶段没有在上级仓库暂存或提交文件。项目仅限本机使用，未配置远端。
 
 ## 待确认
 

@@ -1,0 +1,3664 @@
+{
+  "id": "1a38720d-4584-5231-93a7-f79a74931f37",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Note",
+      "pos": [
+        40,
+        15
+      ],
+      "size": [
+        1800,
+        76
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "GameAsset-Flow 工坊 03  ·  通用 2D 横版 4 层视差场景（全中文面板 · 已折叠 41 个内部节点）",
+      "properties": {},
+      "widgets_values": [
+        "① 左卡：拖入/选择场景 CSV 或切换四层手填任意题材，点金色按钮运行；② 中卡：选画风或挂 Krea 2 LoRA（6 次生成共享生效）；③ 右卡：直接预览 4 层合成与拆解图并一键打开 PSD + level_layout.json 所在文件夹。"
+      ],
+      "color": "#26231f",
+      "bgcolor": "#14161c"
+    },
+    {
+      "id": 2,
+      "type": "GameSceneCsvLoader",
+      "pos": [
+        60,
+        195
+      ],
+      "size": [
+        520,
+        945
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 1,
+          "label": "画风与LoRA配置",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scene_spec",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "label": "场景规格"
+        },
+        {
+          "name": "far",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "mid",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "ground",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "pole",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "mooring",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "barrel",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "concept",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "seed_far",
+          "type": "INT",
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "seed_mid",
+          "type": "INT",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "seed_ground",
+          "type": "INT",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "seed_pole",
+          "type": "INT",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "seed_mooring",
+          "type": "INT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "seed_barrel",
+          "type": "INT",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "seed_concept",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "2D 横版场景工坊",
+      "properties": {
+        "Node name for S&R": "GameSceneCsvLoader"
+      },
+      "widgets_values": [
+        "examples/scenes_2d_side.csv",
+        "STAGE_FOG_QUAY_01",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        38120
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 3,
+      "type": "GameStyleConfig",
+      "pos": [
+        680,
+        195
+      ],
+      "size": [
+        520,
+        580
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "links": [
+            1,
+            16
+          ],
+          "label": "画风与LoRA配置"
+        },
+        {
+          "name": "style_summary",
+          "type": "STRING",
+          "links": [],
+          "label": "当前画风摘要"
+        }
+      ],
+      "title": "画风与 LoRA 控制",
+      "properties": {
+        "Node name for S&R": "GameStyleConfig"
+      },
+      "widgets_values": [
+        "generic_universal@v1",
+        true,
+        "none",
+        0.8,
+        "none",
+        0.6,
+        "",
+        "",
+        "",
+        "",
+        true,
+        false,
+        85
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 4,
+      "type": "1a1b4129-f532-5129-8838-31cc74794e62",
+      "pos": [
+        680,
+        810
+      ],
+      "size": [
+        520,
+        330
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "scene_spec",
+          "type": "STRING",
+          "link": 2,
+          "label": "场景规格"
+        },
+        {
+          "name": "far",
+          "type": "STRING",
+          "link": 3,
+          "label": "远景提示"
+        },
+        {
+          "name": "mid",
+          "type": "STRING",
+          "link": 4,
+          "label": "中景提示"
+        },
+        {
+          "name": "ground",
+          "type": "STRING",
+          "link": 5,
+          "label": "地面提示"
+        },
+        {
+          "name": "pole",
+          "type": "STRING",
+          "link": 6,
+          "label": "前景1提示"
+        },
+        {
+          "name": "mooring",
+          "type": "STRING",
+          "link": 7,
+          "label": "前景2提示"
+        },
+        {
+          "name": "barrel",
+          "type": "STRING",
+          "link": 8,
+          "label": "前景3提示"
+        },
+        {
+          "name": "negative",
+          "type": "STRING",
+          "link": 9,
+          "label": "负向提示"
+        },
+        {
+          "name": "seed_far",
+          "type": "INT",
+          "link": 10,
+          "label": "远景种子"
+        },
+        {
+          "name": "seed_mid",
+          "type": "INT",
+          "link": 11,
+          "label": "中景种子"
+        },
+        {
+          "name": "seed_ground",
+          "type": "INT",
+          "link": 12,
+          "label": "地面种子"
+        },
+        {
+          "name": "seed_pole",
+          "type": "INT",
+          "link": 13,
+          "label": "前景1种子"
+        },
+        {
+          "name": "seed_mooring",
+          "type": "INT",
+          "link": 14,
+          "label": "前景2种子"
+        },
+        {
+          "name": "seed_barrel",
+          "type": "INT",
+          "link": 15,
+          "label": "前景3种子"
+        },
+        {
+          "name": "style_bundle",
+          "type": "STRING",
+          "link": 16,
+          "label": "风格与LoRA配置"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "composite",
+          "type": "IMAGE",
+          "links": [
+            17
+          ],
+          "label": "4层完整合成"
+        },
+        {
+          "name": "exploded",
+          "type": "IMAGE",
+          "links": [
+            20
+          ],
+          "label": "4层拆解与行走带"
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            18,
+            19
+          ],
+          "label": "质检与导出路径"
+        }
+      ],
+      "title": "⚙️ 核心 2D 场景引擎（已封装 41 节点 · 6 图共享 LoRA · 双击展开）",
+      "properties": {
+        "proxyWidgets": []
+      },
+      "color": "#282b33",
+      "bgcolor": "#15171d"
+    },
+    {
+      "id": 5,
+      "type": "GameAssetOutputViewer",
+      "pos": [
+        1300,
+        195
+      ],
+      "size": [
+        520,
+        945
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17,
+          "label": "主成品图"
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "link": 18,
+          "label": "输出目录",
+          "widget": {
+            "name": "output_dir"
+          },
+          "shape": 7
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "link": 19,
+          "label": "质检与归档记录",
+          "widget": {
+            "name": "summary"
+          },
+          "shape": 7
+        },
+        {
+          "name": "secondary_image",
+          "type": "IMAGE",
+          "link": 20,
+          "label": "副预览图",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resolved_dir",
+          "type": "STRING",
+          "links": [],
+          "label": "成品路径"
+        },
+        {
+          "name": "summary_out",
+          "type": "STRING",
+          "links": [],
+          "label": "摘要输出"
+        }
+      ],
+      "title": "成品预览与导出",
+      "properties": {
+        "Node name for S&R": "GameAssetOutputViewer"
+      },
+      "widgets_values": [
+        "",
+        ""
+      ],
+      "color": "#2d2924",
+      "bgcolor": "#15171d"
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      2,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      4,
+      2,
+      2,
+      4,
+      2,
+      "STRING"
+    ],
+    [
+      5,
+      2,
+      3,
+      4,
+      3,
+      "STRING"
+    ],
+    [
+      6,
+      2,
+      4,
+      4,
+      4,
+      "STRING"
+    ],
+    [
+      7,
+      2,
+      5,
+      4,
+      5,
+      "STRING"
+    ],
+    [
+      8,
+      2,
+      6,
+      4,
+      6,
+      "STRING"
+    ],
+    [
+      9,
+      2,
+      8,
+      4,
+      7,
+      "STRING"
+    ],
+    [
+      10,
+      2,
+      9,
+      4,
+      8,
+      "INT"
+    ],
+    [
+      11,
+      2,
+      10,
+      4,
+      9,
+      "INT"
+    ],
+    [
+      12,
+      2,
+      11,
+      4,
+      10,
+      "INT"
+    ],
+    [
+      13,
+      2,
+      12,
+      4,
+      11,
+      "INT"
+    ],
+    [
+      14,
+      2,
+      13,
+      4,
+      12,
+      "INT"
+    ],
+    [
+      15,
+      2,
+      14,
+      4,
+      13,
+      "INT"
+    ],
+    [
+      16,
+      3,
+      0,
+      4,
+      14,
+      "STRING"
+    ],
+    [
+      17,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      4,
+      2,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      19,
+      4,
+      2,
+      5,
+      2,
+      "STRING"
+    ],
+    [
+      20,
+      4,
+      1,
+      5,
+      3,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01 场景导表与四层手填",
+      "bounding": [
+        40,
+        115,
+        560,
+        1050
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02 画风与 LoRA  ·  折叠引擎",
+      "bounding": [
+        660,
+        115,
+        560,
+        1050
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03 四层视差成品与目录",
+      "bounding": [
+        1280,
+        115,
+        560,
+        1050
+      ],
+      "color": "#24201b",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "1a1b4129-f532-5129-8838-31cc74794e62",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 41,
+          "lastLinkId": 92,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "核心 2D 横版场景引擎（6 次生成 + LoRA + 3 次抠图 + 4 层 PSD 与试走）",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -440,
+            80,
+            180,
+            604
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2380,
+            80,
+            180,
+            172
+          ]
+        },
+        "inputs": [
+          {
+            "id": "7f9599f0-3c13-554d-995a-d54d1ce565f0",
+            "name": "scene_spec",
+            "type": "STRING",
+            "linkIds": [
+              80
+            ],
+            "localized_name": "scene_spec",
+            "label": "场景规格",
+            "pos": [
+              -260,
+              120
+            ]
+          },
+          {
+            "id": "5425b7f0-de8b-5bb7-a96c-4f7300a6a260",
+            "name": "far",
+            "type": "STRING",
+            "linkIds": [
+              68
+            ],
+            "localized_name": "far",
+            "label": "远景提示",
+            "pos": [
+              -260,
+              156
+            ]
+          },
+          {
+            "id": "04211d53-743f-526f-91ce-33f65c589450",
+            "name": "mid",
+            "type": "STRING",
+            "linkIds": [
+              70
+            ],
+            "localized_name": "mid",
+            "label": "中景提示",
+            "pos": [
+              -260,
+              192
+            ]
+          },
+          {
+            "id": "18acc078-d98e-50bf-aa2d-332c2046320b",
+            "name": "ground",
+            "type": "STRING",
+            "linkIds": [
+              72
+            ],
+            "localized_name": "ground",
+            "label": "地面提示",
+            "pos": [
+              -260,
+              228
+            ]
+          },
+          {
+            "id": "c072205d-fc7b-5990-8fd5-60bae9bae525",
+            "name": "pole",
+            "type": "STRING",
+            "linkIds": [
+              74
+            ],
+            "localized_name": "pole",
+            "label": "前景1提示",
+            "pos": [
+              -260,
+              264
+            ]
+          },
+          {
+            "id": "bb3fc926-516a-599d-bab2-e38fe39f0d5f",
+            "name": "mooring",
+            "type": "STRING",
+            "linkIds": [
+              76
+            ],
+            "localized_name": "mooring",
+            "label": "前景2提示",
+            "pos": [
+              -260,
+              300
+            ]
+          },
+          {
+            "id": "59a5b2c4-7cee-599d-b2d6-3c6f2cea0945",
+            "name": "barrel",
+            "type": "STRING",
+            "linkIds": [
+              78
+            ],
+            "localized_name": "barrel",
+            "label": "前景3提示",
+            "pos": [
+              -260,
+              336
+            ]
+          },
+          {
+            "id": "a636b02f-8c20-5c7b-bb1b-2dbfeb16eb6a",
+            "name": "negative",
+            "type": "STRING",
+            "linkIds": [
+              67
+            ],
+            "localized_name": "negative",
+            "label": "负向提示",
+            "pos": [
+              -260,
+              372
+            ]
+          },
+          {
+            "id": "5fcc17c3-9ef9-5902-89ec-1267b1d0117a",
+            "name": "seed_far",
+            "type": "INT",
+            "linkIds": [
+              69
+            ],
+            "localized_name": "seed_far",
+            "label": "远景种子",
+            "pos": [
+              -260,
+              408
+            ]
+          },
+          {
+            "id": "b4dd893b-3616-5f40-b37c-466b2e1bd7c4",
+            "name": "seed_mid",
+            "type": "INT",
+            "linkIds": [
+              71
+            ],
+            "localized_name": "seed_mid",
+            "label": "中景种子",
+            "pos": [
+              -260,
+              444
+            ]
+          },
+          {
+            "id": "4386e792-7090-5cf8-9974-f47d408bf563",
+            "name": "seed_ground",
+            "type": "INT",
+            "linkIds": [
+              73
+            ],
+            "localized_name": "seed_ground",
+            "label": "地面种子",
+            "pos": [
+              -260,
+              480
+            ]
+          },
+          {
+            "id": "43c5b6d7-681c-5ec6-bdd0-89eae9693852",
+            "name": "seed_pole",
+            "type": "INT",
+            "linkIds": [
+              75
+            ],
+            "localized_name": "seed_pole",
+            "label": "前景1种子",
+            "pos": [
+              -260,
+              516
+            ]
+          },
+          {
+            "id": "6647fcd6-6faf-5e2d-a8f1-ed204dafa684",
+            "name": "seed_mooring",
+            "type": "INT",
+            "linkIds": [
+              77
+            ],
+            "localized_name": "seed_mooring",
+            "label": "前景2种子",
+            "pos": [
+              -260,
+              552
+            ]
+          },
+          {
+            "id": "f92ba76c-68f5-57a2-b7ac-0281f5f1dae9",
+            "name": "seed_barrel",
+            "type": "INT",
+            "linkIds": [
+              79
+            ],
+            "localized_name": "seed_barrel",
+            "label": "前景3种子",
+            "pos": [
+              -260,
+              588
+            ]
+          },
+          {
+            "id": "60e572bd-1398-5c2f-8584-d8a9491527b9",
+            "name": "style_bundle",
+            "type": "STRING",
+            "linkIds": [
+              82
+            ],
+            "localized_name": "style_bundle",
+            "label": "风格与LoRA配置",
+            "pos": [
+              -260,
+              624
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "dc7ca914-4a07-5ef1-98ad-51b8f197e92e",
+            "name": "composite",
+            "type": "IMAGE",
+            "linkIds": [
+              90
+            ],
+            "localized_name": "composite",
+            "label": "4层完整合成",
+            "pos": [
+              2400,
+              120
+            ]
+          },
+          {
+            "id": "8b21d939-ba4e-548c-8401-4f8a4a98a481",
+            "name": "exploded",
+            "type": "IMAGE",
+            "linkIds": [
+              91
+            ],
+            "localized_name": "exploded",
+            "label": "4层拆解与行走带",
+            "pos": [
+              2400,
+              156
+            ]
+          },
+          {
+            "id": "ec491a4c-8b6a-561c-82b9-a6fd338b81dd",
+            "name": "report",
+            "type": "STRING",
+            "linkIds": [
+              92
+            ],
+            "localized_name": "report",
+            "label": "质检与导出路径",
+            "pos": [
+              2400,
+              192
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "UNETLoader",
+            "title": "Krea 2 Turbo",
+            "pos": [
+              24,
+              864
+            ],
+            "size": [
+              408,
+              92
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "slot_index": 0,
+                "links": [
+                  81
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "krea2_turbo_fp8_scaled.safetensors",
+              "default"
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 2,
+            "type": "CLIPLoader",
+            "title": "Qwen3-VL   /   文本与视觉复核",
+            "pos": [
+              24,
+              1052
+            ],
+            "size": [
+              408,
+              145
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "slot_index": 0,
+                "links": [
+                  1,
+                  2,
+                  9,
+                  16,
+                  23,
+                  35,
+                  47,
+                  66,
+                  83
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_4b_fp8_scaled.safetensors",
+              "krea2",
+              "default"
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 3,
+            "type": "CLIPTextEncode",
+            "title": "共享负向条件  ·  CFG 1",
+            "pos": [
+              24,
+              1328
+            ],
+            "size": [
+              408,
+              124
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 1
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 67,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  5,
+                  12,
+                  19,
+                  26,
+                  38,
+                  50
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 4,
+            "type": "VAELoader",
+            "title": "解码器  ·  Qwen-Image VAE",
+            "pos": [
+              24,
+              1550
+            ],
+            "size": [
+              408,
+              100
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "slot_index": 0,
+                "links": [
+                  8,
+                  15,
+                  22,
+                  29,
+                  41,
+                  53
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "qwen_image_vae.safetensors"
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 5,
+            "type": "LoadBackgroundRemovalModel",
+            "title": "BiRefNet  ·  分离前景",
+            "pos": [
+              24,
+              1886
+            ],
+            "size": [
+              408,
+              103
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "bg_model",
+                "type": "BACKGROUND_REMOVAL",
+                "slot_index": 0,
+                "links": [
+                  30,
+                  42,
+                  54
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LoadBackgroundRemovalModel"
+            },
+            "widgets_values": [
+              "BiRefNet-general.safetensors"
+            ],
+            "color": "#286971",
+            "bgcolor": "#15333b"
+          },
+          {
+            "id": 6,
+            "type": "CLIPTextEncode",
+            "title": "远海钟塔  /  正向",
+            "pos": [
+              728,
+              110
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 68,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 7,
+            "type": "EmptyLatentImage",
+            "title": "1600 × 832",
+            "pos": [
+              728,
+              273
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1600,
+              832,
+              1
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 8,
+            "type": "KSampler",
+            "title": "远海钟塔  /  Turbo 8 步",
+            "pos": [
+              1120,
+              110
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 84
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 4
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 5
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 6
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 69,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 9,
+            "type": "VAEDecode",
+            "title": "远海钟塔  /  原画",
+            "pos": [
+              1560,
+              110
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 7
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  62
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#3b5478",
+            "bgcolor": "#1b2b42"
+          },
+          {
+            "id": 10,
+            "type": "CLIPTextEncode",
+            "title": "港湾立面  /  正向",
+            "pos": [
+              728,
+              560
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 9
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 70,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#285976",
+            "bgcolor": "#142d3d"
+          },
+          {
+            "id": 11,
+            "type": "EmptyLatentImage",
+            "title": "1600 × 768",
+            "pos": [
+              728,
+              723
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1600,
+              768,
+              1
+            ],
+            "color": "#285976",
+            "bgcolor": "#142d3d"
+          },
+          {
+            "id": 12,
+            "type": "KSampler",
+            "title": "港湾立面  /  Turbo 8 步",
+            "pos": [
+              1120,
+              560
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 85
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 11
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 12
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 13
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 71,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#285976",
+            "bgcolor": "#142d3d"
+          },
+          {
+            "id": 13,
+            "type": "VAEDecode",
+            "title": "港湾立面  /  原画",
+            "pos": [
+              1560,
+              560
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 14
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 15
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  63
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#285976",
+            "bgcolor": "#142d3d"
+          },
+          {
+            "id": 14,
+            "type": "CLIPTextEncode",
+            "title": "通行地表  /  正向",
+            "pos": [
+              728,
+              1010
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 16
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 72,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  18
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#1e7266",
+            "bgcolor": "#15372f"
+          },
+          {
+            "id": 15,
+            "type": "EmptyLatentImage",
+            "title": "1600 × 512",
+            "pos": [
+              728,
+              1173
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  20
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              1600,
+              512,
+              1
+            ],
+            "color": "#1e7266",
+            "bgcolor": "#15372f"
+          },
+          {
+            "id": 16,
+            "type": "KSampler",
+            "title": "通行地表  /  Turbo 8 步",
+            "pos": [
+              1120,
+              1010
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 86
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 18
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 19
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 20
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 73,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  21
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#1e7266",
+            "bgcolor": "#15372f"
+          },
+          {
+            "id": 17,
+            "type": "VAEDecode",
+            "title": "通行地表  /  原画",
+            "pos": [
+              1560,
+              1010
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 21
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 22
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  64
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#1e7266",
+            "bgcolor": "#15372f"
+          },
+          {
+            "id": 18,
+            "type": "CLIPTextEncode",
+            "title": "铸铁灯柱  /  正向",
+            "pos": [
+              728,
+              1460
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 23
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 74,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  25
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 19,
+            "type": "EmptyLatentImage",
+            "title": "704 × 896",
+            "pos": [
+              728,
+              1623
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  27
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              704,
+              896,
+              1
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 20,
+            "type": "KSampler",
+            "title": "铸铁灯柱  /  Turbo 8 步",
+            "pos": [
+              1120,
+              1460
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 87
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 25
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 26
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 27
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 75,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 21,
+            "type": "VAEDecode",
+            "title": "铸铁灯柱  /  原画",
+            "pos": [
+              1560,
+              1460
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 28
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 29
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  31,
+                  33
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 22,
+            "type": "RemoveBackground",
+            "title": "BiRefNet  /  前景",
+            "pos": [
+              1560,
+              1584
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "bg_removal_model",
+                "type": "BACKGROUND_REMOVAL",
+                "link": 30
+              },
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 31
+              }
+            ],
+            "outputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  32
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemoveBackground"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 23,
+            "type": "InvertMask",
+            "title": "转换透明度",
+            "pos": [
+              1560,
+              1707
+            ],
+            "size": [
+              282,
+              42
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 32
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MASK",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  34
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "InvertMask"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 24,
+            "type": "JoinImageWithAlpha",
+            "title": "铸铁灯柱  /  RGBA",
+            "pos": [
+              1900,
+              1460
+            ],
+            "size": [
+              254,
+              98
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 33
+              },
+              {
+                "name": "alpha",
+                "type": "MASK",
+                "link": 34
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  59
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "JoinImageWithAlpha"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 25,
+            "type": "CLIPTextEncode",
+            "title": "系缆桩  /  正向",
+            "pos": [
+              728,
+              1910
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 35
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 76,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  37
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 26,
+            "type": "EmptyLatentImage",
+            "title": "704 × 896",
+            "pos": [
+              728,
+              2073
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  39
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              704,
+              896,
+              1
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 27,
+            "type": "KSampler",
+            "title": "系缆桩  /  Turbo 8 步",
+            "pos": [
+              1120,
+              1910
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 88
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 37
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 38
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 39
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 77,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  40
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 28,
+            "type": "VAEDecode",
+            "title": "系缆桩  /  原画",
+            "pos": [
+              1560,
+              1910
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 27,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 40
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 41
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  43,
+                  45
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 29,
+            "type": "RemoveBackground",
+            "title": "BiRefNet  /  前景",
+            "pos": [
+              1560,
+              2034
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 28,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "bg_removal_model",
+                "type": "BACKGROUND_REMOVAL",
+                "link": 42
+              },
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 43
+              }
+            ],
+            "outputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  44
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemoveBackground"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 30,
+            "type": "InvertMask",
+            "title": "转换透明度",
+            "pos": [
+              1560,
+              2157
+            ],
+            "size": [
+              282,
+              42
+            ],
+            "flags": {},
+            "order": 29,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 44
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MASK",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  46
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "InvertMask"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 31,
+            "type": "JoinImageWithAlpha",
+            "title": "系缆桩  /  RGBA",
+            "pos": [
+              1900,
+              1910
+            ],
+            "size": [
+              254,
+              98
+            ],
+            "flags": {},
+            "order": 30,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 45
+              },
+              {
+                "name": "alpha",
+                "type": "MASK",
+                "link": 46
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  60
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "JoinImageWithAlpha"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 32,
+            "type": "CLIPTextEncode",
+            "title": "渔网木桶  /  正向",
+            "pos": [
+              728,
+              2360
+            ],
+            "size": [
+              310,
+              102
+            ],
+            "flags": {},
+            "order": 31,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 47
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 78,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "slot_index": 0,
+                "links": [
+                  49
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 33,
+            "type": "EmptyLatentImage",
+            "title": "704 × 896",
+            "pos": [
+              728,
+              2523
+            ],
+            "size": [
+              310,
+              114
+            ],
+            "flags": {},
+            "order": 32,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  51
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentImage"
+            },
+            "widgets_values": [
+              704,
+              896,
+              1
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 34,
+            "type": "KSampler",
+            "title": "渔网木桶  /  Turbo 8 步",
+            "pos": [
+              1120,
+              2360
+            ],
+            "size": [
+              336,
+              276
+            ],
+            "flags": {},
+            "order": 33,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 89
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 49
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 50
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 51
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 79,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "slot_index": 0,
+                "links": [
+                  52
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "fixed",
+              8,
+              1.0,
+              "euler",
+              "simple",
+              1.0
+            ],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 35,
+            "type": "VAEDecode",
+            "title": "渔网木桶  /  原画",
+            "pos": [
+              1560,
+              2360
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 34,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 52
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 53
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  55,
+                  57
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 36,
+            "type": "RemoveBackground",
+            "title": "BiRefNet  /  前景",
+            "pos": [
+              1560,
+              2484
+            ],
+            "size": [
+              282,
+              72
+            ],
+            "flags": {},
+            "order": 35,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "bg_removal_model",
+                "type": "BACKGROUND_REMOVAL",
+                "link": 54
+              },
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 55
+              }
+            ],
+            "outputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  56
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemoveBackground"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 37,
+            "type": "InvertMask",
+            "title": "转换透明度",
+            "pos": [
+              1560,
+              2607
+            ],
+            "size": [
+              282,
+              42
+            ],
+            "flags": {},
+            "order": 36,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "mask",
+                "type": "MASK",
+                "link": 56
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MASK",
+                "type": "MASK",
+                "slot_index": 0,
+                "links": [
+                  58
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "InvertMask"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 38,
+            "type": "JoinImageWithAlpha",
+            "title": "渔网木桶  /  RGBA",
+            "pos": [
+              1900,
+              2360
+            ],
+            "size": [
+              254,
+              98
+            ],
+            "flags": {},
+            "order": 37,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 57
+              },
+              {
+                "name": "alpha",
+                "type": "MASK",
+                "link": 58
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  61
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "JoinImageWithAlpha"
+            },
+            "widgets_values": [],
+            "color": "#935a35",
+            "bgcolor": "#3b2a20"
+          },
+          {
+            "id": 39,
+            "type": "BatchImagesNode",
+            "title": "前景组合   /   3 × RGBA",
+            "pos": [
+              2898,
+              164
+            ],
+            "size": [
+              232,
+              128
+            ],
+            "flags": {},
+            "order": 38,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images.image0",
+                "type": "IMAGE",
+                "label": "image0",
+                "localized_name": "images.image0",
+                "link": 59
+              },
+              {
+                "name": "images.image1",
+                "type": "IMAGE",
+                "label": "image1",
+                "localized_name": "images.image1",
+                "link": 60
+              },
+              {
+                "name": "images.image2",
+                "type": "IMAGE",
+                "label": "image2",
+                "localized_name": "images.image2",
+                "link": 61,
+                "shape": 7
+              },
+              {
+                "name": "images.image3",
+                "type": "IMAGE",
+                "label": "image3",
+                "localized_name": "images.image3",
+                "link": null,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  65
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "BatchImagesNode"
+            },
+            "widgets_values": [],
+            "color": "#634f83",
+            "bgcolor": "#2b2340"
+          },
+          {
+            "id": 40,
+            "type": "GameSceneLayerPacker",
+            "title": "四层打包  /  质检 · 试走",
+            "pos": [
+              3260,
+              104
+            ],
+            "size": [
+              715,
+              282
+            ],
+            "flags": {},
+            "order": 39,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "bg_far",
+                "type": "IMAGE",
+                "link": 62
+              },
+              {
+                "name": "midground",
+                "type": "IMAGE",
+                "link": 63
+              },
+              {
+                "name": "walkable_ground",
+                "type": "IMAGE",
+                "link": 64
+              },
+              {
+                "name": "fg_props",
+                "type": "IMAGE",
+                "link": 65
+              },
+              {
+                "name": "scene_spec",
+                "type": "STRING",
+                "link": 80
+              },
+              {
+                "name": "review_clip",
+                "type": "CLIP",
+                "link": 66,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "composite",
+                "type": "IMAGE",
+                "slot_index": 0,
+                "links": [
+                  90
+                ]
+              },
+              {
+                "name": "exploded",
+                "type": "IMAGE",
+                "slot_index": 1,
+                "links": [
+                  91
+                ]
+              },
+              {
+                "name": "report",
+                "type": "STRING",
+                "slot_index": 2,
+                "links": [
+                  92
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GameSceneLayerPacker"
+            },
+            "widgets_values": [
+              "GameAsset-Flow/side_stages",
+              "",
+              1.0,
+              false
+            ],
+            "color": "#634f83",
+            "bgcolor": "#2b2340"
+          },
+          {
+            "id": 41,
+            "type": "GameLoraStackApply",
+            "pos": [
+              560,
+              260
+            ],
+            "size": [
+              300,
+              110
+            ],
+            "flags": {},
+            "order": 40,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 81
+              },
+              {
+                "name": "style_bundle",
+                "type": "STRING",
+                "link": 82
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 83,
+                "shape": 7
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89
+                ]
+              },
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "links": []
+              },
+              {
+                "name": "applied_loras_json",
+                "type": "STRING",
+                "links": []
+              }
+            ],
+            "title": "Krea 2 多 LoRA 路由 · 直通/挂载",
+            "properties": {
+              "Node name for S&R": "GameLoraStackApply"
+            },
+            "color": "#2d2924",
+            "bgcolor": "#15171d"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 4,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 6,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 7,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 8,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 9,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 11,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 12,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 13,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 14,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 15,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 16,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 18,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 19,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 20,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 21,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 22,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 23,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 25,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 26,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 27,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 28,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 29,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 30,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "BACKGROUND_REMOVAL"
+          },
+          {
+            "id": 31,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 32,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 33,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 34,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 35,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 25,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 37,
+            "origin_id": 25,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 38,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 39,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 40,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": 28,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 41,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 28,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 42,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 29,
+            "target_slot": 0,
+            "type": "BACKGROUND_REMOVAL"
+          },
+          {
+            "id": 43,
+            "origin_id": 28,
+            "origin_slot": 0,
+            "target_id": 29,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 44,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 45,
+            "origin_id": 28,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 46,
+            "origin_id": 30,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 47,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 32,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 49,
+            "origin_id": 32,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 50,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 51,
+            "origin_id": 33,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 52,
+            "origin_id": 34,
+            "origin_slot": 0,
+            "target_id": 35,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 53,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 35,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 54,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 36,
+            "target_slot": 0,
+            "type": "BACKGROUND_REMOVAL"
+          },
+          {
+            "id": 55,
+            "origin_id": 35,
+            "origin_slot": 0,
+            "target_id": 36,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 56,
+            "origin_id": 36,
+            "origin_slot": 0,
+            "target_id": 37,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 57,
+            "origin_id": 35,
+            "origin_slot": 0,
+            "target_id": 38,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 58,
+            "origin_id": 37,
+            "origin_slot": 0,
+            "target_id": 38,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 59,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 60,
+            "origin_id": 31,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 61,
+            "origin_id": 38,
+            "origin_slot": 0,
+            "target_id": 39,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 62,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 63,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 64,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 65,
+            "origin_id": 39,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 66,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 5,
+            "type": "CLIP"
+          },
+          {
+            "id": 67,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 3,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 68,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 6,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 69,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 8,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 70,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 10,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 71,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 12,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 72,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 14,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 73,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 16,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 74,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 18,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 75,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 20,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 76,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 25,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 77,
+            "origin_id": -10,
+            "origin_slot": 12,
+            "target_id": 27,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 78,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 32,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 79,
+            "origin_id": -10,
+            "origin_slot": 13,
+            "target_id": 34,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 80,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 40,
+            "target_slot": 4,
+            "type": "STRING"
+          },
+          {
+            "id": 81,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 41,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 82,
+            "origin_id": -10,
+            "origin_slot": 14,
+            "target_id": 41,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 83,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 41,
+            "target_slot": 2,
+            "type": "CLIP"
+          },
+          {
+            "id": 84,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 85,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 86,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 87,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 88,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 89,
+            "origin_id": 41,
+            "origin_slot": 0,
+            "target_id": 34,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 90,
+            "origin_id": 40,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 91,
+            "origin_id": 40,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 92,
+            "origin_id": 40,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.85,
+      "offset": [
+        40,
+        40
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "workflowRendererVersion": "LG"
+  },
+  "version": 0.4
+}

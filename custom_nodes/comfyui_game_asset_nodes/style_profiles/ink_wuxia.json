@@ -1,0 +1,74 @@
+{
+  "id": "ink_wuxia",
+  "version": "v1",
+  "name": "国风水墨武侠（东方仙侠工笔与水墨韵味）",
+  "setting": "Eastern Ink Wuxia & Xianxia",
+  "style_prompt": "Traditional Chinese xianxia and wuxia game illustration art, fine expressive ink-brush linework (gongbi and xieyi ink fusion), graceful flowing calligraphic contour strokes, translucent ink-wash shading gradients with delicate dry-brush texture accents, refined elongated Eastern aesthetic, ethereal luminous Chinese fantasy rendering.",
+  "llm_style_guide": {
+    "visual_composition": "2D traditional Chinese xianxia and wuxia ink-and-brush game illustration (gongbi fine linework fused with expressive xieyi ink-wash). Emphasize graceful slender Eastern proportions, crisp flowing ink-brush contour lines with varied stroke weight, translucent layered watercolor and ink-wash shading gradients, delicate dry-brush feibai texture accents, and airy poetic highlights.",
+    "adaptation_rules": "Translate any heavy metal, plate armor, steel weapons, or ornate details into flat-to-delicate 2D Chinese ink-brush linework and soft mineral pigment washes rather than volumetric 3D surfaces. Strictly preserve the user's requested colors (such as ice blue, crimson, silver, obsidian) and never substitute unrelated bronze or green jade. Strictly avoid strong 3D volumetric rendering, glossy PBR metallic chrome reflections, heavy realistic specular steel sheen, or Western 3D game rendering.",
+    "style_keywords": [
+      "2D traditional Chinese xianxia ink-and-brush illustration",
+      "expressive gongbi-xieyi ink linework with varied brush strokes",
+      "translucent ink-wash and mineral pigment shading",
+      "delicate dry-brush texture and graceful slender Eastern aesthetic"
+    ],
+    "character_composition": "2D traditional Chinese xianxia and wuxia character illustration (gongbi fine ink linework fused with soft xieyi ink-wash shading). Graceful slender 6.5-to-7-head Eastern proportions, expressive brush contour lines, airy mineral pigment washes, and refined martial silhouette.",
+    "character_rules": "Design agile, 2D-rig-friendly Chinese martial attire: if the user mentions hanfu or traditional Chinese robes/dresses, always adapt them into a fitted short cross-collar hanfu jacket or hip-length martial tunic with tied waist sash, tailored narrow sleeves (clear elbows and wrists), and fitted separated martial trousers with distinct traditional cloth/leather boots so both legs, knees, and ankles stay completely separate and visible for 2D skeletal slicing. Never draw floor-length skirts, wide drooping sleeves, or trailing ribbons that hide the waist, knees, or ankles. Avoid strong 3D volumetric rendering or glossy PBR metallic reflections."
+  },
+  "palette": [
+    "#1C2326",
+    "#2F6B68",
+    "#B84233",
+    "#D4AF6A",
+    "#EFE7D6"
+  ],
+  "composition": {
+    "prop": "One single isolated Eastern xianxia game item centered on a plain uniform solid light-gray matte background, slender graceful diagonal display, fine inked outlines with delicate ink-wash shading, generous clean negative space margin.",
+    "character": "Refined Chinese wuxia and xianxia character illustration, flowing layered Eastern robes and martial attire, crisp expressive ink-brush linework, delicate wash shading, balanced even lighting.",
+    "scene": "Atmospheric Chinese ink-wash wuxia side-view environment with misty mountain peaks, upturned timber eaves, stone bridges and poetic ink-and-mineral wash depth."
+  },
+  "categories": {
+    "bell": "An Eastern wuxia ritual bell with carved cloud-scroll motif",
+    "flask": "An Eastern porcelain or gourd elixir flask",
+    "compass": "A traditional Eastern engraved luopan compass",
+    "lantern": "A slender Eastern timber-and-silk palace lantern",
+    "key": "An ornate Eastern cloud-scroll lock key",
+    "brooch": "A refined Eastern carved pendant clasp",
+    "weapon": "A slender graceful traditional Chinese martial weapon (jian or dao) with refined Eastern cloud-scroll guard, elegant elongated proportions and balanced pommel",
+    "armor": "An Eastern lamellar armor piece or bracer with cloud-scroll trim",
+    "consumable": "A refined Eastern elixir vessel or spirit talisman artifact",
+    "chest": "A refined Eastern lacquered treasure coffer with cloud-scroll fittings",
+    "generic": "One refined traditional Chinese xianxia game artifact"
+  },
+  "rarity": {
+    "common": "Restrained austere martial craft with crisp ink outlines and understated unadorned surfaces.",
+    "uncommon": "Refined Eastern scroll engravings, crisp contrasting trim and graceful ink-wash highlights.",
+    "rare": "Exquisite cloud-and-lotus filigree craftsmanship, subtle translucent inner luster and delicate glowing aura accents matching the requested color.",
+    "epic": "Supreme legendary xianxia divine relic with intricate flowing Eastern celestial relief motifs, ethereal misty luminous aura and finely rendered spirit energy tightly hugging the silhouette while faithfully preserving the requested colors."
+  },
+  "negative_prompt": "photorealism, glossy 3D render, cyberpunk neon, typography, watermark, UI border, cropped silhouette",
+  "conflict_terms": {
+    "global": [
+      "photorealism",
+      "photorealistic",
+      "3D render",
+      "watermark",
+      "typography",
+      "UI border",
+      "照片写实",
+      "3D渲染",
+      "水印"
+    ],
+    "prop_only": [
+      "holding hand",
+      "human hand",
+      "character portrait",
+      "手持",
+      "人手",
+      "人物肖像"
+    ],
+    "category_aliases": {}
+  },
+  "lora_stack": []
+}

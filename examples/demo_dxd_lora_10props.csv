@@ -1,0 +1,11 @@
+asset_id,name,category,rarity,description,target_size,style_profile
+DXD_CROWN_001,王者金冠,armor,epic,厚重霸气的中世纪黄金国王王冠，宽大锯齿状钝圆金冠檐，正中镶嵌硕大天蓝色菱形宝石，两侧饰有饱满圆珠金钉,512,generic_universal@v1
+DXD_CHEST_001,皇家秘银宝箱,chest,epic,厚实饱满的拱顶深棕木质宝箱，包覆粗壮镀金金属护框与大铆钉，正面带厚重蓝色宝石大锁扣，盖缝微微透出暖金光晕,512,generic_universal@v1
+DXD_AXE_001,维京双刃战斧,weapon,rare,粗壮沉重的矮人维京双刃战斧，宽厚银灰弧形斧刃带钝圆金属包边，黄金束环固定在深棕硬木粗握柄上，末端带厚铁尾锤,512,generic_universal@v1
+DXD_HELM_001,牛角狂战铁盔,armor,uncommon,厚重圆润的银灰精钢维京战盔，正面带粗壮金属眉框与护鼻条，两侧伸出粗短微弯的象牙白双牛角并配黄铜角环,512,generic_universal@v1
+DXD_SHIELD_001,圣殿金狮圆盾,armor,rare,厚实圆润的中世纪铁木战盾，深蓝底面中央雕刻厚重立体黄金雄狮浮雕，外圈包覆粗大铆钉精钢圆框,512,generic_universal@v1
+DXD_POTION_001,幽蓝魔力药瓶,flask,common,圆滚滚的厚壁玻璃魔法药水瓶，内装清亮发光天蓝色魔力药液，瓶身系着宽大棕色皮带与大金属扣，瓶口塞着粗大软木塞,512,generic_universal@v1
+DXD_HAMMER_001,雷霆矮人战锤,weapon,rare,短粗霸气的矮人单手重型战锤，厚实方柱形精钢锤头刻有粗犷黄金符文，棕色缠皮粗短木柄配圆球黄铜锤尾,512,generic_universal@v1
+DXD_BOOK_001,秘法符文魔典,book,uncommon,厚重敦实的深紫皮革魔法精装书，四角包覆粗壮圆润黄金书角护铁，封面中央镶嵌硕大发光青绿色魔晶石与厚实金属扣环,512,generic_universal@v1
+DXD_LANTERN_001,地牢守夜提灯,lantern,common,厚重圆润的锻铁冒险者手提灯笼，粗大深灰铁艺顶盖与提环，厚玻璃灯罩内燃着明亮暖橙色魔法火苗，底座敦实稳重,512,generic_universal@v1
+DXD_SWORD_001,龙炎圣骑士大剑,weapon,epic,粗壮霸气的圣骑士双手大剑，宽厚银白阔刃中央嵌着亮橙红火焰宝石，厚重金色双翼十字护手，蓝布缠柄配大圆金剑首,512,generic_universal@v1

@@ -1,0 +1,6 @@
+asset_id,name,tier,group_flag,max_spec_override,description,outfit_variants,style_profile
+CHAR_RANGER_001,铁风游侠,SSR,false,,成年男性森林游侠，棕色短发微卷，神情自信利落，双手空握,合身深青色轻甲短上衣，棕色皮腰带配黄铜扣，卡其色修身长裤与深棕皮靴,casual_cartoon@v1
+CHAR_SWORD_002,青云剑修,SSR,false,,成年男性修仙剑客，黑色长发束玉冠，眉目清冷俊朗，双手空握,合身月白配青瓷色短款武打道袍，金云纹领口，深靛青束腰带，玄黑修身武裤与布面战靴,ink_wuxia@v1
+CHAR_VALKYRIE_003,曙光女骑,SSR,false,,成年女性圣殿骑士，金棕色高马尾，英气飒爽，双手空握,合身象牙白配鎏金轻板甲短胸甲，深红束腰短甲裙，修身深灰护腿与鎏金皮长靴,fantasy_handpainted@v1
+CHAR_ALCHEMIST_004,星火药师,SR,false,,成年女性学院炼金师，酒红色齐肩短发配护目镜架额头，机敏俏皮，双手空握,合身焦糖棕皮质短马甲配白衬衫袖，多功能药瓶皮腰带，深橄榄绿修身马裤与系带工装靴,casual_cartoon@v1
+CHAR_PIRATE_005,赤潮水手,SR,false,,成年男性远洋大副，深褐短发配浅胡茬，豪爽干练，双手空握,合身藏青色短款航海夹克配铜扣，红色布腰带加宽皮带，灰褐色修身长裤与翻边皮靴,casual_cartoon@v1

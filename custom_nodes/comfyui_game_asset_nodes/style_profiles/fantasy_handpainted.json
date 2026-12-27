@@ -4,6 +4,19 @@
   "name": "欧美手绘奇幻风",
   "setting": "雾钟群岛",
   "style_prompt": "Hand-painted Western fantasy game art, bold silhouettes, broad gouache strokes, warm brass highlights on cool indigo shadows, weathered wood and sea-glass accents.",
+  "llm_style_guide": {
+    "visual_composition": "2D hand-painted Western fantasy RPG inventory icon art (World of Warcraft / painterly tabletop RPG style). Emphasize bold readable silhouettes, visible broad gouache and oil-paint brushstrokes, warm painterly key highlights contrasted against cool ambient shadows, and rich tactile hand-brushed textures.",
+    "adaptation_rules": "Translate polished steel, jewels, armor, or intricate ornaments into expressive hand-painted brushwork with painterly edge highlights and matte-to-satin brush texture. Strictly preserve the user's requested colors and materials without forcing unrelated sea-glass or weathered wood. Never produce cold photorealistic 3D CAD rendering, mirror-like PBR chrome reflections, or glossy plastic 3D surfaces.",
+    "style_keywords": [
+      "2D hand-painted Western fantasy RPG icon art",
+      "visible broad gouache brushstrokes",
+      "rich painterly warm-to-cool shading",
+      "bold readable painted silhouette",
+      "tactile hand-brushed game texture"
+    ],
+    "character_composition": "2D hand-painted Western fantasy RPG character art with balanced 6-to-7-head heroic proportions, visible gouache and painterly brushstrokes, warm highlights on cool shadows, and bold readable silhouette.",
+    "character_rules": "Keep costume fitted and rig-friendly (hip-length tunic/jerkin, clear belt line, separate trousers, and distinct boots; no long cloaks or skirts blocking legs). Preserve the user's requested colors and attire without adding unrelated shawls, brooches, or sea-glass. Avoid cold 3D CAD rendering."
+  },
   "palette": [
     "#18324B",
     "#397E81",

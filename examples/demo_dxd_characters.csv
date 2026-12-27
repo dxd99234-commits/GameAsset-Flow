@@ -1,0 +1,4 @@
+asset_id,name,tier,group_flag,max_spec_override,description,outfit_variants,style_profile
+DXD_PALADIN_001,铁壁小圣骑,SSR,false,,三头半身欧卡Q版矮壮圣骑士，大头浓眉修剪整齐的黑胡须，圆润亮银短板甲配黄金圆肩甲与皇家蓝短战袍，宽皮带、分体深蓝短腿长裤与大号棕色厚皮靴,圣殿短板甲与深蓝长裤大号棕靴,generic_universal@v1
+DXD_VIKING_001,雷锤小维京,SR,false,,三头半身欧卡Q版豪迈维京小战士，大头浓密金黄色大胡子与圆润银铁头盔配短象牙牛角，铆钉灰铁短胸甲配红褐宽腰带、深灰长裤与粗大黑皮靴,维京短铁甲与深灰长裤厚重黑靴,generic_universal@v1
+DXD_RANGER_001,森林小游侠,SR,false,,三头半身欧卡Q版灵动女游侠，大头明亮绿眼睛与金色高马尾辫，修身翠绿短皮甲马甲配棕皮大铜扣腰带、短护腕、深棕分体长裤与大号翻口短靴,游侠短皮甲与深棕长裤翻口短靴,generic_universal@v1

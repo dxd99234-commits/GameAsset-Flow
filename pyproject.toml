@@ -1,8 +1,9 @@
 [project]
 name = "gameasset-flow"
-version = "0.1.0"
-description = "Local-first game art pipeline for props, characters and scenes"
+version = "0.4.0"
+description = "Local-first ComfyUI V3 game art pipeline: 2D Batch Prop Studio, 2D 0-Cut Character Rigging, and One-Stop 2D->3D Multi-LOD Studio"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.11,<4",
@@ -19,6 +20,11 @@ dev = [
     "coverage>=7.6,<8",
     "pytest>=8.3,<10",
 ]
+
+[tool.comfy]
+PublisherId = "dxd99234-commits"
+DisplayName = "GameAsset-Flow · 2D/3D Game Asset Studio"
+Icon = ""
 
 [tool.uv]
 package = false

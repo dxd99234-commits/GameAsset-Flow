@@ -1,0 +1,91 @@
+{
+  "id": "9d6e0b32-7f4a-4c2b-8a99-202612230002",
+  "revision": 0,
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GameAssetCharacterStudio",
+      "pos": [80, 60],
+      "size": [1260, 820],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "main_image",
+          "type": "IMAGE",
+          "label": "主成品图",
+          "links": []
+        },
+        {
+          "name": "sheet_image",
+          "type": "IMAGE",
+          "label": "全柔性绑定与动画总览",
+          "links": []
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "label": "成品目录",
+          "links": []
+        },
+        {
+          "name": "report_json",
+          "type": "STRING",
+          "label": "工程报告",
+          "links": []
+        }
+      ],
+      "title": "角色 2D 柔性绑定 Pro",
+      "properties": {
+        "Node name for S&R": "GameAssetCharacterStudio"
+      },
+      "widgets_values": [
+        "single_mesh",
+        "examples/demo_normal_characters.csv",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "three_quarter_right",
+        false,
+        "",
+        "casual_cartoon@v1",
+        false,
+        "none",
+        0.85,
+        "",
+        "none",
+        0.6,
+        "",
+        "",
+        "char_studio_demo",
+        42,
+        true,
+        false,
+        true,
+        82,
+        3,
+        true,
+        0.7
+      ],
+      "color": "#111827",
+      "bgcolor": "#080b11"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.92,
+      "offset": [40, 20]
+    },
+    "frontendVersion": "1.59.15"
+  },
+  "version": 0.4
+}
